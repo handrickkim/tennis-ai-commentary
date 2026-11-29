@@ -1,0 +1,9 @@
+_WS = __import__('os').environ.get('TENNIS_WORKSPACE', '/path/to/workspace')  # public copy: was a server absolute path
+from pathlib import Path
+import hashlib,json,re
+R=Path(__file__).resolve().parent
+processor=Path((_WS + '/tennis-vlm-env/lib/python3.11/site-packages/transformers/models/qwen3_vl/processing_qwen3_vl.py'))
+core=Path((_WS + '/LLM/Tennis_VLM_Final/forehand_vlm.py'))
+c=core.read_text();s=processor.read_text()
+obj={'source_files':{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [processor,core,R/'run_inference.py']},'existing_core_helpers_reused':['encode_video','generate','VideoMetadata'],'sampler_override':'Runtime only; source core unchanged. Same cv2 resize/RGB/uint8 shape rules, changed selected indices only in B.','no_internal_resampling': 'do_sample_frames=False' in c,'no_internal_resize':'do_resize=False' in c,'real_frame_indices_forwarded':'metadata.frames_indices' in s,'real_fps_forwarded':'metadata.fps' in s,'timestamp_rule':'For each 2-frame temporal patch, arithmetic mean of original frame times, formatted to 0.1 second in the processor video placeholder. B retains original times, does not pretend concatenated frames form a uniform FPS stream.','temporal_patch_boundary':'Prefix has 16 frames, divisible by temporal_patch_size=2; no temporal pair spans prefix/tail boundary.','source_channel_order':'cv2 BGR -> RGB, contiguous uint8 T,C,H,W; processor rescales/normalizes once (unchanged from A).','limitations':['Rounded 0.1s processor timestamps can repeat when temporal patches are close.','At 448x256 a tennis ball occupies few pixels; denser sampling does not increase spatial detail.','Last4s window is file-relative and not an annotated actual point-end boundary.','A/B experiment does not independently isolate visual normalization, quantization, or checkpoint quality.']}
+with (R/'input-pipeline-audit.json').open('x') as f:json.dump(obj,f,ensure_ascii=False,indent=2)

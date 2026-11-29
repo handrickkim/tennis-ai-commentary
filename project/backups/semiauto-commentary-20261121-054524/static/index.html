@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>테니스 이벤트 중계 · 반자동 시스템</title>
+  <link rel="stylesheet" href="/assets/style.css"><script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div><span class="eyebrow">TENNIS COMMENTARY / LOCAL DEMO</span><h1>테니스 이벤트 중계</h1><p>검수된 경기 이벤트를 한국어 해설로 연결하는 <strong>반자동 시스템</strong>입니다.</p></div><div class="top-status"><span class="pill local">로컬 전용</span><p>자동 영상 인식 없음 · 신규 GPU 추론 없음</p></div></header>
+  <div class="notice" role="note">입력 이벤트가 사실의 기준입니다. Qwen 기존 출력은 참고용이며, 최종 해설에는 규칙 기반 템플릿을 사용합니다.</div>
+  <main class="workspace">
+    <aside class="sidebar" aria-label="포인트 선택"><div class="sidebar-heading"><h2>포인트</h2><span id="countAll" class="count">18</span></div><p id="datasetCounts" class="muted">데이터를 불러오는 중입니다.</p><label class="sr-only" for="searchInput">포인트 ID 검색</label><input id="searchInput" type="search" placeholder="포인트 ID 검색" autocomplete="off"><label class="sr-only" for="reviewFilter">검수 상태 필터</label><select id="reviewFilter"><option value="all">전체 포인트</option><option value="reviewed">검수 완료 데이터</option><option value="draft">미검수 · 초안</option></select><nav id="clipList" aria-label="경기 포인트 목록"></nav><p id="listEmpty" class="muted" hidden>조건에 맞는 포인트가 없습니다.</p><footer class="sidebar-footer">원본 데이터는 읽기 전용입니다.<br>검수 상태를 자동 변경하지 않습니다.</footer></aside>
+    <section class="content" aria-live="polite">
+      <div id="errorPanel" class="error" role="alert" hidden></div>
+      <div id="loadingPanel" class="loading">포인트 정보를 불러오는 중입니다.</div>
+      <div id="pointPanel" hidden>
+        <section class="point-heading"><div><span class="eyebrow">SELECTED POINT</span><h2 id="pointId"></h2></div><div class="heading-badges"><span id="reviewBadge" class="pill"></span><span id="longBadge" class="pill neutral" hidden>10구 이상</span></div></section>
+        <p id="draftNotice" class="draft-note" hidden>이 포인트는 미검수 데이터입니다. 아래 해설은 초안이며 확정 정답으로 사용하지 않습니다.</p>
+        <div class="event-layout"><section class="card video-card"><div class="card-title"><h3>경기 영상</h3><span class="muted">위쪽 · 아래쪽은 화면 기준</span></div><video id="matchVideo" controls preload="metadata" playsinline aria-label="선택한 경기 영상"></video><p class="muted">브라우저용 무음 미리보기 · 원본 영상은 별도로 보존합니다.</p><p id="videoStatus" class="muted" role="status">재생 버튼으로 영상을 확인하세요.</p><a id="videoLink" target="_blank" rel="noopener">미리보기 새 창</a> <a id="originalVideoLink" download>원본 MP4 받기</a></section>
+          <section class="card event-card"><h3>입력 이벤트</h3><dl class="facts"><div><dt>서브 선수</dt><dd id="serverValue"></dd></div><div><dt>득점 선수</dt><dd id="winnerValue"></dd></div><div><dt>종료 유형</dt><dd id="finishValue"></dd></div><div id="errorFact" hidden><dt>실수 선수</dt><dd id="errorValue"></dd></div><div><dt>포인트 길이</dt><dd id="shotCountValue"></dd></div></dl><div id="validationPanel" class="validation" hidden></div><h4>타구 순서</h4><div class="table-wrap"><table><thead><tr><th scope="col">순서</th><th scope="col">선수</th><th scope="col">타구 · 결과</th></tr></thead><tbody id="shotRows"></tbody></table></div></section></div>
+        <section class="comparison-layout" aria-label="템플릿과 Qwen 비교"><article class="card template-card"><div class="card-title"><div><span class="eyebrow">FINAL / RULE TEMPLATE</span><h3 id="finalHeading">최종 해설 · 규칙 템플릿</h3></div><span id="templateUseBadge" class="pill template-tag">최종 사용</span></div><p class="muted">이벤트의 주체·순서·종료 유형을 규칙으로 연결합니다.</p><label class="sr-only" for="finalText">생성된 템플릿 해설</label><textarea id="finalText" readonly rows="7"></textarea><div class="button-row"><button id="generateButton" type="button" class="button secondary">템플릿 해설 생성</button><button id="copyButton" type="button" class="button primary">해설 복사</button></div><p id="copyStatus" class="action-status" role="status"></p><p id="templateProvenance" class="small muted"></p></article>
+          <article class="card qwen-card"><div class="card-title"><div><span class="eyebrow">REFERENCE / SAVED ORACLE</span><h3>Qwen 기존 결과</h3></div><span class="pill reference-tag">참고용</span></div><p class="muted">정답 이벤트를 제공한 Oracle 실험 원문입니다. 영상-only 인식 성능이 아닙니다.</p><label class="sr-only" for="qwenSelect">Qwen 실험 조건 선택</label><select id="qwenSelect"></select><div id="qwenEmpty" class="empty-state" hidden>이 포인트의 저장된 Oracle 결과가 없습니다.<br>새 추론 없이 템플릿 해설을 사용합니다.</div><p id="qwenWarning" class="qwen-warning" hidden></p><pre id="qwenText"></pre><p id="qwenNote" class="small muted"></p><p class="small qwen-policy">검증되지 않은 Qwen 문장은 자동 반영하지 않습니다.<br>불일치가 있는 경우에도 왼쪽 템플릿이 최종 해설입니다.</p></article></section>
+        <p class="page-footnote">‘검수 완료’는 원본 데이터의 검수 상태입니다. 템플릿은 해당 이벤트에서 새로 생성한 문장이며, 별도의 사람 문장 검수가 완료됐다는 뜻은 아닙니다.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

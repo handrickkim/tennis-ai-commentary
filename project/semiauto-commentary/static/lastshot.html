@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>마지막 타구 검수 · 테니스 이벤트 중계</title>
+  <link rel="stylesheet" href="/assets/style.css"><script src="/assets/lastshot.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div><span class="eyebrow">TENNIS COMMENTARY / LAST SHOT · HUMAN REVIEW</span><h1>마지막 타구 검수</h1><p>포인트 끝 6초 영상을 프레임 단위로 넘기며 <strong>마지막 라켓 접촉 프레임</strong>을 사람이 직접 지정합니다.</p></div><div class="top-status"><span class="pill local">로컬 전용</span><p><a class="top-link" href="/">기존 18개 화면</a> · <a class="top-link" href="/additional">추가 영상</a> · <a class="top-link" href="/match">경기 포인트</a></p></div></header>
+  <div class="notice add-notice" role="note">ZA 경기 24포인트(사람 검수 표본). 이 화면에는 <strong>자동 탐지 결과가 표시되지 않으며</strong>, 어떤 프레임도 자동으로 선택하지 않습니다. 확실하지 않으면 프레임을 비워 두고 ‘불확실’ 또는 ‘판단불가’로 저장하세요. 저장 위치: <span id="labelsFile">labels_human.csv</span></div>
+  <main class="workspace">
+    <aside class="sidebar" aria-label="포인트 선택"><div class="sidebar-heading"><h2>검수 대상</h2><span id="countAll" class="count">0</span></div>
+      <section class="progress-box" aria-label="검수 진행률"><div class="progress-head"><span>검수</span><strong id="progressText">0 / 0</strong></div><progress id="progressBar" max="24" value="0">0 / 0</progress><p id="progressDetail" class="small muted"></p></section>
+      <nav id="pointList" class="ls-list" aria-label="검수 대상 포인트 목록"></nav>
+      <footer class="sidebar-footer">검수 영상(AVI)은 읽기만 합니다. 브라우저 재생용 MP4는 처음 열 때 한 번 변환해 lastshot_review_data/mp4/ 에 둡니다.<br>단축키: ←/→ 1프레임 · Shift+←/→ 10프레임 · Space 재생/정지 · M 현재 프레임을 마지막 타구로</footer></aside>
+    <section class="content" aria-live="polite">
+      <div id="errorPanel" class="error" role="alert" hidden></div>
+      <div id="loadingPanel" class="loading">검수 대상을 불러오는 중입니다.</div>
+      <div id="pointPanel" hidden>
+        <section class="point-heading"><div><span class="eyebrow">LAST SHOT REVIEW</span><h2 id="pointId"></h2><p id="pointMeta" class="muted"></p></div><div class="heading-badges"><span id="stateBadge" class="pill draft"></span></div></section>
+        <div class="event-layout"><section class="card video-card"><div class="card-title"><h3>검수 영상 (포인트 끝 6초 · 30fps)</h3><span class="muted">위쪽 · 아래쪽은 화면 기준</span></div>
+            <video id="lsVideo" preload="auto" playsinline muted aria-label="검수 영상"></video>
+            <div class="segment-bar"><div class="ls-frame-row"><span class="segment-clock">원본 프레임 <strong id="frameNo">-</strong></span><span id="frameIndex" class="muted"></span></div>
+              <input id="frameSlider" type="range" min="0" max="0" step="1" value="0" aria-label="프레임 위치">
+              <div class="button-row ls-transport"><button id="back10Button" type="button" class="button secondary">−10</button><button id="back1Button" type="button" class="button secondary">◀ 1프레임</button><button id="playButton" type="button" class="button primary">재생</button><button id="fwd1Button" type="button" class="button secondary">1프레임 ▶</button><button id="fwd10Button" type="button" class="button secondary">+10</button>
+                <label class="ls-speed">재생 속도<select id="speedSelect"><option value="0.1">0.1배</option><option value="0.25" selected>0.25배</option><option value="0.5">0.5배</option><option value="1">1배</option></select></label></div></div>
+            <p id="videoStatus" class="muted" role="status">영상을 불러오는 중입니다.</p>
+            <p class="small muted">영상 왼쪽 위에 찍힌 <strong>#번호</strong>와 위의 ‘원본 프레임’ 번호가 같아야 합니다. 다르면 저장하지 말고 알려 주세요.</p></section>
+          <div class="side-column"><section class="card event-card" aria-label="마지막 타구 입력"><div class="card-title"><div><span class="eyebrow">HUMAN INPUT</span><h3>마지막 타구 기록</h3></div><span id="dirtyBadge" class="pill neutral">저장됨</span></div>
+              <label class="field-label" for="lastShotFrame">마지막 타구(라켓 접촉) 프레임</label>
+              <div class="ls-inline"><input id="lastShotFrame" type="number" inputmode="numeric" step="1" placeholder="비워 두면 미지정"><button id="markLastButton" type="button" class="button primary">현재 프레임을 마지막 타구로 지정</button></div>
+              <div class="button-row"><button id="gotoLastButton" type="button" class="button secondary">지정한 프레임으로 이동</button><button id="clearLastButton" type="button" class="button secondary">프레임 비우기</button></div>
+              <h4>마지막 타구 선수</h4>
+              <div class="button-row ls-toggles" id="hitterGroup" role="group" aria-label="마지막 타구 선수"></div>
+              <h4>확실성</h4>
+              <div class="button-row ls-toggles" id="certaintyGroup" role="group" aria-label="확실성"></div>
+              <p class="small muted">확실: 접촉 프레임이 보이거나 ±1프레임 안으로 확신 · 불확실: 한 프레임으로 정할 수 없음(프레임은 비우고 후보 범위) · 판단불가: 공·접촉이 보이지 않음</p>
+              <label class="field-label">후보 프레임 범위 (불확실일 때)</label>
+              <div class="ls-inline"><input id="candStart" type="number" inputmode="numeric" step="1" placeholder="시작"><span class="muted">–</span><input id="candEnd" type="number" inputmode="numeric" step="1" placeholder="끝"></div>
+              <div class="button-row"><button id="candStartButton" type="button" class="button secondary">현재 프레임 → 시작</button><button id="candEndButton" type="button" class="button secondary">현재 프레임 → 끝</button></div>
+              <label class="field-label" for="endEventFrame">착지·네트·위너 통과 프레임 (선택)</label>
+              <div class="ls-inline"><input id="endEventFrame" type="number" inputmode="numeric" step="1" placeholder="선택 사항"><button id="markEndButton" type="button" class="button secondary">현재 프레임으로</button></div>
+              <label class="field-label" for="visibleSelect">마지막 타구가 영상 안에 있는지</label>
+              <select id="visibleSelect"><option value="">선택 안 함</option><option value="yes">yes · 영상 안에 보임</option><option value="unclear">unclear · 불분명</option><option value="outside_window">outside_window · 6초 영상보다 앞</option></select>
+              <label class="field-label" for="reviewerInput">검수자</label><input id="reviewerInput" type="text" maxlength="40" autocomplete="name" placeholder="이름">
+              <label class="field-label" for="noteInput">메모</label><input id="noteInput" type="text" maxlength="500" placeholder="예: LED OUT 표시 참고, 공이 선수에 가려짐">
+              <div id="formProblems" class="validation" hidden></div>
+              <div class="button-row"><button id="prevButton" type="button" class="button secondary">← 이전 포인트</button><button id="saveButton" type="button" class="button secondary">저장</button><button id="saveNextButton" type="button" class="button primary">저장 후 다음 영상</button><button id="nextButton" type="button" class="button secondary">다음 포인트 →</button></div>
+              <p id="saveStatus" class="action-status" role="status"></p></section></div></div>
+        <p class="page-footnote">저장하면 labels_human.csv(labels_template_v2.csv 와 같은 컬럼)를 다시 쓰며, 덮어쓰기 전 내용은 lastshot_review_data/backups/ 에 보관됩니다. 자동 탐지 정확도 계산은 이 화면에서 하지 않습니다.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "tag": "ef",
+  "epochs": 2,
+  "limit": 0,
+  "sampler": "natural",
+  "seed": 42,
+  "learning_rate": 0.0001,
+  "gradient_accumulation": 4,
+  "max_grad_norm": 1.0,
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules_regex": "model\\.language_model\\.layers\\.\\d+\\.(self_attn\\.(q_proj|k_proj|v_proj|o_proj)|mlp\\.(gate_proj|up_proj|down_proj))",
+    "vision_encoder": "frozen"
+  },
+  "model": "Qwen/Qwen3-VL-4B-Instruct",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "prompt": "테니스 포인트 영상에서 시간 순서대로 뽑은 프레임입니다. 영상만 보고 아래 다섯 항목을 JSON 한 줄로만 출력하세요.\n{\"server\": 서브한 선수, \"shot_count\": 랠리 타구 수, \"last_shot\": 마지막 타구 종류, \"end_phase\": 종료 단계, \"point_winner\": 포인트를 딴 선수}\n- 선수는 화면 기준 '위쪽' 또는 '아래쪽'\n- shot_count: 서브를 포함한 타구 수(정수, 12 이상이면 12)\n- last_shot: 서브, 포핸드, 백핸드 중 하나\n- end_phase: 서브 종료(에이스·더블폴트·리턴 실패) 또는 랠리 종료\nJSON 외의 설명은 쓰지 마세요.",
+  "target_example": "{\"server\":\"아래쪽\",\"shot_count\":7,\"last_shot\":\"포핸드\",\"end_phase\":\"랠리 종료\",\"point_winner\":\"위쪽\"}",
+  "frames": "variable16 (cap 16, MAX_SIDE 640)",
+  "train_n": 3113,
+  "train_sha256": "29e13f1213864f1f82c64a201a501bb3970cdc077b22c9f8d92af8ef0836eb18",
+  "frame_manifest_sha256": "ca88a7251cf7ce02ee2cd37a3c3035a037091f0cb540ea32fa3ea6240b9ee530",
+  "split_checks": {
+    "clip_overlap_val": 0,
+    "clip_overlap_test": 0,
+    "match_overlap_val": 0,
+    "match_overlap_test": 0
+  },
+  "alloc_conf": "expandable_segments:True",
+  "packages": {
+    "torch": "2.14.1+cu126",
+    "transformers": "5.22.2",
+    "peft": "0.21.3",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.15.0"
+  },
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "memory_note": "클립별 backward 후 torch.cuda.empty_cache() (2026-11-27 smoke40 예약 11.01 GiB 중단 후 추가)"
+}

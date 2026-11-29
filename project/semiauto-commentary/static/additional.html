@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>추가 영상 검수 · 테니스 이벤트 중계</title>
+  <link rel="stylesheet" href="/assets/style.css"><script src="/assets/additional.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div><span class="eyebrow">TENNIS COMMENTARY / ADDITIONAL VIDEOS</span><h1>추가 영상 이벤트 검수</h1><p>새로 올린 영상의 경기 이벤트와 한국어 해설을 <strong>사람이 직접 입력·검수</strong>합니다.</p></div><div class="top-status"><span class="pill local">로컬 전용</span><p><a class="top-link" href="/">← 기존 18개 화면</a></p></div></header>
+  <div class="notice add-notice" role="note">기존 검수 완료 18개와 분리된 <strong>미검수 데이터</strong>입니다. 파일명의 종료 유형은 <strong>후보</strong>일 뿐이며, 사람이 영상을 보고 ‘검수 완료’하기 전까지 확정 데이터나 학습·평가 데이터로 쓰지 않습니다.</div>
+  <main class="workspace">
+    <aside class="sidebar" aria-label="추가 영상 선택"><div class="sidebar-heading"><h2>추가 영상</h2><span id="countAll" class="count">0</span></div><p id="addCounts" class="muted">데이터를 불러오는 중입니다.</p>
+      <section class="progress-box" aria-label="추가 영상 검수 진행률"><div class="progress-head"><span>검수 완료</span><strong id="addProgressText">0 / 0</strong></div><progress id="addProgressBar" max="28" value="0">0 / 0</progress><p id="addProgressDetail" class="small muted"></p></section>
+      <label class="sr-only" for="searchInput">영상 검색</label><input id="searchInput" type="search" placeholder="ID 또는 파일명 검색" autocomplete="off">
+      <label class="sr-only" for="stateFilter">검수 상태 필터</label><select id="stateFilter"><option value="all">전체 상태</option><option value="not_started">미입력</option><option value="in_progress">입력 중</option><option value="completed">검수 완료</option></select>
+      <label class="sr-only" for="candidateFilter">파일명 후보 필터</label><select id="candidateFilter"><option value="all">파일명 후보 전체</option></select>
+      <nav id="clipList" aria-label="추가 영상 목록"></nav><p id="listEmpty" class="muted" hidden>조건에 맞는 영상이 없습니다.</p>
+      <section class="export-box" aria-label="전체 데이터셋 내보내기"><h3>기존 18개 + 추가 영상 내보내기</h3><p class="small muted">새 버전 폴더(datasets/gold-combined-…)를 만듭니다. 학습·평가용 JSONL에는 <strong>검수 완료된 행만</strong> 들어가고, 미검수 영상은 별도 제외 목록에만 남습니다. 기존 파일은 덮어쓰지 않습니다.</p><button id="exportButton" type="button" class="button secondary">합본 새 버전으로 내보내기</button><p id="exportStatus" class="action-status" role="status"></p><div id="exportLinks" class="export-links" hidden></div></section>
+      <footer class="sidebar-footer">원본 MP4는 읽기 전용입니다.<br>입력·검수 내용은 additional_review_data/ 에 따로 저장됩니다.</footer></aside>
+    <section class="content" aria-live="polite">
+      <div id="errorPanel" class="error" role="alert" hidden></div>
+      <div id="loadingPanel" class="loading">영상 정보를 불러오는 중입니다.</div>
+      <div id="pointPanel" hidden>
+        <section class="point-heading"><div><span class="eyebrow">ADDITIONAL VIDEO</span><h2 id="pointId"></h2><p id="fileName" class="muted"></p></div><div class="heading-badges"><span id="candidateBadge" class="pill neutral"></span><span id="stateBadge" class="pill draft"></span></div></section>
+        <p id="unconfirmedNotice" class="draft-note">이 영상은 아직 사람 검수가 끝나지 않았습니다. 아래 값은 <strong>미확정 입력값</strong>이며 학습·평가 데이터에 포함되지 않습니다.</p>
+        <div class="event-layout"><section class="card video-card"><div class="card-title"><h3>경기 영상 (원본 MP4)</h3><span class="muted">위쪽 · 아래쪽은 화면 기준</span></div><video id="matchVideo" controls preload="metadata" playsinline aria-label="선택한 추가 영상"></video><p id="videoStatus" class="muted" role="status">재생 버튼으로 영상을 확인하세요.</p><p id="videoMeta" class="small muted"></p><a id="videoLink" target="_blank" rel="noopener">새 창에서 재생</a> <a id="originalVideoLink" download>원본 MP4 받기</a></section>
+          <div class="side-column">
+          <section class="card event-card" aria-label="이벤트 입력"><div class="card-title"><div><span class="eyebrow">EVENTS · HUMAN INPUT</span><h3>경기 이벤트 입력</h3></div><span id="validBadge" class="pill draft">확인 전</span></div>
+            <div class="editor-grid add-grid">
+              <label>서브 선수<select id="evServer"><option value="">선택</option><option value="위쪽">위쪽</option><option value="아래쪽">아래쪽</option></select></label>
+              <label>종료 방식<select id="evFinish"><option value="">선택</option><option value="위너">위너</option><option value="네트 실수">네트 실수</option><option value="아웃">아웃</option><option value="더블폴트">더블폴트</option><option value="서브 에이스">서브 에이스</option><option value="서비스 위너">서비스 위너</option></select></label>
+              <label>득점 선수<select id="evWinner"><option value="">선택</option><option value="위쪽">위쪽</option><option value="아래쪽">아래쪽</option></select></label>
+              <label id="serveAttemptsField" hidden>몇 번째 서브<select id="evServeAttempts"><option value="">선택</option><option value="1">첫 서브</option><option value="2">두 번째 서브 (첫 서브 폴트)</option></select></label>
+              <label>타구 수<input id="evShotCount" type="number" min="0" max="60" step="1" inputmode="numeric"></label>
+            </div>
+            <p id="candidateNotice" class="qwen-warning" hidden></p>
+            <p id="serveOnlyNote" class="small muted serve-only" hidden></p>
+            <div id="rallyEditor"><h4>샷 종류와 순서 <span id="shotLengthNote" class="small muted"></span></h4><p class="small muted">1구는 서브입니다. 위너로 끝나면 마지막 타구에 ‘위너’를 넣으세요(예: 포핸드 스트로크 위너). 아웃·네트 실수는 실수한 타구를 마지막에 적습니다.</p>
+              <div class="table-wrap"><table><thead><tr><th scope="col">순서</th><th scope="col">선수</th><th scope="col">타구 종류</th></tr></thead><tbody id="shotRows"></tbody></table></div>
+              <datalist id="shotOptions"><option value="서브"><option value="포핸드 리턴"><option value="백핸드 리턴"><option value="포핸드 슬라이스 리턴"><option value="백핸드 슬라이스 리턴"><option value="포핸드 스트로크"><option value="백핸드 스트로크"><option value="포핸드 슬라이스"><option value="백핸드 슬라이스"><option value="포핸드 발리"><option value="백핸드 발리"><option value="포핸드 드롭샷"><option value="백핸드 드롭샷"><option value="포핸드 로브"><option value="백핸드 로브"><option value="스매시"><option value="포핸드 스트로크 위너"><option value="백핸드 스트로크 위너"><option value="포핸드 다운더라인 위너"><option value="백핸드 다운더라인 위너"><option value="포핸드 크로스 위너"><option value="백핸드 크로스 위너"><option value="포핸드 리턴 위너"><option value="백핸드 리턴 위너"><option value="포핸드 발리 위너"><option value="백핸드 발리 위너"><option value="스매시 위너"></datalist>
+              <div class="button-row"><button id="addShotButton" type="button" class="button secondary">타구 추가</button><button id="removeShotButton" type="button" class="button secondary">마지막 타구 삭제</button><button id="fillCountButton" type="button" class="button secondary">타구 수 = 샷 개수</button></div></div>
+            <div class="button-row"><button id="checkEventsButton" type="button" class="button primary">입력 확인</button></div>
+            <div id="eventProblems" class="validation" hidden></div><p id="eventSummary" class="small muted"></p>
+          </section>
+          <section class="card review-card" aria-label="해설과 검수"><div class="card-title"><div><span class="eyebrow">COMMENTARY · HUMAN REVIEW</span><h3>한국어 중계 해설 · 검수</h3></div></div>
+            <label class="field-label" for="commentaryInput">한국어 중계 해설</label><textarea id="commentaryInput" class="compact" rows="4" maxlength="1000" placeholder="영상과 이벤트를 확인하고 해설을 작성하세요."></textarea>
+            <p class="small muted counter"><span id="charCount">0</span> / 1000자</p>
+            <div class="button-row"><button id="useDraftButton" type="button" class="button secondary" disabled>이벤트 기반 초안 넣기</button></div>
+            <p id="draftText" class="small muted"></p>
+            <h4>영상과 대조한 항목</h4>
+            <div class="checklist"><label><input id="checkServer" type="checkbox"> 서브 선수 정확성</label><label><input id="checkShots" type="checkbox"> 샷 종류 및 순서 정확성</label><label><input id="checkWinner" type="checkbox"> 득점 선수 정확성</label><label><input id="checkFinish" type="checkbox"> 종료 방식 정확성</label><label><input id="checkCommentary" type="checkbox"> 해설 문장 정확성</label></div>
+            <label class="field-label" for="reviewerInput">검수자</label><input id="reviewerInput" type="text" maxlength="40" autocomplete="name" placeholder="이름">
+            <label class="field-label" for="reviewComment">검수 의견</label><textarea id="reviewComment" class="compact" rows="3" maxlength="2000" placeholder="확인 근거, 애매한 장면 시점 등 (파일명 후보와 다르면 필수)"></textarea>
+            <div class="button-row"><button id="saveButton" type="button" class="button secondary">진행 상황 저장</button><button id="completeButton" type="button" class="button primary" disabled>검수 완료</button><button id="reopenButton" type="button" class="button secondary" hidden>검수 완료 취소</button></div>
+            <p id="dirtyNotice" class="dirty-note" hidden>저장하지 않은 입력이 있습니다.</p>
+            <p id="blockers" class="small blockers"></p><p id="saveStatus" class="action-status" role="status"></p>
+          </section>
+          </div></div>
+        <p class="page-footnote">‘검수 완료’는 사람이 영상과 대조해 이벤트·해설을 확인했다는 뜻입니다. 검수 완료 전 데이터는 내보내기에서도 학습·평가 JSONL에 들어가지 않습니다. 원본 MP4와 기존 18개 데이터셋은 변경하지 않습니다.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AF 정답 라벨링 · 테니스 이벤트 중계</title>
+  <link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/label_af.css"><script src="/assets/label_af.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div><span class="eyebrow">TENNIS COMMENTARY / ALCARAZ–FRITZ · INDEPENDENT EVAL LABELS</span><h1>알카라스–프리츠 정답 라벨링</h1><p>독립 평가용 정답을 사람이 직접 기록합니다. 영상을 보고 확인한 것만 입력하세요.</p></div><div class="top-status"><span class="pill local">로컬 전용</span><p><a class="top-link" href="/">기존 18개 화면</a> · <a class="top-link" href="/match">경기 포인트</a> · <a class="top-link" href="/lastshot">마지막 타구</a></p></div></header>
+  <div class="notice add-notice" role="note">독립 평가 데이터(1–3세트 = 하나의 경기). 이 화면에는 <strong>모델 예측·자동 추정값이 표시되지 않으며</strong> 어떤 값도 자동으로 채우지 않습니다. 모르면 ‘판단불가’, 추가 항목은 비워 두세요. 저장 위치: <span id="labelsFile">labels_af.csv</span></div>
+  <main class="workspace">
+    <aside class="sidebar" aria-label="포인트 선택"><div class="sidebar-heading"><h2>포인트</h2><span id="countAll" class="count">0</span></div>
+      <section class="progress-box" aria-label="라벨링 진행률"><div class="progress-head"><span>검수 진행</span><strong id="progressText">0 / 0</strong></div><progress id="progressBar" max="1" value="0"></progress><p id="progressDetail" class="small muted"></p></section>
+      <input id="searchInput" type="search" placeholder="포인트 검색 (예: S2_P014, 14)" aria-label="포인트 검색">
+      <div class="af-filter" id="filterGroup" role="group" aria-label="상태 필터"></div>
+      <nav id="pointList" class="ls-list" aria-label="포인트 목록"></nav>
+      <footer class="sidebar-footer">원본 세트 MP4는 읽기만 합니다(구간 재생).<br>단축키(입력칸 밖): Space 재생/정지 · ←/→ 1초 · Shift+←/→ 5초 · , / . 0.1초 · [ 포인트 시작 · ] 종료 3초 전</footer></aside>
+    <section class="content" aria-live="polite">
+      <div id="errorPanel" class="error" role="alert" hidden></div>
+      <div id="loadingPanel" class="loading">포인트 목록을 불러오는 중입니다.</div>
+      <div id="pointPanel" hidden>
+        <div class="af-idbar" aria-label="현재 포인트"><div><span id="setBig" class="af-set"></span><span id="pointId" class="af-pid"></span><div id="pointMeta" class="af-sub"></div></div><div class="heading-badges"><span id="confBadge" class="pill neutral"></span><span id="stateBadge" class="pill draft"></span></div></div>
+        <div id="labelNotice" class="af-relabel" role="alert" hidden></div>
+        <div class="event-layout"><section class="card video-card"><div class="card-title"><h3>포인트 영상</h3><span class="muted">위쪽 · 아래쪽은 화면 기준</span></div>
+            <video id="afVideo" preload="auto" playsinline aria-label="포인트 영상"></video>
+            <div class="segment-bar"><div class="ls-frame-row"><span class="segment-clock af-clock" id="segmentClock">-</span></div>
+              <div class="button-row ls-transport"><button id="startButton" type="button" class="button secondary">⏮ 포인트 시작</button><button id="back5Button" type="button" class="button secondary">−5초</button><button id="back1Button" type="button" class="button secondary">−1초</button><button id="playButton" type="button" class="button primary">재생</button><button id="fwd1Button" type="button" class="button secondary">+1초</button><button id="fwd5Button" type="button" class="button secondary">+5초</button><button id="endButton" type="button" class="button secondary">종료 3초 전 ⏭</button></div>
+              <div class="button-row segment-options"><label class="ls-speed">재생 속도<select id="speedSelect"><option value="0.25">0.25배</option><option value="0.5">0.5배</option><option value="1" selected>1배</option></select></label><label><input id="stopCheck" type="checkbox" class="inline-check" checked> 포인트 끝에서 멈춤</label><label><input id="postCheck" type="checkbox" class="inline-check"> 종료 후 장면까지</label></div></div>
+            <p id="videoStatus" class="muted" role="status">영상을 불러오는 중입니다.</p>
+            <div id="segNotice" class="af-seg" hidden></div>
+            <section class="af-segedit" aria-label="포인트 구간 수정">
+              <div class="af-seghead"><strong>포인트 구간</strong><span id="segRange" class="af-clock"></span><span id="segOrigin" class="af-sub2"></span></div>
+              <ul id="segFlags" class="af-flags"></ul>
+              <label class="af-sub2"><input id="editCheck" type="checkbox" class="inline-check"> 구간 수정 모드 — 원본 영상 앞뒤 장면을 자유롭게 이동(구간 밖으로 탐색 가능)</label>
+              <div id="segEditor" hidden>
+                <div class="button-row"><button id="back01Button" type="button" class="button secondary">−0.1초</button><button id="fwd01Button" type="button" class="button secondary">+0.1초</button><button id="prevEndButton" type="button" class="button secondary">이전 구간 끝으로</button><button id="nextStartButton" type="button" class="button secondary">다음 구간 시작으로</button></div>
+                <div class="af-times"><label>시작(초) <input id="segStart" type="number" step="0.001" min="0"></label><button id="startHereButton" type="button" class="button secondary">현재 위치 → 시작</button>
+                  <label>끝(초) <input id="segEnd" type="number" step="0.001" min="0"></label><button id="endHereButton" type="button" class="button secondary">현재 위치 → 끝</button>
+                  <button id="applyRangeButton" type="button" class="button primary">시간 조정 저장</button></div>
+                <div class="button-row"><button id="splitButton" type="button" class="button secondary">✂ 현재 위치에서 포인트 분리</button><button id="mergePrevButton" type="button" class="button secondary">← 이전 구간과 병합</button><button id="mergeNextButton" type="button" class="button secondary">다음 구간과 병합 →</button></div>
+                <div class="button-row"><button id="confirmSegButton" type="button" class="button secondary">구간 정상 확인</button><button id="excludeSegButton" type="button" class="button secondary">포인트 아님(제외)</button><button id="includeSegButton" type="button" class="button secondary">포인트로 포함</button></div>
+                <div class="af-times"><label class="af-grow">수정 사유(선택) <input id="segReason" type="text" maxlength="300" placeholder="예: 듀스 코트 서브 다음 애드 코트 서브 — 두 포인트" class="af-full"></label></div>
+                <p class="af-sub2">구간 수정은 segments/segments_af.json 에만 기록됩니다(원본 MP4·자동 분할 결과는 그대로). 분리·병합하면 새 포인트 ID가 만들어지고 원래 ID는 ‘대체됨’으로 남습니다. 첫 서브 폴트 뒤 두 번째 서브는 같은 포인트이므로 분리하지 마세요.</p>
+              </div>
+              <p id="segStatus" class="action-status" role="status"></p>
+            </section></section>
+          <div class="side-column"><section class="card event-card" aria-label="정답 라벨 입력"><div class="card-title"><div><span class="eyebrow">HUMAN LABEL</span><h3>정답 기록</h3></div><span id="dirtyBadge" class="pill neutral">저장됨</span></div>
+              <div class="af-row"><h4 class="af-req">1. 서브 선수</h4><div class="af-group" id="g_server" role="radiogroup" aria-label="서브 선수"></div></div>
+              <div class="af-row"><h4 class="af-req">2. 득점 선수</h4><div class="af-group" id="g_point_winner" role="radiogroup" aria-label="득점 선수"></div></div>
+              <div class="af-row"><h4 class="af-req">3. 종료 방식</h4><div class="af-group" id="g_finish_type" role="radiogroup" aria-label="종료 방식"></div><span id="phaseBadge" class="af-phase">상위 그룹: -</span></div>
+              <div class="af-row"><h4 class="af-req">4. 정답 확실성</h4><div class="af-group" id="g_certainty" role="radiogroup" aria-label="정답 확실성"></div></div>
+              <div class="af-row"><h4>5. 검수 메모</h4><textarea id="noteInput" class="af-note" maxlength="1000" placeholder="예: 공이 선수에 가려 착지 불명확, 리턴이 네트 상단 맞고 나감"></textarea></div>
+              <div class="af-extra"><p>추가 기록 — 확인할 수 있을 때만 선택(비워 둬도 저장됨)</p>
+                <div class="af-row"><h4>OUT 판정 표시</h4><div class="af-group" id="g_out_display" role="radiogroup" aria-label="OUT 판정 표시"></div></div>
+                <div class="af-row"><h4>서브 리턴 유형</h4><div class="af-group" id="g_return_type" role="radiogroup" aria-label="서브 리턴 유형"></div></div>
+                <div class="af-row"><h4>마지막 타구 선수</h4><div class="af-group" id="g_last_hitter" role="radiogroup" aria-label="마지막 타구 선수"></div></div>
+                <div class="af-row"><h4>영상 구간 문제</h4><div class="af-group" id="g_segment_issue" role="radiogroup" aria-label="영상 구간 문제"></div></div>
+                <label class="field-label" for="reviewerInput">검수자</label><input id="reviewerInput" type="text" maxlength="40" autocomplete="name" placeholder="이름"></div>
+              <div id="warnPanel" class="af-warn" hidden></div>
+              <div class="button-row"><button id="prevButton" type="button" class="button secondary">← 이전</button><button id="saveButton" type="button" class="button secondary">저장</button><button id="saveNextButton" type="button" class="button primary">저장 후 다음 포인트</button><button id="nextButton" type="button" class="button secondary">다음 →</button></div>
+              <div class="af-exclude-row"><button id="excludePointButton" type="button" class="button secondary af-exclude">포인트 아님(제외)</button><span class="af-sub2">실제 포인트가 없는 영상(리플레이·클로즈업·광고 등)이면 정답 입력 없이 제외합니다. 진행률·평가에서 빠지며 저장된 라벨·메모는 지우지 않습니다. ‘제외’ 필터에서 ‘포인트로 포함’으로 되돌릴 수 있습니다.</span></div>
+              <p id="saveStatus" class="action-status" role="status"></p></section></div></div>
+        <p class="page-footnote">저장하면 labels_af.csv 를 원자적으로 다시 쓰고, 덮어쓰기 전 파일은 label_state/backups/ 에 보관합니다. 서버는 요청한 포인트 ID와 저장한 포인트 ID가 같은지, 저장 후 파일 내용이 요청과 같은지 확인합니다. 상위 그룹(서브 종료·랠리 종료)은 종료 방식에서 자동 계산됩니다.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

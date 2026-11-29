@@ -1,0 +1,42 @@
+/* /label-af 전용 스타일. 서버 CSP(style-src 'self')가 HTML 안의 <style>·style="" 을 막으므로 외부 파일로 둔다. */
+    .af-idbar{position:sticky;top:0;z-index:5;background:#0f2b27;color:#fff;border-radius:12px;padding:12px 18px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .af-idbar .af-set{font-size:22px;font-weight:800;color:var(--lime);margin-right:14px}.af-idbar .af-pid{font-size:30px;font-weight:850;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+    .af-idbar .af-sub{font-size:12px;color:#c8dad4}
+    .af-row{margin-top:12px}.af-row h4{margin:0 0 6px;font-size:12px}.af-req::after{content:' *';color:#b3261e}
+    .af-phase{display:inline-block;margin-top:6px;font-size:12px;background:#eef3fb;color:#28487a;border-radius:7px;padding:3px 9px}
+    .af-extra{margin-top:14px;padding:10px 12px;border:1px dashed #c9d3da;border-radius:10px;background:#fbfcfd}.af-extra>p{font-size:11px;color:var(--muted)}
+    .af-warn{font-size:12px;color:#8a5900;background:#fff5df;padding:9px 11px;border-radius:8px;margin-top:10px}.af-warn ul{margin:4px 0 0;padding-left:18px}
+    .af-ok{color:#1f6a3f;font-weight:700}.af-err{color:#9a2b20;font-weight:700}
+    .af-filter{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}.af-filter .button{padding:4px 8px;font-size:11px}.af-filter .button[aria-pressed="true"]{background:var(--green);color:#fff}
+    .af-item{width:100%;text-align:left;border:1px solid transparent;border-radius:8px;padding:6px 9px;background:transparent;cursor:pointer;font-size:12px;display:flex;justify-content:space-between;gap:6px;color:var(--ink)}
+    .af-item:hover{background:#eef4ef}.af-item[aria-current="true"]{background:#e9f3e8;border-color:#a5c9a3;box-shadow:inset 3px 0 var(--green)}
+    .af-item .af-st{font-size:10px;font-weight:700}.st-done{color:#1f6a3f}.st-uncertain{color:#8a5900}.st-undecidable{color:#8c3125}.st-not_started{color:#8896a0}
+    .af-sethead{font-size:11px;font-weight:800;color:var(--muted);margin:10px 0 2px}
+    .af-clock{font-variant-numeric:tabular-nums}.af-seg{font-size:11px;background:#fff4de;color:#7a5200;border-radius:8px;padding:6px 9px;margin-top:8px}
+    textarea.af-note{min-height:64px;margin-top:4px;font-size:13px;background:#fff;border-color:var(--line);color:var(--ink);padding:8px 10px;line-height:1.6}
+    .af-segedit{margin-top:12px;border:1px solid #d6dde3;border-radius:10px;padding:10px 12px;background:#fbfcfd}
+    .af-segedit .af-seghead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:13px}.af-sub2{font-size:11px;color:var(--muted)}
+    .af-flags{margin:8px 0 0;padding:0;list-style:none;font-size:12px}.af-flags li{padding:5px 8px;border-radius:7px;margin-top:4px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .af-flags .lv-strong{background:#fde8e4;color:#8c2a1b}.af-flags .lv-review{background:#fff4de;color:#7a5200}.af-flags .lv-info{background:#eef3f6;color:#4a5a66}
+    .af-flags .button{padding:3px 8px;font-size:11px}
+    .af-times{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:12px}.af-times input[type=number]{width:110px;padding:5px 7px}
+    .af-segedit .button-row{margin-top:8px}.af-segedit .button{padding:6px 10px;font-size:12px}
+    .af-relabel{font-size:13px;font-weight:700;color:#7a2d00;background:#ffe9d6;border:1px solid #f3b98a;border-radius:9px;padding:9px 12px;margin-bottom:12px}
+    .af-edit-on video{outline:3px solid #e08a00}
+    .st-stale,.st-relabel{color:#b34a00}.st-retired{color:#8896a0;text-decoration:line-through}
+
+/* 선택 버튼(라디오 그룹): 선택 = 진한 초록 배경·흰 글씨·✓, 미선택 = 기존 흰 배경(.secondary) */
+.af-group{display:flex;gap:6px;flex-wrap:wrap}
+.af-group .button{padding:7px 12px;transition:background .08s,color .08s}
+.af-group .button[aria-checked="true"]{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 0 0 2px #13624e33}
+.af-group .button[aria-checked="true"]::before{content:"✓ ";font-weight:800}
+.af-group .button[aria-checked="false"]{background:#fff;color:var(--green);border-color:#cbded3}
+.af-group .button:focus-visible{outline:3px solid #70ac80;outline-offset:2px}
+.af-grow{flex:1}.af-full{width:100%}
+
+/* 정답 기록 영역의 '포인트 아님(제외)' / '포인트로 포함' */
+.af-exclude-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed #d6dde3}
+.af-exclude-row .af-sub2{flex:1;min-width:200px}
+.af-exclude{color:#8c3125;border-color:#e5b6b0}
+.af-exclude[data-mode="include"]{color:var(--green);border-color:#a5c9a3;background:#eef7ee}
+.af-excluded-note{color:#5a3b00;background:#fff3dc;border-color:#f0dcb0}
