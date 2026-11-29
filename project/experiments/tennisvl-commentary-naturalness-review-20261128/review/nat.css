@@ -1,0 +1,7 @@
+.nav{margin:8px 0 4px;font-size:15px} .nav a{color:inherit}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0} @media(max-width:760px){.pair{grid-template-columns:1fr}}
+.cm{border:1px solid var(--ln);border-radius:8px;padding:10px 12px;background:var(--bg)} .cm .txt{font-size:17px;line-height:1.6;margin:4px 0 8px}
+.cm h3{margin:0;font-size:15px} .q{font-size:13px;color:var(--mu);margin-top:6px} .q label{margin-right:10px;white-space:nowrap;color:var(--fg);font-size:14px}
+.ver{font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid var(--ln);margin-left:6px}
+details.vid video{width:420px;max-width:100%} .sum td,.sum th{border-bottom:1px solid var(--ln);padding:3px 10px;text-align:left}
+.tp{font-family:ui-monospace,monospace;font-size:13px;color:var(--mu)} .ex{font-size:17px;margin:6px 0}

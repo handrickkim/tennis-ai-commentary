@@ -1,0 +1,440 @@
+{
+ "note": "r1/epoch2 저장 예측만 사용(새 추론 없음). 7건 보정은 민감도(가상 라벨). 자연스러움은 자동 지표로 확정하지 않음. 검증 340 반복 사용 → 낙관 편향 가능. 공식 테스트·AF 미사용.",
+ "v1_reproduces_demo": "340/340",
+ "pos": {
+  "original": {
+   "v1": {
+    "fact_server": [
+     0.9971,
+     340
+    ],
+    "fact_winner": [
+     0.7118,
+     340
+    ],
+    "fact_count_exact": [
+     0.6382,
+     340
+    ],
+    "fact_count_within1": 0.9235,
+    "fact_phase": [
+     0.8059,
+     340
+    ],
+    "all_stated_facts_ok": 0.3353,
+    "severity": {
+     "none": 114,
+     "minor": 109,
+     "critical": 98,
+     "major": 19
+    },
+    "gold2_serve_end_called_rally": 50,
+    "info_stated": {
+     "server": 340,
+     "winner": 340,
+     "count": 340,
+     "phase": 340
+    },
+    "unsupported_vs_input(점검 규칙 위반 문장 수)": 64,
+    "unsupported_types": {
+     "H 검증되지 않은 랠리 표현": 64
+    },
+    "fh_bh_in_text": 0,
+    "hangul_count_words": 0,
+    "fallback_safe_sentence": 0,
+    "name_repeated_in_commentary": 271,
+    "distinct_text_ratio": 0.1235,
+    "cross_point_duplicate_rate": 0.9853,
+    "n_templates_used": 5,
+    "top_template_share": 0.6118,
+    "template_entropy_bits": 1.579,
+    "adjacent_same_template_in_match": 0.4303,
+    "adjacent_same_text_in_match": 0.0681,
+    "mean_chars": 45.3,
+    "mean_words": 11.0
+   },
+   "v2": {
+    "fact_server": [
+     0.9971,
+     340
+    ],
+    "fact_winner": [
+     0.7118,
+     340
+    ],
+    "fact_count_exact": [
+     0.6382,
+     340
+    ],
+    "fact_count_within1": 0.9235,
+    "fact_phase": [
+     0.9647,
+     340
+    ],
+    "all_stated_facts_ok": 0.4618,
+    "severity": {
+     "none": 157,
+     "minor": 66,
+     "critical": 98,
+     "major": 19
+    },
+    "gold2_serve_end_called_rally": 7,
+    "info_stated": {
+     "server": 340,
+     "winner": 340,
+     "count": 340,
+     "phase": 340
+    },
+    "unsupported_vs_input(점검 규칙 위반 문장 수)": 0,
+    "unsupported_types": {},
+    "fh_bh_in_text": 0,
+    "hangul_count_words": 0,
+    "fallback_safe_sentence": 0,
+    "name_repeated_in_commentary": 0,
+    "distinct_text_ratio": 0.2529,
+    "cross_point_duplicate_rate": 0.9353,
+    "n_templates_used": 21,
+    "top_template_share": 0.1206,
+    "template_entropy_bits": 4.113,
+    "adjacent_same_template_in_match": 0.0836,
+    "adjacent_same_text_in_match": 0.0402,
+    "mean_chars": 40.2,
+    "mean_words": 10.0
+   },
+   "paired_all_facts_ok": {
+    "v1_only": 0,
+    "v2_only": 43,
+    "mcnemar_p": 0.0
+   },
+   "winner_claim_changed_v1_v2": 0,
+   "server_claim_changed_v1_v2": 0
+  },
+  "assumed7": {
+   "v1": {
+    "fact_server": [
+     0.9971,
+     340
+    ],
+    "fact_winner": [
+     0.7324,
+     340
+    ],
+    "fact_count_exact": [
+     0.6382,
+     340
+    ],
+    "fact_count_within1": 0.9235,
+    "fact_phase": [
+     0.8059,
+     340
+    ],
+    "all_stated_facts_ok": 0.3441,
+    "severity": {
+     "none": 117,
+     "minor": 113,
+     "critical": 91,
+     "major": 19
+    },
+    "gold2_serve_end_called_rally": 50,
+    "info_stated": {
+     "server": 340,
+     "winner": 340,
+     "count": 340,
+     "phase": 340
+    },
+    "unsupported_vs_input(점검 규칙 위반 문장 수)": 64,
+    "unsupported_types": {
+     "H 검증되지 않은 랠리 표현": 64
+    },
+    "fh_bh_in_text": 0,
+    "hangul_count_words": 0,
+    "fallback_safe_sentence": 0,
+    "name_repeated_in_commentary": 271,
+    "distinct_text_ratio": 0.1235,
+    "cross_point_duplicate_rate": 0.9853,
+    "n_templates_used": 5,
+    "top_template_share": 0.6118,
+    "template_entropy_bits": 1.579,
+    "adjacent_same_template_in_match": 0.4303,
+    "adjacent_same_text_in_match": 0.0681,
+    "mean_chars": 45.3,
+    "mean_words": 11.0
+   },
+   "v2": {
+    "fact_server": [
+     0.9971,
+     340
+    ],
+    "fact_winner": [
+     0.7324,
+     340
+    ],
+    "fact_count_exact": [
+     0.6382,
+     340
+    ],
+    "fact_count_within1": 0.9235,
+    "fact_phase": [
+     0.9647,
+     340
+    ],
+    "all_stated_facts_ok": 0.4706,
+    "severity": {
+     "none": 160,
+     "minor": 70,
+     "critical": 91,
+     "major": 19
+    },
+    "gold2_serve_end_called_rally": 7,
+    "info_stated": {
+     "server": 340,
+     "winner": 340,
+     "count": 340,
+     "phase": 340
+    },
+    "unsupported_vs_input(점검 규칙 위반 문장 수)": 0,
+    "unsupported_types": {},
+    "fh_bh_in_text": 0,
+    "hangul_count_words": 0,
+    "fallback_safe_sentence": 0,
+    "name_repeated_in_commentary": 0,
+    "distinct_text_ratio": 0.2529,
+    "cross_point_duplicate_rate": 0.9353,
+    "n_templates_used": 21,
+    "top_template_share": 0.1206,
+    "template_entropy_bits": 4.113,
+    "adjacent_same_template_in_match": 0.0836,
+    "adjacent_same_text_in_match": 0.0402,
+    "mean_chars": 40.2,
+    "mean_words": 10.0
+   },
+   "paired_all_facts_ok": {
+    "v1_only": 0,
+    "v2_only": 43,
+    "mcnemar_p": 0.0
+   },
+   "winner_claim_changed_v1_v2": 0,
+   "server_claim_changed_v1_v2": 0
+  }
+ },
+ "name": {
+  "original": {
+   "v1": {
+    "fact_server": [
+     0.9971,
+     340
+    ],
+    "fact_winner": [
+     0.7118,
+     340
+    ],
+    "fact_count_exact": [
+     0.6382,
+     340
+    ],
+    "fact_count_within1": 0.9235,
+    "fact_phase": [
+     0.8059,
+     340
+    ],
+    "all_stated_facts_ok": 0.3353,
+    "severity": {
+     "none": 114,
+     "minor": 109,
+     "critical": 98,
+     "major": 19
+    },
+    "gold2_serve_end_called_rally": 50,
+    "info_stated": {
+     "server": 340,
+     "winner": 340,
+     "count": 340,
+     "phase": 340
+    },
+    "unsupported_vs_input(점검 규칙 위반 문장 수)": 64,
+    "unsupported_types": {
+     "H 검증되지 않은 랠리 표현": 64
+    },
+    "fh_bh_in_text": 0,
+    "hangul_count_words": 0,
+    "fallback_safe_sentence": 0,
+    "name_repeated_in_commentary": 271,
+    "distinct_text_ratio": 0.6412,
+    "cross_point_duplicate_rate": 0.5794,
+    "n_templates_used": 5,
+    "top_template_share": 0.6118,
+    "template_entropy_bits": 1.579,
+    "adjacent_same_template_in_match": 0.4303,
+    "adjacent_same_text_in_match": 0.0433,
+    "mean_chars": 54.6,
+    "mean_words": 11.0
+   },
+   "v2": {
+    "fact_server": [
+     0.9971,
+     340
+    ],
+    "fact_winner": [
+     0.7118,
+     340
+    ],
+    "fact_count_exact": [
+     0.6382,
+     340
+    ],
+    "fact_count_within1": 0.9235,
+    "fact_phase": [
+     0.9647,
+     340
+    ],
+    "all_stated_facts_ok": 0.4618,
+    "severity": {
+     "none": 157,
+     "minor": 66,
+     "critical": 98,
+     "major": 19
+    },
+    "gold2_serve_end_called_rally": 7,
+    "info_stated": {
+     "server": 340,
+     "winner": 340,
+     "count": 340,
+     "phase": 340
+    },
+    "unsupported_vs_input(점검 규칙 위반 문장 수)": 0,
+    "unsupported_types": {},
+    "fh_bh_in_text": 0,
+    "hangul_count_words": 0,
+    "fallback_safe_sentence": 0,
+    "name_repeated_in_commentary": 0,
+    "distinct_text_ratio": 0.8088,
+    "cross_point_duplicate_rate": 0.3441,
+    "n_templates_used": 21,
+    "top_template_share": 0.1206,
+    "template_entropy_bits": 4.113,
+    "adjacent_same_template_in_match": 0.0836,
+    "adjacent_same_text_in_match": 0.0279,
+    "mean_chars": 45.8,
+    "mean_words": 10.0
+   },
+   "paired_all_facts_ok": {
+    "v1_only": 0,
+    "v2_only": 43,
+    "mcnemar_p": 0.0
+   },
+   "winner_claim_changed_v1_v2": 0,
+   "server_claim_changed_v1_v2": 0
+  },
+  "assumed7": {
+   "v1": {
+    "fact_server": [
+     0.9971,
+     340
+    ],
+    "fact_winner": [
+     0.7324,
+     340
+    ],
+    "fact_count_exact": [
+     0.6382,
+     340
+    ],
+    "fact_count_within1": 0.9235,
+    "fact_phase": [
+     0.8059,
+     340
+    ],
+    "all_stated_facts_ok": 0.3441,
+    "severity": {
+     "none": 117,
+     "minor": 113,
+     "critical": 91,
+     "major": 19
+    },
+    "gold2_serve_end_called_rally": 50,
+    "info_stated": {
+     "server": 340,
+     "winner": 340,
+     "count": 340,
+     "phase": 340
+    },
+    "unsupported_vs_input(점검 규칙 위반 문장 수)": 64,
+    "unsupported_types": {
+     "H 검증되지 않은 랠리 표현": 64
+    },
+    "fh_bh_in_text": 0,
+    "hangul_count_words": 0,
+    "fallback_safe_sentence": 0,
+    "name_repeated_in_commentary": 271,
+    "distinct_text_ratio": 0.6412,
+    "cross_point_duplicate_rate": 0.5794,
+    "n_templates_used": 5,
+    "top_template_share": 0.6118,
+    "template_entropy_bits": 1.579,
+    "adjacent_same_template_in_match": 0.4303,
+    "adjacent_same_text_in_match": 0.0433,
+    "mean_chars": 54.6,
+    "mean_words": 11.0
+   },
+   "v2": {
+    "fact_server": [
+     0.9971,
+     340
+    ],
+    "fact_winner": [
+     0.7324,
+     340
+    ],
+    "fact_count_exact": [
+     0.6382,
+     340
+    ],
+    "fact_count_within1": 0.9235,
+    "fact_phase": [
+     0.9647,
+     340
+    ],
+    "all_stated_facts_ok": 0.4706,
+    "severity": {
+     "none": 160,
+     "minor": 70,
+     "critical": 91,
+     "major": 19
+    },
+    "gold2_serve_end_called_rally": 7,
+    "info_stated": {
+     "server": 340,
+     "winner": 340,
+     "count": 340,
+     "phase": 340
+    },
+    "unsupported_vs_input(점검 규칙 위반 문장 수)": 0,
+    "unsupported_types": {},
+    "fh_bh_in_text": 0,
+    "hangul_count_words": 0,
+    "fallback_safe_sentence": 0,
+    "name_repeated_in_commentary": 0,
+    "distinct_text_ratio": 0.8088,
+    "cross_point_duplicate_rate": 0.3441,
+    "n_templates_used": 21,
+    "top_template_share": 0.1206,
+    "template_entropy_bits": 4.113,
+    "adjacent_same_template_in_match": 0.0836,
+    "adjacent_same_text_in_match": 0.0279,
+    "mean_chars": 45.8,
+    "mean_words": 10.0
+   },
+   "paired_all_facts_ok": {
+    "v1_only": 0,
+    "v2_only": 43,
+    "mcnemar_p": 0.0
+   },
+   "winner_claim_changed_v1_v2": 0,
+   "server_claim_changed_v1_v2": 0
+  }
+ },
+ "human_review": {
+  "pairs": 40,
+  "templates": 36
+ }
+}

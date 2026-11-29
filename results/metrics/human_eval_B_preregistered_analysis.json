@@ -1,0 +1,139 @@
+{
+ "n_raters_included": 3,
+ "raters": [
+  "R1",
+  "R2",
+  "R3"
+ ],
+ "rater_status": {
+  "R1": {
+   "included": true
+  },
+  "R2": {
+   "included": true
+  },
+  "R3": {
+   "included": true
+  },
+  "R4": {
+   "consent": false,
+   "stage1_saved": 0,
+   "stage2_saved": 0
+  },
+  "R5": {
+   "consent": false,
+   "stage1_saved": 0,
+   "stage2_saved": 0
+  },
+  "R6": {
+   "consent": false,
+   "stage1_saved": 0,
+   "stage2_saved": 0
+  }
+ },
+ "n_items": 108,
+ "manifest_sha256": "8092a86eb011276218180a386bcb0955af6ed7bdb8fe976cc62d8889f0e652d8",
+ "natural": {
+  "v2_mean": 4.565,
+  "v3_1_mean": 4.201,
+  "diff_mean(v3_1-v2)": -0.364,
+  "boot95": [
+   -0.481,
+   -0.244
+  ],
+  "alpha_interval": 0.15,
+  "by_stratum": {
+   "n1/ret": -0.593,
+   "n1/srv": -0.259,
+   "n12/ret": -0.444,
+   "n12/srv": -0.704,
+   "n2/ret": 0.222,
+   "n2s/srv": -0.556,
+   "n34/ret": 0.0,
+   "n34/srv": -0.556,
+   "n58/ret": -0.37,
+   "n58/srv": -0.444,
+   "n911/ret": -0.296,
+   "n911/srv": -0.37
+  }
+ },
+ "broadcast": {
+  "v2_mean": 4.562,
+  "v3_1_mean": 4.201,
+  "diff_mean(v3_1-v2)": -0.361,
+  "boot95": [
+   -0.481,
+   -0.238
+  ],
+  "alpha_interval": 0.156,
+  "by_stratum": {
+   "n1/ret": -0.593,
+   "n1/srv": -0.259,
+   "n12/ret": -0.444,
+   "n12/srv": -0.704,
+   "n2/ret": 0.222,
+   "n2s/srv": -0.556,
+   "n34/ret": 0.0,
+   "n34/srv": -0.556,
+   "n58/ret": -0.37,
+   "n58/srv": -0.444,
+   "n911/ret": -0.259,
+   "n911/srv": -0.37
+  }
+ },
+ "preference": {
+  "v3_1": 67,
+  "v2": 172,
+  "동률": 85,
+  "tie_rate": 0.262,
+  "sign_test_p": 0.0,
+  "fleiss_kappa": 0.003
+ },
+ "factual": {
+  "v2": {
+   "winner": {
+    "맞음": 270,
+    "틀림": 23,
+    "확인 불가": 31
+   },
+   "server": {
+    "맞음": 295,
+    "틀림": 4,
+    "확인 불가": 25
+   },
+   "count": {
+    "맞음": 279,
+    "틀림": 15,
+    "확인 불가": 30
+   },
+   "misleading_있음": 80,
+   "n_judgments": 324
+  },
+  "v3_1": {
+   "winner": {
+    "맞음": 270,
+    "틀림": 23,
+    "확인 불가": 31
+   },
+   "server": {
+    "맞음": 295,
+    "틀림": 4,
+    "확인 불가": 25
+   },
+   "count": {
+    "맞음": 279,
+    "틀림": 15,
+    "확인 불가": 30
+   },
+   "misleading_있음": 85,
+   "n_judgments": 324
+  },
+  "misleading_mcnemar": {
+   "v2만": 2,
+   "v3_1만": 7,
+   "p": 0.179688
+  },
+  "note": "입력은 TennisVL 정답 라벨 — 사실 판단 결과는 VLM 성능이 아니라 문장 전달 정확도·라벨 정확도를 반영"
+ },
+ "verdict": "사전 등록 기준으로 차이를 확인하지 못함"
+}

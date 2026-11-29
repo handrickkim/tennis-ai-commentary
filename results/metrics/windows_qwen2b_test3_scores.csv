@@ -1,0 +1,7 @@
+﻿video,id,model,preparation,forward_swing,impact_uncertainty,follow_through,grounding,clarity,total
+#5_FH_02_002.450-004.610.mp4,01-B,base,0,0,0,0,0,0,0
+#5_FH_02_002.450-004.610.mp4,01-A,lora,1,1,0,1,1,0,4
+#5_FH_04_016.680-018.920.mp4,02-B,base,1,1,1,0,0,0,3
+#5_FH_04_016.680-018.920.mp4,02-A,lora,2,1,1,0,0,0,4
+#5_FH_05_023.040-025.260.mp4,03-A,base,1,1,1,0,2,0,5
+#5_FH_05_023.040-025.260.mp4,03-B,lora,1,1,1,1,1,0,5

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCR + Qwen 해설 데모</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>테니스 AI 해설 — 점수판 OCR + Qwen + 5필드 연결기 (실험 데모)</h1>
+  <p class="banner">OCR 판별·Qwen 예측·해설은 <b>미리 실행해 저장한 결과</b>입니다(실시간 모델 추론 아님). <span class="live-tag">실시간</span> 표시는 CPU 해설 연결기(규칙 문장+점검)뿐입니다.</p>
+  <p class="banner" id="note"></p>
+</header>
+<main>
+  <aside>
+    <div class="filters">
+      <select id="ds"><option value="">전체</option></select>
+      <select id="src"><option value="">최종 출처 전체</option><option>OCR</option><option>Qwen</option><option>unknown</option></select>
+    </div>
+    <ul id="list"></ul>
+  </aside>
+  <section id="detail"><p>왼쪽에서 항목을 선택하세요.</p></section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

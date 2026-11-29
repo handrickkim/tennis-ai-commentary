@@ -1,0 +1,309 @@
+{
+ "n": 340,
+ "matches": 17,
+ "systems": {
+  "always_server": {
+   "pw_acc": 0.6706,
+   "pw_macro_f1": 0.4014,
+   "server_win_PRF": [
+    0.6706,
+    1.0,
+    0.8028
+   ],
+   "receiver_win_PRF": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "confusion(정답→예측)": {
+    "서버 득점→서버 득점": 228,
+    "서버 득점→리시버 득점": 0,
+    "리시버 득점→서버 득점": 112,
+    "리시버 득점→리시버 득점": 0
+   }
+  },
+  "base": {
+   "pw_acc": 0.5206,
+   "pw_macro_f1": 0.5104,
+   "server_win_PRF": [
+    0.7019,
+    0.4956,
+    0.581
+   ],
+   "receiver_win_PRF": [
+    0.3575,
+    0.5714,
+    0.4399
+   ],
+   "confusion(정답→예측)": {
+    "서버 득점→서버 득점": 113,
+    "서버 득점→리시버 득점": 115,
+    "리시버 득점→서버 득점": 48,
+    "리시버 득점→리시버 득점": 64
+   },
+   "server_acc": 0.5441,
+   "end_phase_acc": 0.0,
+   "last_shot_acc": 0.3559,
+   "shot_exact": 0.0618,
+   "shot_within1": 0.0676,
+   "json_parsed": 340
+  },
+  "f42": {
+   "pw_acc": 0.5941,
+   "pw_macro_f1": 0.5054,
+   "server_win_PRF": [
+    0.6758,
+    0.7588,
+    0.7149
+   ],
+   "receiver_win_PRF": [
+    0.3452,
+    0.2589,
+    0.2959
+   ],
+   "confusion(정답→예측)": {
+    "서버 득점→서버 득점": 173,
+    "서버 득점→리시버 득점": 55,
+    "리시버 득점→서버 득점": 83,
+    "리시버 득점→리시버 득점": 29
+   },
+   "server_acc": 0.8559,
+   "end_phase_acc": 0.9059,
+   "last_shot_acc": 0.0,
+   "shot_exact": null,
+   "shot_within1": null,
+   "json_parsed": 340
+  },
+  "r1/epoch1": {
+   "pw_acc": 0.6941,
+   "pw_macro_f1": 0.6126,
+   "server_win_PRF": [
+    0.7313,
+    0.8596,
+    0.7903
+   ],
+   "receiver_win_PRF": [
+    0.5556,
+    0.3571,
+    0.4348
+   ],
+   "confusion(정답→예측)": {
+    "서버 득점→서버 득점": 196,
+    "서버 득점→리시버 득점": 32,
+    "리시버 득점→서버 득점": 72,
+    "리시버 득점→리시버 득점": 40
+   },
+   "server_acc": 0.9853,
+   "end_phase_acc": 0.9324,
+   "last_shot_acc": 0.5706,
+   "shot_exact": 0.6647,
+   "shot_within1": 0.9618,
+   "json_parsed": 340
+  },
+  "r1/epoch2": {
+   "pw_acc": 0.7118,
+   "pw_macro_f1": 0.6324,
+   "server_win_PRF": [
+    0.7407,
+    0.8772,
+    0.8032
+   ],
+   "receiver_win_PRF": [
+    0.6,
+    0.375,
+    0.4615
+   ],
+   "confusion(정답→예측)": {
+    "서버 득점→서버 득점": 200,
+    "서버 득점→리시버 득점": 28,
+    "리시버 득점→서버 득점": 70,
+    "리시버 득점→리시버 득점": 42
+   },
+   "server_acc": 0.9971,
+   "end_phase_acc": 0.9647,
+   "last_shot_acc": 0.5794,
+   "shot_exact": 0.6382,
+   "shot_within1": 0.9235,
+   "json_parsed": 340
+  },
+  "balanced_pw/epoch2": {
+   "pw_acc": 0.6029,
+   "pw_macro_f1": 0.5765,
+   "server_win_PRF": [
+    0.736,
+    0.636,
+    0.6824
+   ],
+   "receiver_win_PRF": [
+    0.4196,
+    0.5357,
+    0.4706
+   ],
+   "confusion(정답→예측)": {
+    "서버 득점→서버 득점": 145,
+    "서버 득점→리시버 득점": 83,
+    "리시버 득점→서버 득점": 52,
+    "리시버 득점→리시버 득점": 60
+   },
+   "server_acc": 0.9971,
+   "end_phase_acc": 0.9618,
+   "last_shot_acc": 0.6029,
+   "shot_exact": 0.6735,
+   "shot_within1": 0.9676,
+   "json_parsed": 340
+  },
+  "s2/epoch1": {
+   "pw_acc": 0.6441,
+   "pw_macro_f1": 0.5944,
+   "server_win_PRF": [
+    0.7316,
+    0.7412,
+    0.7364
+   ],
+   "receiver_win_PRF": [
+    0.4587,
+    0.4464,
+    0.4525
+   ],
+   "confusion(정답→예측)": {
+    "서버 득점→서버 득점": 169,
+    "서버 득점→리시버 득점": 59,
+    "리시버 득점→서버 득점": 62,
+    "리시버 득점→리시버 득점": 50
+   },
+   "server_acc": 0.9882,
+   "end_phase_acc": 0.95,
+   "last_shot_acc": 0.6,
+   "shot_exact": 0.6824,
+   "shot_within1": 0.9706,
+   "json_parsed": 340
+  },
+  "s2/epoch2": {
+   "pw_acc": 0.7118,
+   "pw_macro_f1": 0.6692,
+   "server_win_PRF": [
+    0.7778,
+    0.7982,
+    0.7879
+   ],
+   "receiver_win_PRF": [
+    0.566,
+    0.5357,
+    0.5505
+   ],
+   "confusion(정답→예측)": {
+    "서버 득점→서버 득점": 182,
+    "서버 득점→리시버 득점": 46,
+    "리시버 득점→서버 득점": 52,
+    "리시버 득점→리시버 득점": 60
+   },
+   "server_acc": 0.9941,
+   "end_phase_acc": 0.95,
+   "last_shot_acc": 0.5941,
+   "shot_exact": 0.6941,
+   "shot_within1": 0.9618,
+   "json_parsed": 340
+  }
+ },
+ "vs_always_server": {
+  "base": {
+   "acc_diff": -0.15,
+   "model_only_correct": 64,
+   "baseline_only_correct": 115,
+   "mcnemar_exact_p": 0.0002,
+   "acc_diff_ci95_match_cluster_boot": [
+    -0.2176,
+    -0.0853
+   ],
+   "macro_f1_diff_ci95_match_cluster_boot": [
+    0.0572,
+    0.1589
+   ]
+  },
+  "f42": {
+   "acc_diff": -0.0765,
+   "model_only_correct": 29,
+   "baseline_only_correct": 55,
+   "mcnemar_exact_p": 0.006,
+   "acc_diff_ci95_match_cluster_boot": [
+    -0.1176,
+    -0.0412
+   ],
+   "macro_f1_diff_ci95_match_cluster_boot": [
+    0.0664,
+    0.1386
+   ]
+  },
+  "r1/epoch1": {
+   "acc_diff": 0.0235,
+   "model_only_correct": 40,
+   "baseline_only_correct": 32,
+   "mcnemar_exact_p": 0.4096,
+   "acc_diff_ci95_match_cluster_boot": [
+    -0.0324,
+    0.0853
+   ],
+   "macro_f1_diff_ci95_match_cluster_boot": [
+    0.1393,
+    0.2849
+   ]
+  },
+  "r1/epoch2": {
+   "acc_diff": 0.0412,
+   "model_only_correct": 42,
+   "baseline_only_correct": 28,
+   "mcnemar_exact_p": 0.1196,
+   "acc_diff_ci95_match_cluster_boot": [
+    -0.0059,
+    0.0912
+   ],
+   "macro_f1_diff_ci95_match_cluster_boot": [
+    0.1689,
+    0.2915
+   ]
+  },
+  "balanced_pw/epoch2": {
+   "acc_diff": -0.0677,
+   "model_only_correct": 60,
+   "baseline_only_correct": 83,
+   "mcnemar_exact_p": 0.0654,
+   "acc_diff_ci95_match_cluster_boot": [
+    -0.1324,
+    0.0
+   ],
+   "macro_f1_diff_ci95_match_cluster_boot": [
+    0.1189,
+    0.2327
+   ]
+  },
+  "s2/epoch1": {
+   "acc_diff": -0.0265,
+   "model_only_correct": 50,
+   "baseline_only_correct": 59,
+   "mcnemar_exact_p": 0.4437,
+   "acc_diff_ci95_match_cluster_boot": [
+    -0.0735,
+    0.0206
+   ],
+   "macro_f1_diff_ci95_match_cluster_boot": [
+    0.1511,
+    0.2344
+   ]
+  },
+  "s2/epoch2": {
+   "acc_diff": 0.0412,
+   "model_only_correct": 60,
+   "baseline_only_correct": 46,
+   "mcnemar_exact_p": 0.2065,
+   "acc_diff_ci95_match_cluster_boot": [
+    -0.0176,
+    0.1
+   ],
+   "macro_f1_diff_ci95_match_cluster_boot": [
+    0.2165,
+    0.3184
+   ]
+  }
+ },
+ "note": "정답 서버 기준 역할(서버 득점/리시버 득점). 검증 340은 모델 선택에 사용됨."
+}

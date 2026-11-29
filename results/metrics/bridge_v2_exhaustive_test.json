@@ -1,0 +1,11 @@
+{
+ "counts": {
+  "total": 9216,
+  "fh_bh_mentioned(검증된 입력)": 2160,
+  "hold_same_as_v1": 3,
+  "qlora_v2_route_same": 1
+ },
+ "fail_count": 0,
+ "fail_examples": [],
+ "templates_in_bank": 36
+}

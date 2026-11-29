@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>테니스 AI 해설 데모</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>테니스 AI 자동 해설 — Qwen3-VL-4B + QLoRA</h1>
+  <p class="banner">이 화면의 영상 이벤트·이름·해설은 <b>미리 실행해 저장한 결과</b>입니다(실시간 영상 추론 아님, 영상 업로드 기능 없음).
+  <span class="live-tag">실시간 실행</span>은 규칙 해설과 사실 점검기(CPU)만입니다.</p>
+</header>
+<main>
+  <aside>
+    <div class="filters">
+      <select id="ds"><option value="">전체</option><option value="AF">AF 최종 평가 122</option><option value="ZA">ZA 개발 50</option></select>
+      <label><input type="checkbox" id="onlyCases"> 시연 사례만</label>
+    </div>
+    <ul id="list"></ul>
+  </aside>
+  <section id="detail">
+    <p class="hint">왼쪽에서 포인트를 고르세요.</p>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

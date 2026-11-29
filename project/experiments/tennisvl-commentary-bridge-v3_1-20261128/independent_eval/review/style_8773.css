@@ -1,0 +1,13 @@
+
+:root{--bg:#fafaf8;--fg:#1d1d1b;--mu:#6b6b66;--card:#fff;--ln:#d8d8d2;--bad:#b91c1c;--ok:#047857;--unk:#a16207}
+@media (prefers-color-scheme:dark){:root{--bg:#151513;--fg:#ececea;--mu:#9a9a94;--card:#1f1f1c;--ln:#3a3a36;--bad:#f87171;--ok:#34d399;--unk:#fbbf24}}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;margin:0 auto;max-width:1240px;padding:16px} .card{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:14px;margin:18px 0}
+h2{margin:0;font-size:18px} .sub,.mu{color:var(--mu);font-size:13px} .tag{font-size:13px;font-weight:600;padding:2px 8px;border-radius:10px;border:1px solid} .bad{color:var(--bad)} .ok{color:var(--ok)} .unk{color:var(--unk)}
+.row{display:flex;gap:16px;flex-wrap:wrap} video{width:560px;max-width:100%;background:#000} table{border-collapse:collapse;font-size:14px} .kv{flex:1;min-width:300px}
+.kv th{text-align:left;color:var(--mu);font-weight:500;padding:3px 10px 3px 0;white-space:nowrap} .rl{margin:10px 0;width:100%;overflow-x:auto;display:block} .rl td,.rl th{border-bottom:1px solid var(--ln);padding:3px 8px;text-align:left;font-size:13px}
+img{width:100%;border-radius:4px} ul{columns:3;font-size:13px} @media(max-width:700px){ul{columns:1}}
+form.audit{display:grid;gap:8px;margin-top:10px} form.audit fieldset{border:1px solid var(--ln);border-radius:6px;padding:6px 10px} form.audit legend{color:var(--mu);font-size:13px}
+form.audit label{margin-right:14px;white-space:nowrap} textarea{width:100%;min-height:48px;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--ln);border-radius:4px}
+button{font:inherit;padding:6px 14px;border-radius:6px;border:1px solid var(--ln);background:var(--card);color:var(--fg);cursor:pointer} button.primary{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+button:disabled{opacity:.45;cursor:not-allowed} .status{font-size:13px;margin-left:8px} .saved{color:var(--ok)} .reveal{margin-top:12px;border-top:1px dashed var(--ln);padding-top:10px}
+#prog{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;font-size:14px} .muted{color:var(--mu);font-size:13px}

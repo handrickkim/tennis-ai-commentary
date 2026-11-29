@@ -1,0 +1,31 @@
+:root { --bg:#f6f7f9; --fg:#1b1f24; --card:#fff; --line:#d9dee5; --ok:#1a7f37; --bad:#c62828; --warn:#9a6700; --accent:#2f5fd0; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, "Noto Sans KR", sans-serif; background:var(--bg); color:var(--fg); }
+header { padding:12px 20px; background:#14213d; color:#fff; }
+header h1 { margin:0 0 4px; font-size:20px; }
+.banner { margin:0; font-size:13px; opacity:.95; }
+.live-tag { background:#ffd166; color:#222; padding:1px 6px; border-radius:4px; }
+main { display:flex; gap:16px; padding:16px; }
+aside { width:300px; flex:none; }
+.filters { display:flex; gap:8px; align-items:center; margin-bottom:8px; font-size:13px; }
+#list { list-style:none; padding:0; margin:0; max-height:82vh; overflow:auto; background:var(--card); border:1px solid var(--line); border-radius:8px; }
+#list li { padding:6px 10px; border-bottom:1px solid var(--line); cursor:pointer; display:flex; flex-wrap:wrap; gap:6px; font-size:13px; }
+#list li:hover { background:#eef2ff; }
+.pid { font-weight:600; }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .na { color:#6b7280; } .warn { color:var(--warn); font-weight:600; }
+.case { background:#e7efff; color:var(--accent); border-radius:4px; padding:0 4px; }
+#detail { flex:1; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; min-width:0; }
+video { width:100%; max-width:820px; background:#000; border-radius:6px; }
+table { border-collapse:collapse; margin:6px 0; font-size:14px; }
+th, td { border:1px solid var(--line); padding:4px 10px; text-align:left; }
+h3 { margin:18px 0 6px; font-size:15px; }
+.note { color:#555; font-size:12px; margin:2px 0; }
+.casebox { background:#fff8e1; border:1px solid #f0d58c; padding:6px 10px; border-radius:6px; font-size:13px; }
+.cm { border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin:6px 0; }
+.cm.D { border-color:var(--accent); background:#f4f7ff; }
+.cml { font-size:12px; color:#555; } .cmt { font-size:15px; margin-top:2px; }
+.live { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:13px; }
+.live .blk { width:100%; margin-top:6px; }
+.live textarea { width:100%; min-height:56px; }
+.liveout { width:100%; background:#0f172a; color:#e2e8f0; padding:8px; border-radius:6px; font-size:12px; white-space:pre-wrap; }
+@media (max-width: 800px) { main { flex-direction:column; } aside { width:100%; } }

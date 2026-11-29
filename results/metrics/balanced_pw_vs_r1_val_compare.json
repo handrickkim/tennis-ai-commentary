@@ -1,0 +1,282 @@
+{
+ "sources": {
+  "base": "045cdb0dbef9ac9713fb8e134bd8b0c27f15a1af2806f6652f79504688e19214",
+  "f42": "e914c6c11c518c48d56f25ebb2ca1451990dd35d6a131914fd174ae84160b30b",
+  "r1/epoch1": "21a8e233476fbb0c3425d289aaf1bbf3049f3e9884246aa9dd2682c9063c4e03",
+  "r1/epoch2": "b46343a77b08832490f2f7852ed2f2d131aa4764ecbdaced82bd70814d9af1b7",
+  "balanced_pw/epoch1": "74a12f4e3fc2f6f62697dc3297ccc3f275f8d3566f45b25779496b66cd7efdd1",
+  "balanced_pw/epoch2": "871a6e006a846d9e29c31a0bf6977e30fbbc670772001a2a2373267d77ebad74"
+ },
+ "systems": {
+  "base": {
+   "json_parse_rate": 1.0,
+   "point_winner_acc": 0.5206,
+   "point_winner_macro_f1": 0.5104,
+   "server_win_PRF": [
+    0.7019,
+    0.4956,
+    0.581
+   ],
+   "receiver_win_PRF": [
+    0.3575,
+    0.5714,
+    0.4399
+   ],
+   "confusion_gold_x_pred": {
+    "서버 득점→서버 득점": 113,
+    "리시버 득점→리시버 득점": 64,
+    "서버 득점→리시버 득점": 115,
+    "리시버 득점→서버 득점": 48
+   },
+   "pred_server_win_rate": 0.4735,
+   "gold_server_win_rate": 0.6706,
+   "server_acc": 0.5441,
+   "end_phase_acc": 0.0,
+   "end_phase_macro_f1": 0.0,
+   "last_shot_acc": 0.3559,
+   "last_shot_macro_f1": 0.175,
+   "last_shot_pred_dist": {
+    "백핸드": 340
+   },
+   "shot_count_mae": 7.541,
+   "shot_count_within1": 0.0676,
+   "pw_acc_by_rally_len": {
+    "1": "0.571 (n=49)",
+    "2": "0.548 (n=62)",
+    "3-4": "0.545 (n=88)",
+    "5-8": "0.462 (n=104)",
+    "9+": "0.514 (n=37)"
+   },
+   "pw_acc_by_match_min_max_std": [
+    0.35,
+    0.75,
+    0.104
+   ]
+  },
+  "f42": {
+   "json_parse_rate": 1.0,
+   "point_winner_acc": 0.5941,
+   "point_winner_macro_f1": 0.5054,
+   "server_win_PRF": [
+    0.6758,
+    0.7588,
+    0.7149
+   ],
+   "receiver_win_PRF": [
+    0.3452,
+    0.2589,
+    0.2959
+   ],
+   "confusion_gold_x_pred": {
+    "서버 득점→서버 득점": 173,
+    "서버 득점→리시버 득점": 55,
+    "리시버 득점→서버 득점": 83,
+    "리시버 득점→리시버 득점": 29
+   },
+   "pred_server_win_rate": 0.7529,
+   "gold_server_win_rate": 0.6706,
+   "server_acc": 0.8559,
+   "end_phase_acc": 0.9059,
+   "end_phase_macro_f1": 0.8909,
+   "last_shot_acc": "해당 없음(F42 미학습)",
+   "shot_count_mae": "해당 없음(F42 미학습)",
+   "pw_acc_by_rally_len": {
+    "1": "0.755 (n=49)",
+    "2": "0.758 (n=62)",
+    "3-4": "0.568 (n=88)",
+    "5-8": "0.51 (n=104)",
+    "9+": "0.405 (n=37)"
+   },
+   "pw_acc_by_match_min_max_std": [
+    0.5,
+    0.8,
+    0.078
+   ]
+  },
+  "r1/epoch1": {
+   "json_parse_rate": 1.0,
+   "point_winner_acc": 0.6941,
+   "point_winner_macro_f1": 0.6126,
+   "server_win_PRF": [
+    0.7313,
+    0.8596,
+    0.7903
+   ],
+   "receiver_win_PRF": [
+    0.5556,
+    0.3571,
+    0.4348
+   ],
+   "confusion_gold_x_pred": {
+    "서버 득점→리시버 득점": 32,
+    "서버 득점→서버 득점": 196,
+    "리시버 득점→리시버 득점": 40,
+    "리시버 득점→서버 득점": 72
+   },
+   "pred_server_win_rate": 0.7882,
+   "gold_server_win_rate": 0.6706,
+   "server_acc": 0.9853,
+   "end_phase_acc": 0.9324,
+   "end_phase_macro_f1": 0.9246,
+   "last_shot_acc": 0.5706,
+   "last_shot_macro_f1": 0.5784,
+   "last_shot_pred_dist": {
+    "포핸드": 224,
+    "백핸드": 64,
+    "서브": 52
+   },
+   "shot_count_mae": 0.397,
+   "shot_count_within1": 0.9618,
+   "pw_acc_by_rally_len": {
+    "1": "0.816 (n=49)",
+    "2": "0.903 (n=62)",
+    "3-4": "0.67 (n=88)",
+    "5-8": "0.596 (n=104)",
+    "9+": "0.514 (n=37)"
+   },
+   "pw_acc_by_match_min_max_std": [
+    0.45,
+    0.95,
+    0.12
+   ]
+  },
+  "r1/epoch2": {
+   "json_parse_rate": 1.0,
+   "point_winner_acc": 0.7118,
+   "point_winner_macro_f1": 0.6323,
+   "server_win_PRF": [
+    0.7407,
+    0.8772,
+    0.8032
+   ],
+   "receiver_win_PRF": [
+    0.6,
+    0.375,
+    0.4615
+   ],
+   "confusion_gold_x_pred": {
+    "서버 득점→서버 득점": 200,
+    "리시버 득점→리시버 득점": 42,
+    "리시버 득점→서버 득점": 70,
+    "서버 득점→리시버 득점": 28
+   },
+   "pred_server_win_rate": 0.7941,
+   "gold_server_win_rate": 0.6706,
+   "server_acc": 0.9971,
+   "end_phase_acc": 0.9647,
+   "end_phase_macro_f1": 0.9587,
+   "last_shot_acc": 0.5794,
+   "last_shot_macro_f1": 0.4798,
+   "last_shot_pred_dist": {
+    "포핸드": 300,
+    "서브": 40
+   },
+   "shot_count_mae": 0.485,
+   "shot_count_within1": 0.9235,
+   "pw_acc_by_rally_len": {
+    "1": "0.837 (n=49)",
+    "2": "0.903 (n=62)",
+    "3-4": "0.716 (n=88)",
+    "5-8": "0.577 (n=104)",
+    "9+": "0.595 (n=37)"
+   },
+   "pw_acc_by_match_min_max_std": [
+    0.35,
+    0.9,
+    0.123
+   ]
+  },
+  "balanced_pw/epoch1": {
+   "json_parse_rate": 1.0,
+   "point_winner_acc": 0.55,
+   "point_winner_macro_f1": 0.5498,
+   "server_win_PRF": [
+    0.8151,
+    0.4254,
+    0.5591
+   ],
+   "receiver_win_PRF": [
+    0.4072,
+    0.8036,
+    0.5405
+   ],
+   "confusion_gold_x_pred": {
+    "서버 득점→리시버 득점": 131,
+    "리시버 득점→리시버 득점": 90,
+    "서버 득점→서버 득점": 97,
+    "리시버 득점→서버 득점": 22
+   },
+   "pred_server_win_rate": 0.35,
+   "gold_server_win_rate": 0.6706,
+   "server_acc": 0.9912,
+   "end_phase_acc": 0.9441,
+   "end_phase_macro_f1": 0.9366,
+   "last_shot_acc": 0.4676,
+   "last_shot_macro_f1": 0.4559,
+   "last_shot_pred_dist": {
+    "백핸드": 280,
+    "서브": 60
+   },
+   "shot_count_mae": 0.45,
+   "shot_count_within1": 0.9735,
+   "pw_acc_by_rally_len": {
+    "1": "0.796 (n=49)",
+    "2": "0.839 (n=62)",
+    "3-4": "0.318 (n=88)",
+    "5-8": "0.462 (n=104)",
+    "9+": "0.541 (n=37)"
+   },
+   "pw_acc_by_match_min_max_std": [
+    0.4,
+    0.75,
+    0.099
+   ]
+  },
+  "balanced_pw/epoch2": {
+   "json_parse_rate": 1.0,
+   "point_winner_acc": 0.6029,
+   "point_winner_macro_f1": 0.5765,
+   "server_win_PRF": [
+    0.736,
+    0.636,
+    0.6824
+   ],
+   "receiver_win_PRF": [
+    0.4196,
+    0.5357,
+    0.4706
+   ],
+   "confusion_gold_x_pred": {
+    "서버 득점→리시버 득점": 83,
+    "리시버 득점→서버 득점": 52,
+    "서버 득점→서버 득점": 145,
+    "리시버 득점→리시버 득점": 60
+   },
+   "pred_server_win_rate": 0.5794,
+   "gold_server_win_rate": 0.6706,
+   "server_acc": 0.9971,
+   "end_phase_acc": 0.9618,
+   "end_phase_macro_f1": 0.9565,
+   "last_shot_acc": 0.6029,
+   "last_shot_macro_f1": 0.5138,
+   "last_shot_pred_dist": {
+    "포핸드": 290,
+    "서브": 50
+   },
+   "shot_count_mae": 0.374,
+   "shot_count_within1": 0.9676,
+   "pw_acc_by_rally_len": {
+    "1": "0.714 (n=49)",
+    "2": "0.855 (n=62)",
+    "3-4": "0.477 (n=88)",
+    "5-8": "0.538 (n=104)",
+    "9+": "0.514 (n=37)"
+   },
+   "pw_acc_by_match_min_max_std": [
+    0.35,
+    0.85,
+    0.119
+   ]
+  }
+ }
+}
