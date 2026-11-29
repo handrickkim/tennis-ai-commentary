@@ -61,7 +61,7 @@ def fig_models():
     axes[0].set_yticks(range(len(pick))); axes[0].set_yticklabels([p[0] for p in pick])
     axes[0].set_ylim(-0.6, len(pick) + 0.05)
     fig.suptitle('Match-fact recognition on the TennisVL validation split (n = 340 clips, 17 matches)', x=0.01, ha='left', fontsize=12, fontweight='bold')
-    footnote(fig, 'Validation split was reused for model/setting selection (optimistic).  Official test split (380) was NOT evaluated.  '
+    footnote(fig, 'Validation split was reused for model/setting selection (optimistic).  Official test subset results: see official_test_vs_validation.png.  '
                   'r1 vs always-server accuracy: +4.1 pp, McNemar 42:28, p = 0.12 (not significant); macro-F1 0.632 vs 0.401.  '
                   'Untuned model emitted out-of-schema end-phase strings (0.000).  F42 was not trained on last-shot / shot-count.')
     fig.tight_layout(rect=(0, 0.09, 1, 0.93))

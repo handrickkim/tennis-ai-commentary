@@ -51,7 +51,8 @@
 |---|---|---|
 | 4B smoke, video, input sweep | `prior-work/tennis-vlm-experiments/` | yes |
 | Prompt and pipeline studies E01–E06 | `project/experiments/{eval,endfocus,two-stage,pipeline-diagnostic,natural-language,oracle-events}-20261121-*/` | yes |
-| TennisVL validation inference and scoring | `tennisvl-qlora-20261128/scripts/evaluate.py` | yes (validation only; `--final` test mode **never run**) |
+| TennisVL validation inference and scoring | `tennisvl-qlora-20261128/scripts/evaluate.py` | yes (validation; `--final` test mode run once through the wrapper below) |
+| **Official test subset (380), one run** | `official-test-r1-epoch2-20261129/scripts/` (`precheck.py`, `alignment_recheck.py`, `run_test.py`, `analyze.py`, `make_figures.py`, `report_assets.py`) | yes (2026-11-29); per-clip outputs not published |
 | Dense / E0 / oracle sampling | `tennisvl-dense-infer-20261128/scripts/`, `tennisvl-bounce-sampling-20261128/scripts/` | yes |
 | GPT API attempt | `af-independent-eval-20261125/gpt-api-eval-20261126/run_api_eval.py` | ran; **all 5 calls failed** |
 

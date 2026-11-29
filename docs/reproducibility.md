@@ -42,7 +42,10 @@ python project/experiments/tennisvl-s2clean-20261128/scripts/run.py train --tag 
 # evaluation (GPU)
 python project/experiments/tennisvl-qlora-20261128/scripts/evaluate.py --data tvl_val --systems base,f42,r1/epoch1,r1/epoch2
 python project/experiments/tennisvl-s2clean-20261128/scripts/run.py eval --data tvl_val --systems s2/epoch1,s2/epoch2
-# never run: evaluate.py --data tvl_test --final
+# official test subset, run once on 2026-11-29 (wrapper around the unchanged evaluate.py --final):
+python project/experiments/official-test-r1-epoch2-20261129/scripts/precheck.py     # builds the 380-point input, overlap checks
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python -I -B project/experiments/official-test-r1-epoch2-20261129/scripts/run_test.py
+python project/experiments/official-test-r1-epoch2-20261129/scripts/analyze.py
 ```
 
 ## Paths
@@ -69,7 +72,7 @@ $TENNIS_WORKSPACE/
 | Level | What |
 |---|---|
 | **Executed and verified for this release** (2026-11-29, CPU, on a scratch copy of this repository) | Generator v1 tests: 11/11 pass. Generator v2 exhaustive test: 9,216 combinations, 0 failures, 36 templates, the same as the stored result. Generator v3 test: pass. `bridge_v2` usage example in the README. `results/make_figures.py` regenerates all four figures from `results/metrics/`. The commands are in `tests/run_cpu_checks.sh`. |
-| **Existing execution record confirmed** | TennisVL QLoRA r1, balanced_pw, endfocus, S2 (`config.json`, step logs, training reports, evaluation summaries); every experiment in [research/experiment_history.md](research/experiment_history.md) marked as run; Phase 1 Windows training (result JSON copied to the server). |
+| **Existing execution record confirmed** | Official test subset run (2026-11-29, aggregated results in `results/metrics/official_test_*`); TennisVL QLoRA r1, balanced_pw, endfocus, S2 (`config.json`, step logs, training reports, evaluation summaries); every experiment in [research/experiment_history.md](research/experiment_history.md) marked as run; Phase 1 Windows training (result JSON copied to the server). |
 | **Static code check passed** | All Python files compile. Every local import resolves to a file in this repository. Core modules import (`bridge.py`, `bridge_v2.py`, `labels.py`, `semiauto-commentary/domain.py`). |
 | **Needs external data or models** | All training and VLM inference (TennisVL clips, Qwen3-VL weights, a GPU); both demos (private `demo_tvl_data.json`, review data); the web-tool tests in `project/semiauto-commentary/tests/`, which fail at once on missing data or arguments; the statistics scripts that read item-level ratings. |
 | **Not verified** | Phase 1 code on Windows; the OCR and pose side environments; demo servers were not started; the GPT API script, which failed in the research and has no credentials here. |

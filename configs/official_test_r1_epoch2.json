@@ -1,0 +1,184 @@
+{
+ "purpose": "TennisVL 공식 테스트 1회 평가 — 최종 확정 모델(r1 epoch2) + 규칙 기반 해설 v2. 학습·모델 수정·프롬프트 변경·재선정 없음.",
+ "model": {
+  "base": "Qwen/Qwen3-VL-4B-Instruct",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "quantization": "NF4 4-bit (ft.load_base, 학습·검증과 동일)",
+  "adapter": "tennisvl-qlora-20261128/runs/r1/adapters/epoch2 (읽기 전용, symlink runs/r1)",
+  "adapter_sha256": "26748489e1d7a180bcb0fb901e599c03b59a5b1d6af2c9b35a1335a44adc7027",
+  "adapter_sha256_matches_training_report": true
+ },
+ "data": {
+  "source": "tennisvl-qlora-20261128/data/test.jsonl (400행, 20경기)",
+  "used": "data/test.jsonl (380행, 19경기) — split.json final_test_exclusions 1경기 20클립 제외",
+  "exclusion": {
+   "matches": [
+    "20220911-M-US_Open-F-Casper_Ruud-Carlos_Alcaraz"
+   ],
+   "reason": "시간 정렬 불일치(results/alignment_check.json)",
+   "decided_before_any_test_eval": true
+  },
+  "alignment_recheck": {
+   "problem_clips_by_match": {
+    "20220911-M-US_Open-F-Casper_Ruud-Carlos_Alcaraz": 20
+   },
+   "clips_per_problem_match": {
+    "20220911-M-US_Open-F-Casper_Ruud-Carlos_Alcaraz": 20
+   }
+  },
+  "counts": {
+   "test_jsonl_rows": 400,
+   "excluded_rows": 20,
+   "test_final": 380,
+   "test_matches_400": 20,
+   "test_matches_380": 19,
+   "train": 3113,
+   "val": 340
+  },
+  "label_distribution": {
+   "server_wins": 237,
+   "receiver_wins": 143,
+   "end_phase": {
+    "랠리 종료": 263,
+    "서브 종료": 117
+   },
+   "last_shot": {
+    "백핸드": 156,
+    "포핸드": 186,
+    "서브": 38
+   },
+   "has_gold_desc": 373
+  }
+ },
+ "sampling": "variable16: 클립 길이 ≤5s 8장, ≤10s 12장, 그 외 16장, 최대변 640px (기존 추출 프레임 frame_manifest.json 재사용, 새 추출 없음)",
+ "prompt": "테니스 포인트 영상에서 시간 순서대로 뽑은 프레임입니다. 영상만 보고 아래 다섯 항목을 JSON 한 줄로만 출력하세요.\n{\"server\": 서브한 선수, \"shot_count\": 랠리 타구 수, \"last_shot\": 마지막 타구 종류, \"end_phase\": 종료 단계, \"point_winner\": 포인트를 딴 선수}\n- 선수는 화면 기준 '위쪽' 또는 '아래쪽'\n- shot_count: 서브를 포함한 타구 수(정수, 12 이상이면 12)\n- last_shot: 서브, 포핸드, 백핸드 중 하나\n- end_phase: 서브 종료(에이스·더블폴트·리턴 실패) 또는 랠리 종료\nJSON 외의 설명은 쓰지 마세요.",
+ "decoding": {
+  "do_sample": false,
+  "max_new_tokens": 64,
+  "repetition_penalty": 1.0,
+  "use_cache": true
+ },
+ "code": {
+  "evaluate": "tennisvl-qlora-20261128/scripts/evaluate.py 무수정 재사용(ROOT만 이 폴더로 지정, s2clean run.py와 같은 방식)",
+  "wrapper": "scripts/run_test.py (클립별 시간 측정용 런타임 래핑만)",
+  "checksums": {
+   "evaluate.py": {
+    "path": "$TENNIS_WORKSPACE/tennis-commentary/experiments/tennisvl-qlora-20261128/scripts/evaluate.py",
+    "sha256": "3f05f499cbf625c2fed4d0628f105a50dd51c373ef11b95cc37e03abc702e5bd"
+   },
+   "train.py": {
+    "path": "$TENNIS_WORKSPACE/tennis-commentary/experiments/tennisvl-qlora-20261128/scripts/train.py",
+    "sha256": "cd55fec9581f40b172777deb490d3cd9ab0ad252e8bccd85033bbdc3ef2b927a"
+   },
+   "labels.py": {
+    "path": "$TENNIS_WORKSPACE/tennis-commentary/experiments/tennisvl-qlora-20261128/scripts/labels.py",
+    "sha256": "b6290f67968db154534150e44fc605ed0d907fdd943b8eeed6f3f8a38f53aa6c"
+   },
+   "core3_fold.py": {
+    "path": "$TENNIS_WORKSPACE/tennis-commentary/experiments/multimodal-core3-20261122/core3_fold.py",
+    "sha256": "752d08bc94d2ac4c9b04bc9a95860a4e8e0e2c63eb9daa52fcd7d98297c9ede6"
+   },
+   "common.py": {
+    "path": "$TENNIS_WORKSPACE/tennis-commentary/experiments/finetune-20261121-d9de859ba5/common.py",
+    "sha256": "9715d95b558c3a2fe0f78d8f9248c6248f4be5299ee82799f0bcabc4cfa5c1f8"
+   },
+   "bridge.py (v1, imported by v2)": {
+    "path": "$TENNIS_WORKSPACE/tennis-commentary/experiments/commentary-bridge-tvl-20261128/bridge.py",
+    "sha256": "c805993a44cd818a20e3f31b0c12e6f1297f355941aee04f7c2ce0739cb18b82"
+   },
+   "bridge_v2.py": {
+    "path": "$TENNIS_WORKSPACE/tennis-commentary/experiments/tennisvl-commentary-bridge-v2-20261128/bridge_v2.py",
+    "sha256": "e26c3aaaab9af6c27284e423423e06b99a9c43d4fd659ac094e6c4e27b6a1e2d"
+   },
+   "adapter_model.safetensors (r1 epoch2)": {
+    "path": "$TENNIS_WORKSPACE/tennis-commentary/experiments/tennisvl-qlora-20261128/runs/r1/adapters/epoch2/adapter_model.safetensors",
+    "sha256": "26748489e1d7a180bcb0fb901e599c03b59a5b1d6af2c9b35a1335a44adc7027"
+   },
+   "adapter_config.json (r1 epoch2)": {
+    "path": "$TENNIS_WORKSPACE/tennis-commentary/experiments/tennisvl-qlora-20261128/runs/r1/adapters/epoch2/adapter_config.json",
+    "sha256": "0a8f7bc81c1dc46fffe8b187d56c937ac488babc0602b5b45fa7fc97cdbc8273"
+   },
+   "runs/r1/config.json": {
+    "path": "$TENNIS_WORKSPACE/tennis-commentary/experiments/tennisvl-qlora-20261128/runs/r1/config.json",
+    "sha256": "bd31c39c71d98ae5d41eef7c7e4b464ebb6c0cc620f2e051e44e88d488e67e6b"
+   },
+   "data/test.jsonl (original 400)": {
+    "path": "$TENNIS_WORKSPACE/tennis-commentary/experiments/tennisvl-qlora-20261128/data/test.jsonl",
+    "sha256": "5a7cec9bcd1d7908d0d6c87cceb186348340e168c03b8391ac6d7a19b0e5bffc"
+   },
+   "data/test.jsonl (this run, 380)": {
+    "path": "$TENNIS_WORKSPACE/tennis-commentary/experiments/official-test-r1-epoch2-20261129/data/test.jsonl",
+    "sha256": "cdd3cfcc7104b8819ccbb432ec8547004403ca1b165a85fb6b9dc6eb31952321"
+   },
+   "data/frame_manifest.json": {
+    "path": "$TENNIS_WORKSPACE/tennis-commentary/experiments/tennisvl-qlora-20261128/data/frame_manifest.json",
+    "sha256": "812f7cae8b68060ac3f079cbff9031c9c76226cea62d2257526ce39cf9b238d4"
+   },
+   "data/split.json": {
+    "path": "$TENNIS_WORKSPACE/tennis-commentary/experiments/tennisvl-qlora-20261128/data/split.json",
+    "sha256": "bff9d1f03c5cd09e1f60bb33c3a9b235acec89ce86fd8c24811c56e02408a738"
+   },
+   "val summary (reference)": {
+    "path": "$TENNIS_WORKSPACE/tennis-commentary/experiments/tennisvl-qlora-20261128/results/eval/tvl_val__summary__base_f42_r1-epoch1_r1-epoch2.json",
+    "sha256": "3d3d4bbd7b8be7f8105cb098ee45ba69cc90012b95f067c6c70f11669d4adafe"
+   },
+   "val predictions r1 epoch2 (reference)": {
+    "path": "$TENNIS_WORKSPACE/tennis-commentary/experiments/tennisvl-qlora-20261128/results/eval/tvl_val__r1-epoch2.jsonl",
+    "sha256": "b46343a77b08832490f2f7852ed2f2d131aa4764ecbdaced82bd70814d9af1b7"
+   }
+  }
+ },
+ "overlap_checks": {
+  "clip_id": {
+   "test_train": 0,
+   "test_val": 0
+  },
+  "match_id": {
+   "test_train": 0,
+   "test_val": 0
+  },
+  "video_sha256": {
+   "test_train": 0,
+   "test_val": 0,
+   "hashes_available": {
+    "train": 3113,
+    "val": 340,
+    "test": 380
+   }
+  },
+  "players": {
+   "test_players": 21,
+   "also_in_train": 21,
+   "also_in_val": 13,
+   "in_train_or_val": 21,
+   "test_only_players": []
+  },
+  "test_clip_ids_unique": true,
+  "all_test_clips_in_frame_manifest": true
+ },
+ "run": {
+  "started": "2026-11-29 07:34:06",
+  "finished": "2026-11-29 07:59:26",
+  "final_flag": true,
+  "systems": [
+   "r1/epoch2"
+  ],
+  "gpu": "NVIDIA GeForce RTX 4070 12GB (실행 전 compute 프로세스 0)",
+  "peak_reserved_gib": 4.27,
+  "cpu": "taskset -c 16-19, nice -n 15",
+  "env": "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True"
+ },
+ "commentary": {
+  "generator": "tennisvl-commentary-bridge-v2-20261128/bridge_v2.py (무수정 import)",
+  "input": "compare_v1_v2.make_input과 동일(포/백은 uncertain 처리)",
+  "seed_key": "clip_id",
+  "variants": [
+   "pos(배포 설정)",
+   "name(TennisVL 메타데이터 이름)"
+  ]
+ },
+ "statistics": {
+  "mcnemar": "exact binomial, 기준선=Always-server",
+  "bootstrap": "경기 단위 군집, B=4000, seed 0 (검증 분석과 동일)"
+ }
+}

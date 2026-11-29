@@ -44,6 +44,10 @@ The demo on port 8771 still uses stored r1 epoch 2 predictions with **generator 
 
 S2 is **better on receiver wins and closer to the true class balance**. Choosing r1 was a conservative choice of the existing baseline, **not proof that r1 is the best model**. Settling it would need the reserved test split, several seeds, and a clean validation set.
 
+## Official test confirmation (after the decision)
+
+The decision above was made before the test was run, and the test result was not used to re-select anything. On the 380-point official test subset, r1 epoch 2 reached winner accuracy 0.700 against 0.624 for always-server (+7.6 pp, McNemar p = 0.003, match-clustered CI [+2.4, +12.6] pp), with receiver-win recall 0.420. S2 was **not** run on the test, so the r1-vs-S2 question stays open. See [../official_test.md](../official_test.md).
+
 ## Earlier choices
 
 - **Qwen3-VL-2B → 4B.** The move was about fitting a larger model on a 12 GB GPU. There was no 2B-vs-4B comparison on the same data, so "4B is better" is not claimed.

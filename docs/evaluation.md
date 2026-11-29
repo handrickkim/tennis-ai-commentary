@@ -7,9 +7,11 @@ All aggregated numbers are in [`results/metrics/`](../results/metrics). Each cla
 | Data | n | Used for | Independent? |
 |---|---|---|---|
 | TennisVL validation | 340 clips, 17 matches | Every VLM number below; also model selection and generator development | **No.** It was reused, so results are optimistic. |
-| TennisVL test | 380 | — | **Never evaluated** |
+| TennisVL official test subset | 380 points, 19 matches | One-shot evaluation of the frozen final model (2026-11-29), see [official_test.md](official_test.md) | Yes (no clip, match or video overlap); all players also appear in training |
 | AF (own) | 122 | One-shot evaluation of own-data models (before TennisVL) | Yes, for those models; never used for training |
 | TennisVL train subset | 108 | Human evaluation B (wording only; gold labels as input) | Not a VLM test |
+
+The official-test results (winner 0.700 vs always-server 0.624, p = 0.003) are reported in [official_test.md](official_test.md). The sections below are the development (validation) results.
 
 ## Metric definitions
 

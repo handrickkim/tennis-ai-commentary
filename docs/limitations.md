@@ -3,12 +3,14 @@
 ## Results
 
 1. **Point winner.**
-   - r1 epoch 2 is 0.712 against 0.671 for always-server: +4.1 pp, p = 0.12. That is not statistically significant.
+   - On validation, r1 epoch 2 is 0.712 against 0.671 for always-server: +4.1 pp, p = 0.12, not significant.
+   - On the official test subset it is 0.700 against 0.624: +7.6 pp, p = 0.003, significant. The difference comes mostly from the lower baseline on the test.
    - The model over-predicts server wins (0.794 vs 0.671). On 1–2-shot points it is no better than the baseline, and it got 0 of 8 double faults right.
-2. **No test result.**
-   - The validation split was reused for model selection and generator development, so all validation numbers are optimistic.
-   - **The official test split (380) was never evaluated.**
-3. **Players overlap.** 27 of the 29 validation players also appear in training, so generalisation to unseen players is untested.
+2. **Limited test.**
+   - The validation split was reused for model selection, so validation numbers are optimistic.
+   - The official test was run once, on a **380-point subset** of the official test split (19 matches, 20 points each), not on the whole split, and with one training seed.
+   - On grass courts (4 Wimbledon matches) winner accuracy was only 0.538.
+3. **Players overlap.** All 21 test players and 27 of the 29 validation players also appear in training, so generalisation to unseen players is untested.
 4. **One seed.** Every model was trained once, with seed 42, so seed variance is unknown.
 5. **Forehand/backhand fails.** Backhand was never predicted. **Point-ending cause** (ace, out, net) is not an output at all.
 6. **What QLoRA actually learned.** Part of the gain over the untuned model is format learning (the untuned model produced out-of-schema strings). The format part cannot be separated from real visual understanding with the experiments done.

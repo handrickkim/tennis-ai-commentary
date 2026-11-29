@@ -54,7 +54,7 @@ None of the datasets below are in this repository. The tables describe what exis
 | train 3,113 | r1, balanced_pw, endfocus training | 27 of 29 validation players also appear here |
 | train 2,997 (S2) | S2 training | Validation labels were not cleaned |
 | val 340 (17 matches) | Model selection, development evaluation, commentary development | **Reused many times → optimistic** |
-| test 380 | Reserved for one final run | **Never evaluated** |
+| test 380 (subset of the official test split, 19 matches) | One final evaluation of the frozen model | Evaluated once on 2026-11-29; all players also in training |
 | 108 train clips | Human evaluation B (gold labels as input) | Tests wording, not the VLM |
 
 ## 5. What the final r1 model was trained on

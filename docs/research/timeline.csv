@@ -112,3 +112,4 @@
 2026-11-29 02:56,Ubuntu Codex/Claude audit,14 인간 평가,최종 통계 분석,v3.1 기준 미충족(−0.364),A,서버 조사 요약·Codex 턴 중복 가능,
 2026-11-29 03:15,Ubuntu Codex/Claude audit,★ 최종 결정,최종: r1 epoch2 + v2 유지(사용자 결정),—,B,서버 조사 요약·Codex 턴 중복 가능,
 2026-11-29 03:21,Ubuntu Codex/Claude audit,15 정리,"논문 정리, 발표 근거, 포렌식 조사",—,A,서버 조사 요약·Codex 턴 중복 가능,
+2026-11-29 07:34–07:59,Ubuntu Claude Code (official test run),★ 공식 테스트,고정된 최종 구성 r1 epoch2 + v2를 TennisVL 공식 테스트 분할의 하위 집합 380포인트(19경기)에서 1회 평가,"득점자 0.700 vs Always-server 0.624, McNemar p=0.003, 경기 군집 CI +2.4~+12.6%p; 서버 0.990, 국면 0.932","A (official-test-r1-epoch2-20261129, 체크섬)",신규 행(통합 113행 이후 추가),테스트 선수 21명 모두 학습에 등장

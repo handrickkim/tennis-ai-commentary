@@ -22,4 +22,5 @@ Each decision is listed with what was recorded **at the time**. A decision marke
 | D16 | Build v3 and v3.1 | Nov 28 06:02 / 06:16 | Fix the remaining wording problems found in evaluation A; prepare an independent evaluation | — |
 | D17 | **Keep r1 epoch 2** | Nov 27 16:51, 20:43, 23:19; Nov 28 03:07 | After balanced_pw, end-focus and S2: "keep r1 epoch 2 as the final model; S2 epoch 2 as comparison". **No explicit numeric rule was written.** | A conservative choice: equal accuracy, no clear improvement (see [model_selection.md](model_selection.md)) |
 | D18 | **Keep generator v2** | Nov 29 03:15 | The pre-registered criterion was not met and v2 scored higher than v3.1 | — |
+| D20 | **Run the official test once** on the frozen final configuration | Nov 29 07:34 | Fixed beforehand: model, checkpoint, prompt, decoding, data and code with checksums; test results not used for any re-selection | Winner 0.700 vs 0.624, p = 0.003 |
 | D19 | Gemini review | — | **No record on the server** | Not claimed |

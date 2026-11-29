@@ -1,6 +1,8 @@
-# Tennis AI Commentary
+# TennisCast AI
 
-**Multimodal tennis video understanding and Korean commentary generation using Qwen3-VL, QLoRA, and structured rule-based generation.**
+**Automated Tennis Commentary Using Fine-Tuned Multimodal LLMs**
+
+*Multimodal tennis video understanding and Korean commentary generation using Qwen3-VL, QLoRA, and structured rule-based generation.*
 
 [한국어 README](README.ko.md)
 
@@ -12,8 +14,9 @@ This repository is the research record of an undergraduate LLM course final proj
 | **Approach** | A fine-tuned vision-language model extracts five structured facts. A deterministic Korean generator then writes the sentence and checks it against those facts. |
 | **Model** | Qwen3-VL-4B-Instruct, QLoRA (NF4, LoRA r16) on one RTX 4070 12 GB. Trained on 3,113 TennisVL point clips. |
 | **Final research configuration** | VLM **r1 epoch 2** + **rule-based generator v2** |
-| **Headline result** | On the 340-clip validation split, server identification is 0.997 and end phase is 0.965. Point-winner accuracy is 0.712, but that is **not significantly better than always predicting the server (0.671, p = 0.12)**. |
-| **Status** | Research prototype. There is no real-time video commentary. The official test split was never evaluated. |
+| **Held-out test result** | On a **380-point subset of the TennisVL official test split** (19 matches, evaluated once on 2026-11-29), point-winner accuracy is **70.0 %** against **62.4 %** for always predicting the server: **+7.6 pp, McNemar p = 0.003, match-clustered 95 % CI +2.4 to +12.6 pp**. Server 99.0 %, end phase 93.2 %, shot count ±1 93.7 %. All 21 test players also appear in the training data. |
+| **Validation result** | On the 340-clip validation split, which was also used for model selection, the same comparison was **not** significant (0.712 vs 0.671, p = 0.12). |
+| **Status** | Research prototype. There is no real-time video commentary (≈ 3.96 s per clip of GPU inference, frame extraction not included). |
 
 ---
 
@@ -62,6 +65,10 @@ Once the goal changed to match commentary, a wrong fact became the main risk: wh
 - **Verified Korean generator.**
   - Generator v2 has 36 templates and was tested exhaustively on 9,216 input combinations with 0 check failures.
   - In development it removed unsupported phrasing (64 → 0) and same-player repetition (79.7 % → 0 %).
+- **One-shot held-out test.**
+  - The frozen final model was evaluated once on a 380-point subset of the TennisVL official test split.
+  - Winner accuracy 70.0 % vs 62.4 % always-server (p = 0.003).
+  - Results are reported with the per-field confusion matrices and a validation-vs-test comparison.
 - **Pre-registered human evaluation.**
   - A blind v2-vs-v3.1 study, reported with its failed pre-registered criterion and low inter-rater agreement.
 
@@ -122,7 +129,7 @@ Full chronology: [docs/research/timeline.md](docs/research/timeline.md). Every e
 | AF (Alcaraz–Fritz) | 128 labelled, 122 frozen | One-shot independent evaluation of own-data models | **No** |
 | TennisVL train | 3,113 (S2: 2,997 after cleaning) | r1 / S2 training | Yes (r1: 3,113) |
 | TennisVL validation | 340 clips, 17 matches | Model selection and development evaluation | No (but reused for selection) |
-| TennisVL test | 400 → 380 (one match excluded for misalignment) | Reserved for a single final run | **Never evaluated** |
+| TennisVL test subset | 400 → 380 points, 19 matches (one match excluded for misalignment before any test run); a sample of the official test split, not all of it | Single final evaluation (2026-11-29) | No |
 
 - **Names.** ZA and AF are match abbreviations, not people.
 - **Who labelled.** Every label saved through the project's web tool (`project/semiauto-commentary/`) records the same single reviewer ID. Who created the Windows Excel source of `gold-final` is not recorded on the server.
@@ -158,7 +165,56 @@ The TennisVL runs logged only training loss. Validation used the task metrics be
 
 ## 8. Experimental Results
 
-All numbers come from the **TennisVL validation split (n = 340 clips, 17 matches)**. That split was also used to choose models and settings, so the figures are optimistic. **The official test split was not evaluated.**
+### 8.1 Official test (final model, evaluated once)
+
+The final configuration was fixed before the test was run: r1 epoch 2 + generator v2. No model was trained, selected or re-prompted after seeing test results.
+
+**What the test set is**
+- A **380-point subset of the TennisVL official test split**: 20 points sampled from each official test match, minus one match (20 points) excluded for a time-alignment problem **before** any test evaluation.
+- It is not the entire official test split.
+- It has **no clip, match or video-hash overlap** with training or validation.
+- **All 21 test players also appear in training**, so this measures generalisation to new matches, not to unseen players.
+
+![Validation vs test](results/figures/official_test_vs_validation.png)
+
+| Metric | Validation 340 | **Official test 380** | Difference |
+|---|---|---|---|
+| Server identification | 0.997 | **0.990** | −0.008 |
+| Point-winner accuracy | 0.712 | **0.700** | −0.012 |
+| Point-winner macro-F1 | 0.632 | **0.648** | +0.016 |
+| Server-win recall | 0.877 | 0.869 | −0.008 |
+| Receiver-win recall | 0.375 | **0.420** | +0.045 |
+| Shot count exact / ±1 | 0.638 / 0.924 | **0.650 / 0.937** | +0.012 / +0.013 |
+| Last shot | 0.579 | **0.555** | −0.024 |
+| End phase | 0.965 | **0.932** | −0.033 |
+| All 5 fields correct | 0.297 | **0.297** | 0.000 |
+| JSON parse failures | 0 | **0 / 380** | — |
+| Always-server accuracy | 0.671 | 0.624 | — |
+| r1 − always-server | +4.1 pp, p = 0.12, CI [−0.6, +9.1] | **+7.6 pp, p = 0.003, CI [+2.4, +12.6]** | — |
+
+The CIs are match-clustered bootstrap intervals (B = 4,000); p values are exact McNemar.
+
+**How to read the test result**
+- **Significance.** On the test subset, r1 beats the always-server baseline by a statistically significant margin: McNemar 60 : 31.
+- **Why it became significant.** r1's accuracy barely changed between validation and test (0.712 → 0.700). The test set simply has more receiver-won points (true server-win rate 0.624 vs 0.671), so the baseline is lower.
+- **Weaknesses that remain:**
+  - Server-win bias: 83 of the 114 winner errors are receiver wins predicted as server wins.
+  - Backhand is never predicted.
+  - On 1–2-shot points r1 is no better than the baseline (0.824 vs 0.832), and it got 0 of 8 double-fault-type points right.
+  - On grass (4 Wimbledon matches, 80 points) winner accuracy is 0.538. Validation had no Wimbledon matches, and they are 3 % of training clips. This is consistent with a domain gap but was not tested as a cause.
+- **Commentary on the test points (generator v2).**
+  - Input facts were preserved in 380/380 sentences.
+  - Only **48.9 %** of sentences state facts that all match the labels, and 117 state the wrong winner or server.
+  - Fluency was not human-evaluated on the test.
+- **Speed.** Mean **3.96 s per clip** (3.81 s GPU generation) on an RTX 4070, excluding frame extraction.
+
+![Test confusion matrices](results/figures/official_test_confusion_matrices.png)
+
+Details: [docs/official_test.md](docs/official_test.md).
+
+### 8.2 Validation (model development)
+
+All numbers in this subsection come from the **TennisVL validation split (n = 340 clips, 17 matches)**. That split was also used to choose models and settings, so the figures are optimistic.
 
 ![Model comparison](results/figures/model_comparison_val340.png)
 
@@ -176,7 +232,7 @@ All numbers come from the **TennisVL validation split (n = 340 clips, 17 matches
 **How to read this table**
 - **QLoRA gains.** QLoRA clearly taught the output format and the easier facts: server identification 0.54 → 0.997, end phase 0.00 → 0.965.
 - **Point-winner accuracy vs macro-F1.**
-  - Accuracy: r1 is +4.1 pp over always-server. McNemar 42 : 28, **p = 0.12**; match-clustered 95 % CI [−0.6, +9.1] pp. **Not statistically significant.**
+  - Accuracy: r1 is +4.1 pp over always-server. McNemar 42 : 28, **p = 0.12**; match-clustered 95 % CI [−0.6, +9.1] pp. **Not statistically significant on validation.** On the official test subset it was (§8.1).
   - Macro-F1 (0.632 vs 0.401) shows that r1 does pick out some receiver wins, which the baseline never does.
 - **Server-win bias.** r1 predicts a server win 79.4 % of the time against a true rate of 67.1 %. On 1–2-shot points it is no better than the baseline (0.874 vs 0.883), and it got 0 of 8 double faults right.
 - **Forehand/backhand.** Classification failed: r1 never predicted a backhand on the 340 clips, so the generator never mentions forehand or backhand.
@@ -311,13 +367,14 @@ Some scripts expect the original server layout. Point `TENNIS_WORKSPACE` at a fo
 tennis-ai-commentary/
 ├── README.md / README.ko.md
 ├── requirements.txt
-├── configs/                 # run configs: TennisVL QLoRA r1, S2, balanced_pw, endfocus, smoke; Windows 2B
+├── configs/                 # run configs: TennisVL QLoRA r1, S2, balanced_pw, endfocus, smoke; Windows 2B; official test
 ├── project/                 # code copied from the original project root (folder names kept so imports work)
 │   ├── experiments/         # 61 dated experiment folders (code only)
 │   ├── semiauto-commentary/ # review and labelling web system (+ tests)
 │   ├── service-demo-tvl-20261128/, service-demo-20261128/   # demos (data not included)
 │   ├── match-*/, rally-*/, comparisons/                     # match-commentary pivot (Codex era)
 │   ├── backups/semiauto-commentary-20261121-054524/         # Codex original of the web system (changed files only)
+│   ├── experiments/official-test-r1-epoch2-20261129/scripts/   # one-shot official test run + analysis
 │   └── thesis-final-results-20261129/scripts/
 ├── prior-work/              # Phase 1–2: Windows Qwen3-VL-2B project, 4B inference, video audit
 ├── results/
@@ -333,8 +390,8 @@ The experiment folders keep their original dated names because the scripts impor
 
 ## 15. Limitations
 
-- **Point-winner accuracy** is not significantly above the always-server baseline (p = 0.12), and the model is biased towards server wins.
-- **Validation reuse.** The validation split was used for model selection. **The official test split (380) was never run.** 27 of the 29 validation players also appear in training.
+- **Point-winner accuracy.** It is significantly above the always-server baseline on the official test subset (70.0 % vs 62.4 %, p = 0.003) but not on validation (p = 0.12). The model remains biased towards server wins.
+- **Test scope.** The test is a 380-point subset of the official test split, run once with one seed. All test players also appear in training, and 27 of the 29 validation players do too. Generalisation to unseen players is untested.
 - **Fields the system cannot report.** There is no point-ending cause (ace / out / net), and forehand/backhand is unreliable.
 - **Human evaluation.**
   - Evaluation A had one AI-assisted rater.
@@ -351,7 +408,7 @@ Full list: [docs/limitations.md](docs/limitations.md).
 
 ## 16. Future Work
 
-1. Run the reserved TennisVL test split (380) exactly once with r1 epoch 2 and S2 epoch 2.
+1. Evaluate on player-disjoint data and on more grass-court matches; the 380-point test subset shares all players with training.
 2. Add the point-ending cause to the labels (with a verified annotation source) so the generator can describe it.
 3. Tackle the server-win bias with player- or match-disjoint splits, temporal ball/bounce cues, and repeated seeds.
 4. Repeat the human evaluation with verified independent raters and a style-controlled design.
@@ -371,6 +428,7 @@ Full list: [docs/limitations.md](docs/limitations.md).
 | Nov 27 | TennisVL integration, r1 training (≈ 3.1 h), balanced_pw, end-focus, S2 |
 | Nov 28 | Generator v1 → v2 → v3 → v3.1; human evaluations A and B |
 | Nov 29 03:15 | Final decision: r1 epoch 2 + generator v2 |
+| Nov 29 07:34–07:59 | Official test subset (380 points, 19 matches) evaluated once: winner 70.0 % vs always-server 62.4 %, p = 0.003 |
 
 - **No version control during the research.** There was no Git history: work was versioned in dated folders with SHA-256 manifests.
 - **Dates come from logs, not commits.** This repository was first committed on 2026-11-29, and its commit dates are **not** research dates. The dates above come from logs, session records and file manifests ([timeline](docs/research/timeline.md)).

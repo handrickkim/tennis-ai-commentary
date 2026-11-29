@@ -1,0 +1,645 @@
+{
+ "test_full_380": {
+  "n": 380,
+  "json_parsed": 380,
+  "strict_json": 380,
+  "parse_failure_rate": 0.0,
+  "server_acc": 0.9895,
+  "point_winner_acc": 0.7,
+  "end_phase_acc": 0.9316,
+  "last_shot_acc": 0.5553,
+  "point_winner_macro_f1": 0.648,
+  "server_win_recall": 0.8692,
+  "receiver_win_recall": 0.4196,
+  "server_win_precision": 0.7128,
+  "receiver_win_precision": 0.6593,
+  "pred_server_win_rate": 0.7605,
+  "gold_server_win_rate": 0.6237,
+  "point_winner_confusion_role": {
+   "서버 득점→서버 득점": 206,
+   "서버 득점→리시버 득점": 31,
+   "서버 득점→None": 0,
+   "리시버 득점→서버 득점": 83,
+   "리시버 득점→리시버 득점": 60,
+   "리시버 득점→None": 0
+  },
+  "shot_count_exact": 0.65,
+  "shot_count_within1": 0.9368,
+  "shot_count_mae": 0.461,
+  "end_phase_macro_f1": 0.9177,
+  "last_shot_macro_f1": 0.4936,
+  "server_confusion": {
+   "아래쪽→아래쪽": 197,
+   "아래쪽→위쪽": 4,
+   "위쪽→위쪽": 179
+  },
+  "point_winner_confusion": {
+   "아래쪽→아래쪽": 143,
+   "아래쪽→위쪽": 41,
+   "위쪽→아래쪽": 73,
+   "위쪽→위쪽": 123
+  },
+  "end_phase_confusion": {
+   "랠리 종료→랠리 종료": 255,
+   "랠리 종료→서브 종료": 8,
+   "서브 종료→랠리 종료": 18,
+   "서브 종료→서브 종료": 99
+  },
+  "last_shot_confusion": {
+   "백핸드→서브": 1,
+   "백핸드→포핸드": 155,
+   "서브→서브": 27,
+   "서브→포핸드": 11,
+   "포핸드→서브": 2,
+   "포핸드→포핸드": 184
+  },
+  "shot_count_pred_dist": {
+   "1": 30,
+   "10": 5,
+   "11": 6,
+   "12": 35,
+   "2": 77,
+   "3": 65,
+   "4": 30,
+   "5": 47,
+   "6": 40,
+   "7": 27,
+   "8": 8,
+   "9": 10
+  },
+  "server+winner+end_phase": 0.6579,
+  "all_5_fields": 0.2974,
+  "point_winner_acc_by_rally_length": {
+   "1–2": {
+    "n": 131,
+    "acc": 0.8244
+   },
+   "3–4": {
+    "n": 98,
+    "acc": 0.6327
+   },
+   "5+": {
+    "n": 151,
+    "acc": 0.6358
+   }
+  },
+  "double_fault_like(서브 종료·1구·리시버 득점)": "0/8"
+ },
+ "test_valid_outputs": {
+  "n": 380,
+  "json_parsed": 380,
+  "strict_json": 380,
+  "parse_failure_rate": 0.0,
+  "server_acc": 0.9895,
+  "point_winner_acc": 0.7,
+  "end_phase_acc": 0.9316,
+  "last_shot_acc": 0.5553,
+  "point_winner_macro_f1": 0.648,
+  "server_win_recall": 0.8692,
+  "receiver_win_recall": 0.4196,
+  "server_win_precision": 0.7128,
+  "receiver_win_precision": 0.6593,
+  "pred_server_win_rate": 0.7605,
+  "gold_server_win_rate": 0.6237,
+  "point_winner_confusion_role": {
+   "서버 득점→서버 득점": 206,
+   "서버 득점→리시버 득점": 31,
+   "서버 득점→None": 0,
+   "리시버 득점→서버 득점": 83,
+   "리시버 득점→리시버 득점": 60,
+   "리시버 득점→None": 0
+  },
+  "shot_count_exact": 0.65,
+  "shot_count_within1": 0.9368,
+  "shot_count_mae": 0.461,
+  "end_phase_macro_f1": 0.9177,
+  "last_shot_macro_f1": 0.4936,
+  "server_confusion": {
+   "아래쪽→아래쪽": 197,
+   "아래쪽→위쪽": 4,
+   "위쪽→위쪽": 179
+  },
+  "point_winner_confusion": {
+   "아래쪽→아래쪽": 143,
+   "아래쪽→위쪽": 41,
+   "위쪽→아래쪽": 73,
+   "위쪽→위쪽": 123
+  },
+  "end_phase_confusion": {
+   "랠리 종료→랠리 종료": 255,
+   "랠리 종료→서브 종료": 8,
+   "서브 종료→랠리 종료": 18,
+   "서브 종료→서브 종료": 99
+  },
+  "last_shot_confusion": {
+   "백핸드→서브": 1,
+   "백핸드→포핸드": 155,
+   "서브→서브": 27,
+   "서브→포핸드": 11,
+   "포핸드→서브": 2,
+   "포핸드→포핸드": 184
+  },
+  "shot_count_pred_dist": {
+   "1": 30,
+   "10": 5,
+   "11": 6,
+   "12": 35,
+   "2": 77,
+   "3": 65,
+   "4": 30,
+   "5": 47,
+   "6": 40,
+   "7": 27,
+   "8": 8,
+   "9": 10
+  },
+  "server+winner+end_phase": 0.6579,
+  "all_5_fields": 0.2974,
+  "point_winner_acc_by_rally_length": {
+   "1–2": {
+    "n": 131,
+    "acc": 0.8244
+   },
+   "3–4": {
+    "n": 98,
+    "acc": 0.6327
+   },
+   "5+": {
+    "n": 151,
+    "acc": 0.6358
+   }
+  },
+  "double_fault_like(서브 종료·1구·리시버 득점)": "0/8"
+ },
+ "n_valid_outputs": 380,
+ "validation_340_recomputed": {
+  "n": 340,
+  "json_parsed": 340,
+  "strict_json": 340,
+  "parse_failure_rate": 0.0,
+  "server_acc": 0.9971,
+  "point_winner_acc": 0.7118,
+  "end_phase_acc": 0.9647,
+  "last_shot_acc": 0.5794,
+  "point_winner_macro_f1": 0.6324,
+  "server_win_recall": 0.8772,
+  "receiver_win_recall": 0.375,
+  "server_win_precision": 0.7407,
+  "receiver_win_precision": 0.6,
+  "pred_server_win_rate": 0.7941,
+  "gold_server_win_rate": 0.6706,
+  "point_winner_confusion_role": {
+   "서버 득점→서버 득점": 200,
+   "서버 득점→리시버 득점": 28,
+   "서버 득점→None": 0,
+   "리시버 득점→서버 득점": 70,
+   "리시버 득점→리시버 득점": 42,
+   "리시버 득점→None": 0
+  },
+  "shot_count_exact": 0.6382,
+  "shot_count_within1": 0.9235,
+  "shot_count_mae": 0.485,
+  "end_phase_macro_f1": 0.9587,
+  "last_shot_macro_f1": 0.4798,
+  "server_confusion": {
+   "아래쪽→아래쪽": 161,
+   "위쪽→아래쪽": 1,
+   "위쪽→위쪽": 178
+  },
+  "point_winner_confusion": {
+   "아래쪽→아래쪽": 136,
+   "아래쪽→위쪽": 39,
+   "위쪽→아래쪽": 59,
+   "위쪽→위쪽": 106
+  },
+  "end_phase_confusion": {
+   "랠리 종료→랠리 종료": 229,
+   "랠리 종료→서브 종료": 5,
+   "서브 종료→랠리 종료": 7,
+   "서브 종료→서브 종료": 99
+  },
+  "last_shot_confusion": {
+   "백핸드→서브": 1,
+   "백핸드→포핸드": 120,
+   "서브→서브": 33,
+   "서브→포핸드": 16,
+   "포핸드→서브": 6,
+   "포핸드→포핸드": 164
+  },
+  "shot_count_pred_dist": {
+   "1": 40,
+   "10": 6,
+   "11": 10,
+   "12": 26,
+   "2": 64,
+   "3": 48,
+   "4": 33,
+   "5": 33,
+   "6": 40,
+   "7": 24,
+   "8": 6,
+   "9": 10
+  },
+  "server+winner+end_phase": 0.6971,
+  "all_5_fields": 0.2971,
+  "point_winner_acc_by_rally_length": {
+   "1–2": {
+    "n": 111,
+    "acc": 0.8739
+   },
+   "3–4": {
+    "n": 88,
+    "acc": 0.7159
+   },
+   "5+": {
+    "n": 141,
+    "acc": 0.5816
+   }
+  },
+  "double_fault_like(서브 종료·1구·리시버 득점)": "0/8"
+ },
+ "baseline_always_server": {
+  "test": {
+   "model_acc": 0.7,
+   "always_server_acc": 0.6237,
+   "acc_diff": 0.0763,
+   "model_macro_f1": 0.648,
+   "always_server_macro_f1": 0.3841,
+   "macro_f1_diff": 0.2639,
+   "model_server_win_recall": 0.8692,
+   "always_server_server_win_recall": 1.0,
+   "model_receiver_win_recall": 0.4196,
+   "always_server_receiver_win_recall": 0.0,
+   "mcnemar_model_only_correct": 60,
+   "mcnemar_baseline_only_correct": 31,
+   "mcnemar_exact_p": 0.0031,
+   "acc_diff_ci95_match_cluster_boot": [
+    0.0237,
+    0.1263
+   ],
+   "macro_f1_diff_ci95_match_cluster_boot": [
+    0.2004,
+    0.3214
+   ],
+   "bootstrap": {
+    "B": 4000,
+    "seed": 0,
+    "unit": "match",
+    "n_matches": 19
+   }
+  },
+  "validation": {
+   "model_acc": 0.7118,
+   "always_server_acc": 0.6706,
+   "acc_diff": 0.0412,
+   "model_macro_f1": 0.6324,
+   "always_server_macro_f1": 0.4014,
+   "macro_f1_diff": 0.231,
+   "model_server_win_recall": 0.8772,
+   "always_server_server_win_recall": 1.0,
+   "model_receiver_win_recall": 0.375,
+   "always_server_receiver_win_recall": 0.0,
+   "mcnemar_model_only_correct": 42,
+   "mcnemar_baseline_only_correct": 28,
+   "mcnemar_exact_p": 0.1196,
+   "acc_diff_ci95_match_cluster_boot": [
+    -0.0059,
+    0.0912
+   ],
+   "macro_f1_diff_ci95_match_cluster_boot": [
+    0.1689,
+    0.2915
+   ],
+   "bootstrap": {
+    "B": 4000,
+    "seed": 0,
+    "unit": "match",
+    "n_matches": 17
+   }
+  }
+ },
+ "timing": {
+  "clips": 380,
+  "per_clip_total_s": {
+   "mean": 3.962,
+   "median": 3.972,
+   "min": 3.495,
+   "max": 4.436,
+   "p95": 4.296
+  },
+  "per_clip_generate_s_mean": 3.811,
+  "per_clip_encode_s_mean": 0.151,
+  "inference_loop_seconds(evaluate.py meta)": 1512.4,
+  "wall_seconds_incl_model_load": 1520.1,
+  "peak_reserved_gib": 4.27,
+  "reached_token_limit": 0,
+  "by_frames": {
+   "8": 3.709,
+   "12": 3.984,
+   "16": 4.232
+  },
+  "note": "encode = 프레임 PNG 읽기 + 전처리(이미 추출된 프레임), generate = GPU 생성. 영상 디코딩·프레임 추출·포인트 분할 시간은 포함하지 않음."
+ },
+ "evaluate_py_summary_gold": {
+  "n": 380,
+  "json_parsed": 380,
+  "server": {
+   "acc": 0.9895,
+   "correct": 376,
+   "n": 380
+  },
+  "point_winner": {
+   "acc": 0.7,
+   "correct": 266,
+   "n": 380,
+   "macro_f1_server_vs_receiver": 0.648,
+   "macro_f1_position": 0.6992,
+   "pred_server_win_rate": 0.7605,
+   "gold_server_win_rate": 0.6237,
+   "confusion_gold_x_pred": {
+    "리시버 득점→리시버 득점": 60,
+    "리시버 득점→서버 득점": 83,
+    "서버 득점→리시버 득점": 31,
+    "서버 득점→서버 득점": 206
+   }
+  },
+  "end_phase": {
+   "acc": 0.9316,
+   "correct": 354,
+   "n": 380,
+   "macro_f1": 0.9177,
+   "confusion_gold_x_pred": {
+    "랠리 종료→랠리 종료": 255,
+    "랠리 종료→서브 종료": 8,
+    "서브 종료→랠리 종료": 18,
+    "서브 종료→서브 종료": 99
+   }
+  },
+  "last_shot": {
+   "acc": 0.5553,
+   "correct": 211,
+   "n": 380,
+   "macro_f1": 0.4936,
+   "confusion_gold_x_pred": {
+    "백핸드→서브": 1,
+    "백핸드→포핸드": 155,
+    "서브→서브": 27,
+    "서브→포핸드": 11,
+    "포핸드→서브": 2,
+    "포핸드→포핸드": 184
+   }
+  },
+  "shot_count": {
+   "mae": 0.461,
+   "exact": 0.65,
+   "within1": 0.9368,
+   "n": 380,
+   "invalid_pred": 0,
+   "pred_dist": {
+    "1": 30,
+    "10": 5,
+    "11": 6,
+    "12": 35,
+    "2": 77,
+    "3": 65,
+    "4": 30,
+    "5": 47,
+    "6": 40,
+    "7": 27,
+    "8": 8,
+    "9": 10
+   }
+  },
+  "server+winner+end_phase": 0.6579
+ },
+ "evaluate_py_summary_gold_desc": {
+  "n": 373,
+  "json_parsed": 373,
+  "server": {
+   "acc": 0.992,
+   "correct": 370,
+   "n": 373
+  },
+  "point_winner": {
+   "acc": 0.6997,
+   "correct": 261,
+   "n": 373,
+   "macro_f1_server_vs_receiver": 0.6463,
+   "macro_f1_position": 0.6982,
+   "pred_server_win_rate": 0.7587,
+   "gold_server_win_rate": 0.63,
+   "confusion_gold_x_pred": {
+    "리시버 득점→리시버 득점": 58,
+    "리시버 득점→서버 득점": 80,
+    "서버 득점→리시버 득점": 32,
+    "서버 득점→서버 득점": 203
+   }
+  },
+  "end_phase": {
+   "acc": 0.9223,
+   "correct": 344,
+   "n": 373,
+   "macro_f1": 0.9036,
+   "confusion_gold_x_pred": {
+    "랠리 종료→랠리 종료": 254,
+    "랠리 종료→서브 종료": 11,
+    "서브 종료→랠리 종료": 18,
+    "서브 종료→서브 종료": 90
+   }
+  },
+  "last_shot": {
+   "acc": 0.5595,
+   "correct": 207,
+   "n": 370,
+   "macro_f1": 0.5065,
+   "confusion_gold_x_pred": {
+    "백핸드→포핸드": 153,
+    "서브→서브": 24,
+    "서브→포핸드": 7,
+    "포핸드→서브": 3,
+    "포핸드→포핸드": 183
+   }
+  },
+  "shot_count": {
+   "mae": 0.523,
+   "exact": 0.63,
+   "within1": 0.9115,
+   "n": 373,
+   "invalid_pred": 0,
+   "pred_dist": {
+    "1": 27,
+    "10": 5,
+    "11": 6,
+    "12": 35,
+    "2": 74,
+    "3": 65,
+    "4": 30,
+    "5": 47,
+    "6": 39,
+    "7": 27,
+    "8": 8,
+    "9": 10
+   }
+  },
+  "server+winner+end_phase": 0.6515
+ },
+ "commentary_v2": {
+  "test_pos(배포 설정)": {
+   "n": 380,
+   "hold": 0,
+   "check_pass": 380,
+   "fallback_safe_sentence": 0,
+   "input_preserved": 380,
+   "fact_server_vs_label": 0.9895,
+   "fact_winner_vs_label": 0.7,
+   "fact_phase_vs_label": 0.9316,
+   "fact_count_exact_vs_label": 0.65,
+   "all_stated_facts_correct": 0.4895,
+   "severity": {
+    "major": 11,
+    "minor": 66,
+    "none": 186,
+    "critical": 117
+   },
+   "templates_used": 22,
+   "top_template_share": 0.1184
+  },
+  "test_name": {
+   "n": 380,
+   "hold": 0,
+   "check_pass": 380,
+   "fallback_safe_sentence": 0,
+   "input_preserved": 380,
+   "fact_server_vs_label": 0.9895,
+   "fact_winner_vs_label": 0.7,
+   "fact_phase_vs_label": 0.9316,
+   "fact_count_exact_vs_label": 0.65,
+   "all_stated_facts_correct": 0.4895,
+   "severity": {
+    "major": 11,
+    "minor": 66,
+    "none": 186,
+    "critical": 117
+   },
+   "templates_used": 22,
+   "top_template_share": 0.1184
+  },
+  "validation_pos_recomputed": {
+   "n": 340,
+   "hold": 0,
+   "check_pass": 340,
+   "fallback_safe_sentence": 0,
+   "input_preserved": 340,
+   "fact_server_vs_label": 0.9971,
+   "fact_winner_vs_label": 0.7118,
+   "fact_phase_vs_label": 0.9647,
+   "fact_count_exact_vs_label": 0.6382,
+   "all_stated_facts_correct": 0.4618,
+   "severity": {
+    "none": 157,
+    "minor": 66,
+    "critical": 98,
+    "major": 19
+   },
+   "templates_used": 21,
+   "top_template_share": 0.1206
+  }
+ },
+ "by_match_test": {
+  "20190126-W-Australian_Open-F-Naomi_Osaka-Petra_Kvitova": {
+   "n": 20,
+   "point_winner_acc": 0.75,
+   "always_server_acc": 0.7
+  },
+  "20190714-M-Wimbledon-F-Roger_Federer-Novak_Djokovic": {
+   "n": 20,
+   "point_winner_acc": 0.55,
+   "always_server_acc": 0.6
+  },
+  "20200202-M-Australian_Open-F-Novak_Djokovic-Dominic_Thiem": {
+   "n": 20,
+   "point_winner_acc": 0.65,
+   "always_server_acc": 0.8
+  },
+  "20201010-W-Roland_Garros-F-Iga_Swiatek-Sofia_Kenin": {
+   "n": 20,
+   "point_winner_acc": 0.75,
+   "always_server_acc": 0.6
+  },
+  "20210220-W-Australian_Open-F-Naomi_Osaka-Jennifer_Brady": {
+   "n": 20,
+   "point_winner_acc": 0.7,
+   "always_server_acc": 0.75
+  },
+  "20210613-M-Roland_Garros-F-Stefanos_Tsitsipas-Novak_Djokovic": {
+   "n": 20,
+   "point_winner_acc": 0.5,
+   "always_server_acc": 0.45
+  },
+  "20210911-W-US_Open-F-Emma_Raducanu-Leylah_Fernandez": {
+   "n": 20,
+   "point_winner_acc": 0.75,
+   "always_server_acc": 0.6
+  },
+  "20220130-M-Australian_Open-F-Rafael_Nadal-Daniil_Medvedev": {
+   "n": 20,
+   "point_winner_acc": 0.85,
+   "always_server_acc": 0.75
+  },
+  "20220531-M-Roland_Garros-QF-Novak_Djokovic-Rafael_Nadal": {
+   "n": 20,
+   "point_winner_acc": 0.75,
+   "always_server_acc": 0.55
+  },
+  "20230610-W-Roland_Garros-F-Iga_Swiatek-Karolina_Muchova": {
+   "n": 20,
+   "point_winner_acc": 0.8,
+   "always_server_acc": 0.6
+  },
+  "20230716-M-Wimbledon-F-Novak_Djokovic-Carlos_Alcaraz": {
+   "n": 20,
+   "point_winner_acc": 0.6,
+   "always_server_acc": 0.4
+  },
+  "20230910-M-US_Open-F-Novak_Djokovic-Daniil_Medvedev": {
+   "n": 20,
+   "point_winner_acc": 0.7,
+   "always_server_acc": 0.6
+  },
+  "20240128-M-Australian_Open-F-Jannik_Sinner-Daniil_Medvedev": {
+   "n": 20,
+   "point_winner_acc": 0.75,
+   "always_server_acc": 0.75
+  },
+  "20240608-W-Roland_Garros-F-Iga_Swiatek-Jasmine_Paolini": {
+   "n": 20,
+   "point_winner_acc": 0.75,
+   "always_server_acc": 0.5
+  },
+  "20240713-W-Wimbledon-F-Jasmine_Paolini-Barbora_Krejcikova": {
+   "n": 20,
+   "point_winner_acc": 0.65,
+   "always_server_acc": 0.6
+  },
+  "20240908-M-US_Open-F-Taylor_Fritz-Jannik_Sinner": {
+   "n": 20,
+   "point_winner_acc": 0.85,
+   "always_server_acc": 0.7
+  },
+  "20250124-M-Australian_Open-SF-Jannik_Sinner-Ben_Shelton": {
+   "n": 20,
+   "point_winner_acc": 0.9,
+   "always_server_acc": 0.7
+  },
+  "20250712-W-Wimbledon-F-Amanda_Anisimova-Iga_Swiatek": {
+   "n": 20,
+   "point_winner_acc": 0.35,
+   "always_server_acc": 0.4
+  },
+  "20250907-M-US_Open-F-Jannik_Sinner-Carlos_Alcaraz": {
+   "n": 20,
+   "point_winner_acc": 0.7,
+   "always_server_acc": 0.8
+  }
+ }
+}

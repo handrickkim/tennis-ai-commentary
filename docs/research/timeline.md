@@ -13,12 +13,12 @@ All times are 2026, KST.
 - File modification times alone were not used to fix a date.
 
 **Companion CSV**
-- [`timeline.csv`](timeline.csv) holds 113 rows. They are **events by source**, not independent experiments: the same activity can appear once from the Windows audit and once from the server audit.
+- [`timeline.csv`](timeline.csv) holds 113 rows from the integrated reconstruction plus 1 row for the official test (114). They are **events by source**, not independent experiments: the same activity can appear once from the Windows audit and once from the server audit.
 - The text is in Korean, as recorded. A `crosscheck_2026_11_29` column notes corrections found while preparing this release.
 
 **Span of the work**
 - **First confirmed research activity:** 2026-11-13 19:57, a baseline forehand inference on Windows. A Qwen3-VL-2B cache entry dated Nov 11 exists, but no download time or task could be confirmed.
-- **Last research activity:** 2026-11-29 03:15, the final configuration decision. The statistical analysis finished at 02:56, and documentation continued afterwards.
+- **Final decision:** 2026-11-29 03:15. **Last research activity:** the one-shot official test, 2026-11-29 07:34–07:59, with its analysis finished by 08:03.
 
 ## Phase 1 — Windows laptop (Nov 13–15)
 
@@ -99,4 +99,5 @@ All times are 2026, KST.
 | Nov 28 06:52 – Nov 29 02:55 | Human evaluation B sessions (rater IDs R1, R2, R3) |
 | Nov 29 02:56 | Pre-registered analysis: criterion not met (−0.364) |
 | **Nov 29 03:15** | **Final decision: r1 epoch 2 + generator v2** |
-| Nov 29 | Thesis tables, presentation evidence, history reconstruction, this repository |
+| Nov 29 03:21– | Thesis tables, presentation evidence, history reconstruction, this repository |
+| **Nov 29 07:34–07:59** | **Official test subset (380 points, 19 matches) evaluated once** with the frozen r1 epoch 2 + v2: winner 0.700 vs always-server 0.624, McNemar p = 0.003 |

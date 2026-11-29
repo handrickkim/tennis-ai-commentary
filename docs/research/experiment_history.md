@@ -11,7 +11,7 @@ This is every experiment found in the records, each listed once.
 - **Separate items.** The integrated timeline's 113 rows are source events, not experiments. A Gemini review (G00) appears in no server record and is not counted. The course assignment run on 2026-11-24 (TinyLlama SFT/DPO) is unrelated to tennis and is excluded.
 
 **Totals**
-- **53 experiment entries**, of which **16 are training entries**: 2 on Windows (W1 smoke, X00 full) and 14 on the server.
+- **54 experiment entries** (53 + the official test run T10), of which **16 are training entries**: 2 on Windows (W1 smoke, X00 full) and 14 on the server.
 - Some training entries contain several runs. T01 includes an aborted run, F07 has three seeds, T02 and T06 each have two epochs.
 
 **Column guide**
@@ -91,6 +91,7 @@ Dates are 2026, KST.
 | T07 | Nov 27 23:28 | Visual audit, 7-label blind review | no | 28/30 judged; 27/28 matched labels; 7 val labels possibly wrong | — | `tennisvl-visual-audit-20261128/`, `tennisvl-label-review7-20261128/` |
 | T08 | Nov 28 00:36 | Dense / E0 / oracle frame sampling (no training) | no | E0 0.697; oracle vs E0 not significant (p = 0.52) | no | `tennisvl-bounce-sampling-20261128/`, `tennisvl-dense-infer-20261128/` |
 | T09 | Nov 28 00:54 | Error analysis, serve context, label sensitivity | no | Receiver→server errors 70/98; double faults 0/8 | — | `tennisvl-r1-error-analysis-20261128/`, `tennisvl-serve-context-20261128/`, `tennisvl-val-sensitivity-20261128/` |
+| T10 | Nov 29 07:34 | **Official test subset**, 380 points, 19 matches, one run of the frozen r1 epoch 2 (+ v2 commentary) | no | Winner 0.700 vs always-server 0.624 (p = 0.003), F1 0.648, server 0.990, end phase 0.932, all 5 fields 0.297 | confirms final model | `official-test-r1-epoch2-20261129/` |
 
 ## Phase 6 — Korean commentary generator
 
