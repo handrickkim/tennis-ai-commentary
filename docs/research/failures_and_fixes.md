@@ -37,3 +37,15 @@ All dates are 2026, KST. "Status" says whether each problem was fixed.
 | 31 | Nov 28 | v2 judged "not broadcastable" for 33 % of outputs in a one-rater review | Templates | v3 → v3.1 | **v3.1 scored lower than v2 in evaluation B** |
 | 32 | Nov 28 | Evaluation B UI posted duplicate saves (1, 2, 4, 8, …) and the video lagged | Event handler re-registered on every save | Event delegation and button lock (Amendment 001); 3,406 ms → 113 ms | Fixed |
 | 33 | Nov 28–29 | Evaluation B: two scales almost identical (647/648); α 0.150 | Design and raters | Reported as is | Limitation |
+
+**December 2026**
+
+| # | When | Problem | Cause | Fix | Status |
+|---|---|---|---|---|---|
+| 34 | Dec 1 | "Uploads over 200 MB fail" | Browser: the default point tab rejected large files instead of switching to chunked full-match upload | Upload mode switched automatically (front end only) | Fixed |
+| 35 | Dec 1–2 | Backhand collapse depending on checkpoint (A_e2 0 predictions, B_e1 0, B_e2 429 vs 279 true) | Model / training length | Reported; selection rule does not use it | Open |
+| 36 | Dec 2 | 8B QLoRA OOM on 12 GB | Model size | Stayed on 4B | Accepted |
+| 37 | Dec 3 | One TennisVL test annotation excerpt printed on screen | While counting commentary-transcript strings in the TennisVL source files, about 600 characters of the test-split file were printed | Recorded before test-B; nothing changed; impact ≤ 1 clip | Recorded |
+| 38 | Dec 4 | M1 (JSON + commentary) lowered winner accuracy (−4.1 pp) | Multitask interference | Recognition and wording kept separate | Negative result |
+| 39 | Dec 5 | Technique labels: lob blind agreement 0.50, slice 0.70 | Metadata labels | 21-item re-review; slice dropped | Fixed by design |
+| 40 | Dec 5 | All full-match jobs failed with `ImportError ... court_score` after any point inference | Two modules named `extract_frames.py`; model loading put the wrong folder first on `sys.path` | Load the intended file by path in `match_analysis.py`; verified with a 343 MB video | Fixed |

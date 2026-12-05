@@ -1,0 +1,282 @@
+{
+ "n": 680,
+ "n_matches": 17,
+ "base": "$TENNIS_WORKSPACE/tennis-commentary/experiments/addl-research-20261201/presentation_1203/base_valB/results/eval/tvl_val__base.jsonl",
+ "ft": "valB/results/eval/tvl_val__B_s42-epoch2.jsonl",
+ "format": {
+  "base": {
+   "json_parsed": 1.0,
+   "json_strict": 1.0,
+   "vocab_all5": 0.0074,
+   "distinct_outputs": 11,
+   "top_output_share": 0.6603
+  },
+  "ft": {
+   "json_parsed": 1.0,
+   "json_strict": 1.0,
+   "vocab_all5": 1.0,
+   "distinct_outputs": 67,
+   "top_output_share": 0.1
+  }
+ },
+ "fields": {
+  "server": {
+   "majority_baseline": {
+    "value": "아래쪽",
+    "acc": 0.5529
+   },
+   "base": {
+    "acc": 0.6103,
+    "vocab_ok": 1.0,
+    "top_pred": "아래쪽",
+    "top_pred_share": 0.9279,
+    "pred_dist": {
+     "아래쪽": 631,
+     "위쪽": 49
+    }
+   },
+   "ft": {
+    "acc": 0.9941,
+    "vocab_ok": 1.0,
+    "top_pred": "아래쪽",
+    "top_pred_share": 0.55,
+    "pred_dist": {
+     "아래쪽": 374,
+     "위쪽": 306
+    }
+   },
+   "diff_all": {
+    "diff": 0.3838,
+    "ci95": [
+     0.3353,
+     0.4294
+    ]
+   },
+   "diff_both_vocab_ok": {
+    "n": 680,
+    "base_acc": 0.6103,
+    "ft_acc": 0.9941,
+    "diff": 0.3838,
+    "ci95": [
+     0.3353,
+     0.4294
+    ]
+   },
+   "ft_minus_majority": {
+    "diff": 0.4412,
+    "ci95": [
+     0.3926,
+     0.4838
+    ]
+   },
+   "interpretation": "미학습 출력 붕괴(최빈 예측 ≥0.9) — 인식 근거는 파인튜닝 대 다수 기준선"
+  },
+  "shot_count": {
+   "majority_baseline": {
+    "value": 2,
+    "acc": 0.2191
+   },
+   "base": {
+    "acc": 0.0632,
+    "vocab_ok": 1.0,
+    "top_pred": "12",
+    "top_pred_share": 1.0,
+    "pred_dist": {
+     "12": 680
+    }
+   },
+   "ft": {
+    "acc": 0.7,
+    "vocab_ok": 1.0,
+    "top_pred": "2",
+    "top_pred_share": 0.2162,
+    "pred_dist": {
+     "2": 147,
+     "3": 92,
+     "1": 89,
+     "4": 67,
+     "5": 66,
+     "12": 50,
+     "6": 41,
+     "8": 37
+    }
+   },
+   "diff_all": {
+    "diff": 0.6368,
+    "ci95": [
+     0.6015,
+     0.6721
+    ]
+   },
+   "diff_both_vocab_ok": {
+    "n": 680,
+    "base_acc": 0.0632,
+    "ft_acc": 0.7,
+    "diff": 0.6368,
+    "ci95": [
+     0.6015,
+     0.6721
+    ]
+   },
+   "ft_minus_majority": {
+    "diff": 0.4809,
+    "ci95": [
+     0.4338,
+     0.5279
+    ]
+   },
+   "interpretation": "미학습 출력 붕괴(최빈 예측 ≥0.9) — 인식 근거는 파인튜닝 대 다수 기준선"
+  },
+  "last_shot": {
+   "majority_baseline": {
+    "value": "포핸드",
+    "acc": 0.4662
+   },
+   "base": {
+    "acc": 0.4132,
+    "vocab_ok": 1.0,
+    "top_pred": "백핸드",
+    "top_pred_share": 0.9912,
+    "pred_dist": {
+     "백핸드": 674,
+     "서브": 5,
+     "포핸드": 1
+    }
+   },
+   "ft": {
+    "acc": 0.5441,
+    "vocab_ok": 1.0,
+    "top_pred": "백핸드",
+    "top_pred_share": 0.6309,
+    "pred_dist": {
+     "백핸드": 429,
+     "포핸드": 162,
+     "서브": 89
+    }
+   },
+   "diff_all": {
+    "diff": 0.1309,
+    "ci95": [
+     0.0868,
+     0.1794
+    ]
+   },
+   "diff_both_vocab_ok": {
+    "n": 680,
+    "base_acc": 0.4132,
+    "ft_acc": 0.5441,
+    "diff": 0.1309,
+    "ci95": [
+     0.0868,
+     0.1794
+    ]
+   },
+   "ft_minus_majority": {
+    "diff": 0.0779,
+    "ci95": [
+     0.0368,
+     0.1221
+    ]
+   },
+   "interpretation": "미학습 출력 붕괴(최빈 예측 ≥0.9) — 인식 근거는 파인튜닝 대 다수 기준선"
+  },
+  "end_phase": {
+   "majority_baseline": {
+    "value": "랠리 종료",
+    "acc": 0.6868
+   },
+   "base": {
+    "acc": 0.0074,
+    "vocab_ok": 0.0074,
+    "top_pred": "라리 종료",
+    "top_pred_share": 0.7397,
+    "pred_dist": {
+     "라리 종료": 503,
+     "래리 종료": 171,
+     "서브 종료": 5,
+     "랄리 종료": 1
+    }
+   },
+   "ft": {
+    "acc": 0.9456,
+    "vocab_ok": 1.0,
+    "top_pred": "랠리 종료",
+    "top_pred_share": 0.6529,
+    "pred_dist": {
+     "랠리 종료": 444,
+     "서브 종료": 236
+    }
+   },
+   "diff_all": {
+    "diff": 0.9382,
+    "ci95": [
+     0.9162,
+     0.9574
+    ]
+   },
+   "diff_both_vocab_ok": {
+    "n": 5,
+    "judgement": "판단 불가(n<30)"
+   },
+   "ft_minus_majority": {
+    "diff": 0.2588,
+    "ci95": [
+     0.2265,
+     0.2882
+    ]
+   },
+   "interpretation": "형식+인식 혼합 — 조건부 차이만 인식 근거"
+  },
+  "point_winner": {
+   "majority_baseline": {
+    "value": "위쪽",
+    "acc": 0.5
+   },
+   "base": {
+    "acc": 0.5029,
+    "vocab_ok": 1.0,
+    "top_pred": "아래쪽",
+    "top_pred_share": 0.9794,
+    "pred_dist": {
+     "아래쪽": 666,
+     "위쪽": 14
+    }
+   },
+   "ft": {
+    "acc": 0.7353,
+    "vocab_ok": 1.0,
+    "top_pred": "아래쪽",
+    "top_pred_share": 0.5059,
+    "pred_dist": {
+     "아래쪽": 344,
+     "위쪽": 336
+    }
+   },
+   "diff_all": {
+    "diff": 0.2324,
+    "ci95": [
+     0.1838,
+     0.275
+    ]
+   },
+   "diff_both_vocab_ok": {
+    "n": 680,
+    "base_acc": 0.5029,
+    "ft_acc": 0.7353,
+    "diff": 0.2324,
+    "ci95": [
+     0.1838,
+     0.275
+    ]
+   },
+   "ft_minus_majority": {
+    "diff": 0.2353,
+    "ci95": [
+     0.2015,
+     0.2706
+    ]
+   },
+   "interpretation": "미학습 출력 붕괴(최빈 예측 ≥0.9) — 인식 근거는 파인튜닝 대 다수 기준선"
+  }
+ }
+}

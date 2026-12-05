@@ -2,7 +2,9 @@
 
 ## Final configuration
 
-**VLM: Qwen3-VL-4B-Instruct + QLoRA r1, epoch 2**, with **Korean rule-based generator v2**.
+**Current (Dec 4, 2026): VLM B_s42_e2** (QLoRA, same recipe as r1, 6,442 TennisVL clips), with **Korean rule-based generator v2 (P0)**. It was selected by a rule fixed before training. See [../final_model.md](../final_model.md).
+
+**November (Nov 29): VLM Qwen3-VL-4B-Instruct + QLoRA r1, epoch 2**, with **Korean rule-based generator v2**. The rest of this page documents that selection.
 
 The demo on port 8771 still uses stored r1 epoch 2 predictions with **generator v1**. That is a demo, not the final research configuration.
 

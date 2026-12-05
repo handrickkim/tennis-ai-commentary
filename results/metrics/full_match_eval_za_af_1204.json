@@ -1,0 +1,162 @@
+{
+ "za": {
+  "which": "za",
+  "summary": {
+   "paired_points": 30,
+   "analyzed_ok": 30,
+   "failed_or_missing_result": 0,
+   "parse_fail": 0,
+   "server_acc": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "server_n": 30,
+   "point_winner_acc": [
+    0.7,
+    [
+     0.5333,
+     0.8667
+    ]
+   ],
+   "point_winner_n": 30,
+   "end_phase_acc": [
+    0.7586,
+    [
+     0.5862,
+     0.8966
+    ]
+   ],
+   "end_phase_n": 29,
+   "shot_count_acc": [
+    0.2069,
+    [
+     0.069,
+     0.3793
+    ]
+   ],
+   "shot_count_n": 29,
+   "last_shot_acc": [
+    0.4286,
+    [
+     0.25,
+     0.6071
+    ]
+   ],
+   "last_shot_n": 28,
+   "commentary": {
+    "n": 30,
+    "severity": {
+     "none": 6,
+     "minor": 3,
+     "major": 12,
+     "critical": 9,
+     "hold": 0
+    },
+    "해설 사실 정확도(none 비율, 보류=오답)": [
+     0.2,
+     [
+      0.0667,
+      0.3667
+     ]
+    ],
+    "치명 오류율": [
+     0.3,
+     [
+      0.1333,
+      0.4667
+     ]
+    ],
+    "정보 제공률(말한 사실/4)": [
+     0.975,
+     [
+      0.9333,
+      1.0
+     ]
+    ],
+    "타구 수 진술 판정 불가(정답 없음)": 1
+   },
+   "winner_macro_f1_role": 0.6703,
+   "always_server_baseline_acc": 0.5
+  },
+  "notes": [
+   "분할 정답은 자동 분할 + 사람 검수(순환) → 분할 수치는 개발용.",
+   "CI 는 포인트 단위 bootstrap. 경기 하나라 경기 군집 CI 불가.",
+   "ZA: 학습 미사용(B 학습 데이터에 ZA 클립 0개 확인). 분할기 개발 데이터라 분할은 개발용. 경기 정보·해설은 리허설 참고치."
+  ]
+ },
+ "af": {
+  "which": "af",
+  "summary": {
+   "paired_points": 119,
+   "analyzed_ok": 119,
+   "failed_or_missing_result": 0,
+   "parse_fail": 0,
+   "server_acc": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "server_n": 119,
+   "point_winner_acc": [
+    0.7227,
+    [
+     0.6387,
+     0.7983
+    ]
+   ],
+   "point_winner_n": 119,
+   "end_phase_acc": [
+    0.8908,
+    [
+     0.8319,
+     0.9412
+    ]
+   ],
+   "end_phase_n": 119,
+   "commentary": {
+    "n": 119,
+    "severity": {
+     "none": 81,
+     "minor": 5,
+     "major": 0,
+     "critical": 33,
+     "hold": 0
+    },
+    "해설 사실 정확도(none 비율, 보류=오답)": [
+     0.6807,
+     [
+      0.5966,
+      0.7647
+     ]
+    ],
+    "치명 오류율": [
+     0.2773,
+     [
+      0.2017,
+      0.3613
+     ]
+    ],
+    "정보 제공률(말한 사실/4)": [
+     0.75,
+     [
+      0.75,
+      0.75
+     ]
+    ],
+    "타구 수 진술 판정 불가(정답 없음)": 116
+   },
+   "winner_macro_f1_role": 0.6632,
+   "always_server_baseline_acc": 0.7227
+  },
+  "notes": [
+   "분할 정답은 자동 분할 + 사람 검수(순환) → 분할 수치는 개발용.",
+   "CI 는 포인트 단위 bootstrap. 경기 하나라 경기 군집 CI 불가.",
+   "AF: 학습·선정 미사용이나 이전 시스템 평가·시연에 쓰였던 외부 보조 데이터(완전한 독립 아님). 타구 수·마지막 타구 정답 없음."
+  ]
+ }
+}

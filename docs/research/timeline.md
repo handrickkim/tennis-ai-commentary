@@ -101,3 +101,24 @@ All times are 2026, KST.
 | **Nov 29 03:15** | **Final decision: r1 epoch 2 + generator v2** |
 | Nov 29 03:21– | Thesis tables, presentation evidence, history reconstruction, this repository |
 | **Nov 29 07:34–07:59** | **Official test subset (380 points, 19 matches) evaluated once** with the frozen r1 epoch 2 + v2: winner 0.700 vs always-server 0.624, McNemar p = 0.003 |
+
+## Phase 8 — Data scaling, final model B, service, technique study (Dec 1–5)
+
+Source: the December progress log (`PROGRESS_20261201.md`, not in this repository) and the result files in `results/metrics/`.
+
+| When | Where / tool | Event |
+|---|---|---|
+| Dec 1 09:28 | Server, Claude Code | Evaluation protocol fixed; val-B (680) and test-B (380) drawn; test-B labels sealed |
+| Dec 1 | Server, Claude Code | Inference web service with chunked upload (port 8781, mock); "> 200 MB fails" traced to the browser and fixed |
+| Dec 1 19:41 – Dec 2 04:28 | Server, Claude Code | B s42 trained and evaluated (6,442 clips, 6.6 h); val-B winner MF1 0.704 vs A 0.625 |
+| Dec 2 17:34 | Server, Claude Code | Qwen3-VL-8B feasibility: inference OK (7.36 GiB), QLoRA OOM |
+| Dec 2–3 | Server, Claude Code | B s43, D (21k) s42/s43, schedule and G0 studies; none met the rule except B_s42_e2 |
+| Dec 3 17:17 / **Dec 4 02:05** | Server, Claude Code | Selection script picks **B_s42_e2**; user approval |
+| **Dec 4 02:07–02:56** | Server, Claude Code | **test-B evaluated once**: winner MF1 0.713 vs r1 0.627, McNemar p = 0.029 |
+| Dec 4 02:59–07:58 | Server, Claude Code | M1 multitask (pre-registered): negative result |
+| Dec 4 08:32–09:30 | Server, Claude Code | Real-model web integration; ZA set 1 (33/33) and AF 3 sets (119/119) |
+| Dec 5 03:10–07:29 | Server, Claude Code + author | Technique label audit: 117 blind items + 21 re-reviewed; 6 classes (slice dropped) |
+| Dec 5 07:08 | Server | G2 blind ratings unblinded (fact accuracy base 0.58, B 0.81) |
+| **Dec 5 07:31–09:35** | Server, Claude Code | **TC/TS experiment** (pre-registered, once): TC macro-F1 0.533, S1–S4 passed; service **NO-GO** |
+| Dec 5 09:39–09:58 | Server, Claude Code | Service restart; `ImportError` on full-match jobs fixed; 343 MB video → 51/51 points |
+

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TennisCast AI</title>
+  <link rel="stylesheet" href="/assets/app.css"><script src="/assets/app.js" defer></script><script src="/assets/match.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="brand"><span class="ball" aria-hidden="true"></span><div><h1>TennisCast AI</h1><p>테니스 포인트 인식 · 한국어 해설</p></div></div>
+    <div id="backendBadge" class="badge">백엔드 확인 중</div></header>
+  <nav class="tabs" role="tablist"><button id="tabPoint" role="tab" aria-selected="true" type="button">포인트 영상 분석</button><button id="tabMatch" role="tab" aria-selected="false" type="button">전체 경기 분석</button></nav>
+  <main>
+    <div id="panePoint">
+      <section class="card"><h2>포인트 영상 업로드</h2>
+        <label id="dropPoint" class="drop" for="fileInput"><strong>여기에 영상을 끌어다 놓거나 눌러서 선택</strong><span id="limits" class="muted"></span><input id="fileInput" type="file" accept=".mp4,.webm,.mov,.m4v,video/*"></label>
+        <div id="pointNotice" class="notice" role="status" hidden></div>
+        <button id="uploadButton" type="button" class="primary">분석 시작</button>
+        <p id="status" role="status"></p><ol id="steps" class="steps"></ol><div id="error" class="error" role="alert" hidden></div></section>
+      <section class="card" id="resultCard" hidden><h2>분석 결과</h2>
+        <div id="mockBanner" class="mock" hidden>MOCK — 실제 모델 추론 결과가 아닙니다(흐름 시험용 고정 값).</div>
+        <div class="grid"><video id="video" controls playsinline></video>
+          <div><h3>경기 정보</h3><table id="infoTable" class="info"></table><h3>한국어 해설</h3><p id="commentary" class="commentary"></p><p id="route" class="muted"></p>
+            <div class="actions"><button id="speakPoint" type="button">🔊 음성 해설</button><button id="copyPoint" type="button">복사</button><a id="dlJson" class="btnlink" href="#">JSON</a><a id="dlText" class="btnlink" href="#">해설 TXT</a></div>
+            <details><summary>모델 원문 출력·처리 정보</summary><pre id="raw"></pre></details></div></div></section>
+    </div>
+    <div id="paneMatch" hidden>
+      <section class="card"><h2>영상 선택</h2>
+        <p class="muted">전체 영상은 자동 포인트 분할 → 포인트별 추론 → 해설 타임라인으로 처리합니다(백그라운드, 한 번에 한 작업). 분할 규칙은 토리노 두 중계로만 조정되어 다른 중계에서는 품질이 검증되지 않았습니다. 구간은 결과에서 수정할 수 있습니다.</p>
+        <div class="opts"><label>분할 규칙 <select id="segMethod"><option value="auto">자동</option><option value="za">ZA 규칙(채도 높은 코트)</option><option value="af">AF 규칙(회녹색 실내 코트)</option></select></label>
+          <label><input id="segOnly" type="checkbox"> 분할만 먼저(구간 확인 후 분석)</label></div>
+        <h3>서버에 있는 영상(비공개 연구·시연용)</h3><table id="libTable" class="lib"></table><video id="libPreview" controls playsinline hidden></video>
+        <h3>대용량 영상 업로드(10MB 청크, 재개 가능)</h3>
+        <label id="dropMatch" class="drop" for="bigFile"><strong>전체 경기 영상을 끌어다 놓거나 눌러서 선택</strong><span class="muted">같은 파일을 다시 고르면 끊긴 곳부터 이어서 올립니다.</span><input id="bigFile" type="file" accept=".mp4,.webm,.mov,.m4v,.mkv,video/*"></label>
+        <div id="matchNotice" class="notice" role="status" hidden></div>
+        <button id="bigStart" type="button" class="primary">업로드</button><button id="bigCancel" type="button" disabled>취소</button>
+        <progress id="bigProg" max="1" value="0"></progress><p id="bigStatus" class="muted" role="status"></p></section>
+      <section class="card"><h2>분석 진행 · 해설 타임라인</h2><p id="matchStatus" role="status"></p><progress id="matchProg" max="1" value="0" hidden></progress><div id="matchError" class="error" hidden></div>
+        <div id="matchMock" class="mock" hidden>MOCK — 실제 모델 추론 결과가 아닙니다.</div>
+        <div class="grid"><div><video id="matchVideo" controls playsinline></video>
+            <div class="edit" id="editBar" hidden><span id="curTime" class="clock">0:00.0</span>
+              <button id="markStart" type="button">현재 위치 → 시작</button><button id="markEnd" type="button">현재 위치 → 종료</button>
+              <span class="muted">선택: <b id="selId">-</b> <span id="selRange"></span></span>
+              <button id="applyEdit" type="button">선택 구간 시간 저장</button><button id="addPoint" type="button">표시 구간을 새 포인트로 추가</button></div></div>
+          <div><div class="actions"><button id="analyzeSel" type="button" disabled>선택한 포인트 분석</button><button id="analyzeAll" type="button" disabled>전체 포인트 분석</button>
+              <button id="speakAll" type="button" disabled>🔊 전체 해설 듣기</button><button id="copyAll" type="button" disabled>해설 전체 복사</button><a id="dlTimeline" class="btnlink" href="#" hidden>타임라인 JSON</a>
+              <label class="muted"><input id="autoSpeak" type="checkbox"> 포인트가 끝나면 해설 자동 읽기</label></div>
+            <p id="ruleInfo" class="muted"></p><ol id="timeline" class="timeline"></ol></div></div></section>
+    </div>
+  </main>
+</body>
+</html>

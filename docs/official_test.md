@@ -1,5 +1,7 @@
 # Official Test Evaluation (one run, 2026-11-29)
 
+> **Note (Dec 2026).** This page is the November one-shot test of **r1 epoch 2** on the "official test 380" subset. The final model was later changed to **B_s42_e2** and evaluated once on **test-B**: different clips from the same 19 matches ([final_model.md](final_model.md)). The two test sets are not interchangeable.
+
 **What was evaluated**
 - The frozen final configuration: **Qwen3-VL-4B-Instruct + QLoRA r1 epoch 2**, with the **rule-based Korean generator v2**.
 - It was evaluated once on a held-out subset of the TennisVL official test split.

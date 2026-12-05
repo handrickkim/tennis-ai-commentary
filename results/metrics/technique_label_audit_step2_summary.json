@@ -1,0 +1,587 @@
+{
+ "sheet_sha256": "bb00b4070ee6761f47fe10e31f635da662b225ad4c6435029d44888c4900e7d3",
+ "user_confirmed_interpretation": {
+  "items": [
+   "T045",
+   "T051",
+   "T053",
+   "T059",
+   "T060"
+  ],
+  "stored": "불일치 + 수정 기술 로브(= 메타 로브)",
+  "interpreted_as": "일치(사용자 확인: 실제 기술은 로브)",
+  "note": "해석 질문에 각 해석의 정밀도 결과(0.70/0.95)가 함께 제시된 상태에서 확인받음"
+ },
+ "step2_targets": 21,
+ "step2_saved": {
+  "label_agree": 21,
+  "corrected_technique": 16,
+  "hit_time_ok": 17,
+  "hitter_ok": 17
+ },
+ "step2_missing_label_agree": [],
+ "step2_missing_corrected_for_disagree": [],
+ "step2_inconsistent_corrected_equals_meta": [
+  "T045",
+  "T059",
+  "T051",
+  "T053",
+  "T060"
+ ],
+ "non_target_step2_entries": [],
+ "hit_time_partial": {
+  "빈칸": 100,
+  "맞음": 17
+ },
+ "hitter_partial": {
+  "빈칸": 100,
+  "맞음": 16,
+  "틀림": 1
+ },
+ "precision": {
+  "blind": {
+   "서브": {
+    "n_items": 10,
+    "일치": 10,
+    "불일치": 0,
+    "판단불가": 0,
+    "denominator": 10,
+    "precision": 1.0,
+    "wilson95": [
+     0.722,
+     1.0
+    ],
+    "pass_0_8": true
+   },
+   "그라운드": {
+    "n_items": 7,
+    "일치": 7,
+    "불일치": 0,
+    "판단불가": 0,
+    "denominator": 7,
+    "precision": 1.0,
+    "wilson95": [
+     0.646,
+     1.0
+    ],
+    "pass_0_8": true
+   },
+   "슬라이스": {
+    "n_items": 20,
+    "일치": 14,
+    "불일치": 6,
+    "판단불가": 0,
+    "denominator": 20,
+    "precision": 0.7,
+    "wilson95": [
+     0.481,
+     0.855
+    ],
+    "pass_0_8": false
+   },
+   "발리": {
+    "n_items": 20,
+    "일치": 18,
+    "불일치": 2,
+    "판단불가": 0,
+    "denominator": 20,
+    "precision": 0.9,
+    "wilson95": [
+     0.699,
+     0.972
+    ],
+    "pass_0_8": true
+   },
+   "스매시": {
+    "n_items": 20,
+    "일치": 20,
+    "불일치": 0,
+    "판단불가": 0,
+    "denominator": 20,
+    "precision": 1.0,
+    "wilson95": [
+     0.839,
+     1.0
+    ],
+    "pass_0_8": true
+   },
+   "드롭샷": {
+    "n_items": 20,
+    "일치": 17,
+    "불일치": 3,
+    "판단불가": 0,
+    "denominator": 20,
+    "precision": 0.85,
+    "wilson95": [
+     0.64,
+     0.948
+    ],
+    "pass_0_8": true
+   },
+   "로브": {
+    "n_items": 20,
+    "일치": 10,
+    "불일치": 10,
+    "판단불가": 0,
+    "denominator": 20,
+    "precision": 0.5,
+    "wilson95": [
+     0.299,
+     0.701
+    ],
+    "pass_0_8": false
+   },
+   "전체": {
+    "일치": 96,
+    "불일치": 21,
+    "판단불가": 0,
+    "denominator": 117,
+    "precision": 0.821
+   }
+  },
+  "strict": {
+   "서브": {
+    "n_items": 10,
+    "일치": 10,
+    "불일치": 0,
+    "판단불가": 0,
+    "denominator": 10,
+    "precision": 1.0,
+    "wilson95": [
+     0.722,
+     1.0
+    ],
+    "pass_0_8": true
+   },
+   "그라운드": {
+    "n_items": 7,
+    "일치": 7,
+    "불일치": 0,
+    "판단불가": 0,
+    "denominator": 7,
+    "precision": 1.0,
+    "wilson95": [
+     0.646,
+     1.0
+    ],
+    "pass_0_8": true
+   },
+   "슬라이스": {
+    "n_items": 20,
+    "일치": 15,
+    "불일치": 5,
+    "판단불가": 0,
+    "denominator": 20,
+    "precision": 0.75,
+    "wilson95": [
+     0.531,
+     0.888
+    ],
+    "pass_0_8": false
+   },
+   "발리": {
+    "n_items": 20,
+    "일치": 18,
+    "불일치": 2,
+    "판단불가": 0,
+    "denominator": 20,
+    "precision": 0.9,
+    "wilson95": [
+     0.699,
+     0.972
+    ],
+    "pass_0_8": true
+   },
+   "스매시": {
+    "n_items": 20,
+    "일치": 20,
+    "불일치": 0,
+    "판단불가": 0,
+    "denominator": 20,
+    "precision": 1.0,
+    "wilson95": [
+     0.839,
+     1.0
+    ],
+    "pass_0_8": true
+   },
+   "드롭샷": {
+    "n_items": 20,
+    "일치": 17,
+    "불일치": 3,
+    "판단불가": 0,
+    "denominator": 20,
+    "precision": 0.85,
+    "wilson95": [
+     0.64,
+     0.948
+    ],
+    "pass_0_8": true
+   },
+   "로브": {
+    "n_items": 20,
+    "일치": 14,
+    "불일치": 6,
+    "판단불가": 0,
+    "denominator": 20,
+    "precision": 0.7,
+    "wilson95": [
+     0.481,
+     0.855
+    ],
+    "pass_0_8": false
+   },
+   "전체": {
+    "일치": 101,
+    "불일치": 16,
+    "판단불가": 0,
+    "denominator": 117,
+    "precision": 0.863
+   }
+  },
+  "confirmed": {
+   "서브": {
+    "n_items": 10,
+    "일치": 10,
+    "불일치": 0,
+    "판단불가": 0,
+    "denominator": 10,
+    "precision": 1.0,
+    "wilson95": [
+     0.722,
+     1.0
+    ],
+    "pass_0_8": true
+   },
+   "그라운드": {
+    "n_items": 7,
+    "일치": 7,
+    "불일치": 0,
+    "판단불가": 0,
+    "denominator": 7,
+    "precision": 1.0,
+    "wilson95": [
+     0.646,
+     1.0
+    ],
+    "pass_0_8": true
+   },
+   "슬라이스": {
+    "n_items": 20,
+    "일치": 15,
+    "불일치": 5,
+    "판단불가": 0,
+    "denominator": 20,
+    "precision": 0.75,
+    "wilson95": [
+     0.531,
+     0.888
+    ],
+    "pass_0_8": false
+   },
+   "발리": {
+    "n_items": 20,
+    "일치": 18,
+    "불일치": 2,
+    "판단불가": 0,
+    "denominator": 20,
+    "precision": 0.9,
+    "wilson95": [
+     0.699,
+     0.972
+    ],
+    "pass_0_8": true
+   },
+   "스매시": {
+    "n_items": 20,
+    "일치": 20,
+    "불일치": 0,
+    "판단불가": 0,
+    "denominator": 20,
+    "precision": 1.0,
+    "wilson95": [
+     0.839,
+     1.0
+    ],
+    "pass_0_8": true
+   },
+   "드롭샷": {
+    "n_items": 20,
+    "일치": 17,
+    "불일치": 3,
+    "판단불가": 0,
+    "denominator": 20,
+    "precision": 0.85,
+    "wilson95": [
+     0.64,
+     0.948
+    ],
+    "pass_0_8": true
+   },
+   "로브": {
+    "n_items": 20,
+    "일치": 19,
+    "불일치": 1,
+    "판단불가": 0,
+    "denominator": 20,
+    "precision": 0.95,
+    "wilson95": [
+     0.764,
+     0.991
+    ],
+    "pass_0_8": true
+   },
+   "전체": {
+    "일치": 106,
+    "불일치": 11,
+    "판단불가": 0,
+    "denominator": 117,
+    "precision": 0.906
+   }
+  }
+ },
+ "final_classes": [
+  "서브",
+  "그라운드",
+  "발리",
+  "스매시",
+  "드롭샷",
+  "로브"
+ ],
+ "excluded_classes": [
+  "슬라이스"
+ ],
+ "final_labels_confusion": {
+  "서브": {
+   "서브": 10
+  },
+  "그라운드": {
+   "그라운드": 7
+  },
+  "슬라이스": {
+   "그라운드": 3,
+   "슬라이스": 15,
+   "드롭샷": 2
+  },
+  "발리": {
+   "발리": 18,
+   "스매시": 2
+  },
+  "스매시": {
+   "스매시": 20
+  },
+  "드롭샷": {
+   "드롭샷": 17,
+   "그라운드": 2,
+   "슬라이스": 1
+  },
+  "로브": {
+   "로브": 19,
+   "그라운드": 1
+  }
+ },
+ "data": {
+  "서브": {
+   "train_pool": 1667,
+   "train_n": 150,
+   "train_matches": 73,
+   "eval_pool_nonBtrain": 454,
+   "eval_n": 40,
+   "eval_audit_confirmed": 10,
+   "eval_audit_corrected": 0,
+   "eval_meta_unverified": 30,
+   "eval_matches": 26
+  },
+  "그라운드": {
+   "train_pool": 9544,
+   "train_n": 150,
+   "train_matches": 79,
+   "eval_pool_nonBtrain": 2482,
+   "eval_n": 40,
+   "eval_audit_confirmed": 7,
+   "eval_audit_corrected": 6,
+   "eval_meta_unverified": 27,
+   "eval_matches": 27
+  },
+  "발리": {
+   "train_pool": 691,
+   "train_n": 150,
+   "train_matches": 67,
+   "eval_pool_nonBtrain": 220,
+   "eval_n": 40,
+   "eval_audit_confirmed": 18,
+   "eval_audit_corrected": 0,
+   "eval_meta_unverified": 22,
+   "eval_matches": 24
+  },
+  "스매시": {
+   "train_pool": 151,
+   "train_n": 148,
+   "train_matches": 68,
+   "eval_pool_nonBtrain": 58,
+   "eval_n": 40,
+   "eval_audit_confirmed": 20,
+   "eval_audit_corrected": 2,
+   "eval_meta_unverified": 18,
+   "eval_matches": 24
+  },
+  "드롭샷": {
+   "train_pool": 194,
+   "train_n": 150,
+   "train_matches": 70,
+   "eval_pool_nonBtrain": 55,
+   "eval_n": 40,
+   "eval_audit_confirmed": 17,
+   "eval_audit_corrected": 2,
+   "eval_meta_unverified": 21,
+   "eval_matches": 23
+  },
+  "로브": {
+   "train_pool": 189,
+   "train_n": 150,
+   "train_matches": 74,
+   "eval_pool_nonBtrain": 44,
+   "eval_n": 40,
+   "eval_audit_confirmed": 19,
+   "eval_audit_corrected": 0,
+   "eval_meta_unverified": 21,
+   "eval_matches": 21
+  }
+ },
+ "excluded_audit_items": [
+  {
+   "item": "T031",
+   "meta": "드롭샷",
+   "final": [
+    "불일치",
+    "슬라이스"
+   ]
+  },
+  {
+   "item": "T081",
+   "meta": "슬라이스",
+   "final": [
+    "일치",
+    "슬라이스"
+   ]
+  },
+  {
+   "item": "T083",
+   "meta": "슬라이스",
+   "final": [
+    "일치",
+    "슬라이스"
+   ]
+  },
+  {
+   "item": "T084",
+   "meta": "슬라이스",
+   "final": [
+    "일치",
+    "슬라이스"
+   ]
+  },
+  {
+   "item": "T085",
+   "meta": "슬라이스",
+   "final": [
+    "일치",
+    "슬라이스"
+   ]
+  },
+  {
+   "item": "T086",
+   "meta": "슬라이스",
+   "final": [
+    "일치",
+    "슬라이스"
+   ]
+  },
+  {
+   "item": "T089",
+   "meta": "슬라이스",
+   "final": [
+    "일치",
+    "슬라이스"
+   ]
+  },
+  {
+   "item": "T090",
+   "meta": "슬라이스",
+   "final": [
+    "일치",
+    "슬라이스"
+   ]
+  },
+  {
+   "item": "T091",
+   "meta": "슬라이스",
+   "final": [
+    "일치",
+    "슬라이스"
+   ]
+  },
+  {
+   "item": "T093",
+   "meta": "슬라이스",
+   "final": [
+    "일치",
+    "슬라이스"
+   ]
+  },
+  {
+   "item": "T094",
+   "meta": "슬라이스",
+   "final": [
+    "일치",
+    "슬라이스"
+   ]
+  },
+  {
+   "item": "T095",
+   "meta": "슬라이스",
+   "final": [
+    "일치",
+    "슬라이스"
+   ]
+  },
+  {
+   "item": "T096",
+   "meta": "슬라이스",
+   "final": [
+    "일치",
+    "슬라이스"
+   ]
+  },
+  {
+   "item": "T097",
+   "meta": "슬라이스",
+   "final": [
+    "일치",
+    "슬라이스"
+   ]
+  },
+  {
+   "item": "T098",
+   "meta": "슬라이스",
+   "final": [
+    "일치",
+    "슬라이스"
+   ]
+  },
+  {
+   "item": "T100",
+   "meta": "슬라이스",
+   "final": [
+    "일치",
+    "슬라이스"
+   ]
+  }
+ ],
+ "hashes": {
+  "train_ids_sorted": "517944b0ed330f90d6a32375d8cc6b1c94914b95db467c3a6c660be32b799af8",
+  "eval_ids_sorted": "692e91676a1683236a71e71ba93e1893302edc2284276f7007040fba73d453ec",
+  "n_train": 898,
+  "n_eval": 240
+ }
+}

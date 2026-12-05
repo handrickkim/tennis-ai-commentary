@@ -1,0 +1,61 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>기술 라벨 검수</title>
+<style>
+body{font-family:sans-serif;margin:12px;max-width:1400px}h1{font-size:18px;margin:4px 0}
+.row{display:flex;gap:16px;flex-wrap:wrap}.box{border:1px solid #bbb;border-radius:6px;padding:8px;margin:6px 0}
+video{width:640px;max-width:100%}img.strip{width:100%;max-width:1280px;border:1px solid #888}
+label{margin-right:10px;white-space:nowrap}fieldset{border:1px solid #ccc;margin:6px 0}legend{font-weight:bold}
+.meta{background:#f4f4f4;padding:6px;font-size:14px}.err{color:#b00;font-weight:bold}.ok{color:#070}
+button{padding:6px 12px;margin:2px}.hint{color:#555;font-size:13px}
+</style></head><body>
+<h1>기술 라벨 검수 (TennisVL 학습 경기, 마지막 타구) <span id="prog"></span></h1>
+<div class="hint">순서: ① 영상과 프레임 묶음을 보고 <b>보이는 기술</b>을 먼저 저장 → ② 메타 라벨이 공개되면 일치 여부·타구 시각·타구자·묶음별 식별 가능성 저장. 키보드: ←/→ 이전·다음.</div>
+<div class="row"><div class="box"><b id="title"></b><br>
+<video id="v" controls preload="metadata"></video><br>
+<button onclick="seek(-0.6)">타구 −0.6 s</button><button onclick="seek(0)">타구 시각으로</button><button onclick="rate()">속도 <span id="rt">1</span>×</button>
+<button onclick="step(-1)">−1프레임</button><button onclick="step(1)">+1프레임</button>
+<div class="hint" id="hitinfo"></div></div>
+<div class="box" style="flex:1;min-width:360px"><div id="metaBox" class="meta">메타 라벨: 첫 판정(보이는 기술) 저장 뒤 공개</div>
+<fieldset><legend>① 보이는 기술 (영상만 보고)</legend><div id="seen"></div></fieldset>
+<fieldset id="step2"><legend>② 라벨 공개 뒤</legend>
+<div>메타 라벨과 일치: <span id="agree"></span></div><div>불일치면 올바른 기술: <span id="corr"></span></div>
+<div>타구 시각 정렬(표시 시각에 실제 타격): <span id="hitok"></span></div><div>타구자 위치(위쪽/아래쪽) 맞음: <span id="hitter"></span></div></fieldset>
+<fieldset><legend>프레임 묶음별 기술 식별 가능성 (0 불가 · 1 애매 · 2 가능)</legend><div>X: <span id="sX"></span></div><div>Y: <span id="sY"></span></div><div>Z: <span id="sZ"></span></div></fieldset>
+메모 <input id="memo" size="50" maxlength="300"><br>
+<button onclick="save()">저장</button><button onclick="go(-1)">이전</button><button onclick="go(1)">다음</button><button onclick="nextEmpty()">다음 미완료</button>
+<span id="msg"></span></div></div>
+<div class="box"><b>프레임 묶음</b> <span class="hint">(각 8장, 640×360, 왼쪽 위→오른쪽 아래 시간순. X/Y/Z는 추출 방식을 가린 이름)</span>
+<div id="strips"></div></div>
+<script>
+const TECH=['서브','그라운드','슬라이스','발리','스매시','드롭샷','로브','판단불가'],AG=['일치','불일치','판단불가'],YN=['맞음','틀림','판단불가'],ID=['0','1','2'];
+let cur=null;
+function radios(id,name,opts,val){document.getElementById(id).innerHTML=opts.map(o=>`<label><input type=radio name=${name} value="${o}" ${o===val?'checked':''}>${o}</label>`).join('')}
+function val(n){const e=document.querySelector(`input[name=${n}]:checked`);return e?e.value:''}
+function render(d){cur=d;const r=d.row;document.getElementById('prog').textContent=`— ${d.pos+1}/${d.progress.total} · 1단계 ${d.progress.step1} · 완료 ${d.progress.done}`;
+document.getElementById('title').textContent=`${d.item} · 타구자: 화면 ${d.hitter_side} · 클립 ${d.T}s`;
+const v=document.getElementById('v');if(v.dataset.item!==d.item){v.src='/video/'+d.item;v.dataset.item=d.item;v.onloadedmetadata=()=>{v.currentTime=Math.max(0,d.hit-0.6)}}
+document.getElementById('hitinfo').textContent=`메타데이터 타구 시각: 클립 안 ${d.hit.toFixed(2)} s (원본 ${d.fps} fps)`;
+radios('seen','seen',TECH,r.seen_technique);document.querySelectorAll('input[name=seen]').forEach(e=>e.disabled=d.revealed);
+radios('agree','agree',AG,r.label_agree);radios('corr','corr',[''].concat(TECH.slice(0,7)),r.corrected_technique);radios('hitok','hitok',YN,r.hit_time_ok);radios('hitter','hitter',YN,r.hitter_ok);
+['X','Y','Z'].forEach(L=>radios('s'+L,'s'+L,ID,r['strip_'+L]));
+document.getElementById('step2').disabled=!d.revealed;document.getElementById('memo').value=r.memo||'';
+const m=d.meta;document.getElementById('metaBox').innerHTML=d.revealed?`<b>메타 라벨:</b> ${m.technique} (${m.type}, ${m.wing}) · 결과 ${m.outcome} · 포인트 ${m.point_outcome} · 네트 접근 ${m.approach_net} · 타구자 좌표 ${JSON.stringify(m.hitter_xy)} · 바운드 ${JSON.stringify(m.bounce_xy)} · 타구 수 ${m.n_shots}<br><span class=hint>${m.clip}</span>`:'메타 라벨: 첫 판정(보이는 기술) 저장 뒤 공개';
+document.getElementById('strips').innerHTML=['X','Y','Z'].map(L=>`<div><b>${L}</b><br><img class=strip src="/strip/${d.strips[L]}" loading=lazy></div>`).join('');}
+async function api(u,b){const r=await fetch(u,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+function msg(t,ok){const e=document.getElementById('msg');e.className=ok?'ok':'err';e.textContent=t}
+async function load(p){try{render(await api('/api/item?pos='+p));msg('',1)}catch(e){msg(e.message)}}
+async function save(){const vals={memo:document.getElementById('memo').value};
+ if(!cur.revealed){vals.seen_technique=val('seen');if(!vals.seen_technique)return msg('보이는 기술을 고르세요')}
+ else{vals.seen_technique=cur.row.seen_technique;Object.assign(vals,{label_agree:val('agree'),corrected_technique:val('corr'),hit_time_ok:val('hitok'),hitter_ok:val('hitter')});
+  for(const k of ['label_agree','hit_time_ok','hitter_ok'])if(!vals[k])delete vals[k];}
+ ['X','Y','Z'].forEach(L=>{const x=val('s'+L);if(x)vals['strip_'+L]=x});
+ try{render(await api('/api/save',{pos:cur.pos,item:cur.item,values:vals}));msg(cur.revealed&&!vals.label_agree?'저장됨 — 라벨 공개, ② 입력':'저장됨',1)}catch(e){msg(e.message)}}
+function go(d){const p=cur.pos+d;if(p>=0&&p<cur.progress.total)load(p)}
+async function nextEmpty(){for(let i=1;i<=cur.progress.total;i++){const p=(cur.pos+i)%cur.progress.total;const d=await api('/api/item?pos='+p);if(!d.row.saved_at||!d.revealed||!d.row.label_agree){render(d);return}}msg('모두 완료',1)}
+function seek(o){const v=document.getElementById('v');v.currentTime=Math.max(0,cur.hit+o);v.pause()}
+function step(n){const v=document.getElementById('v');v.pause();v.currentTime=Math.max(0,v.currentTime+n/cur.fps)}
+function rate(){const v=document.getElementById('v');const r=[1,0.5,0.25];const i=(r.indexOf(v.playbackRate)+1)%3;v.playbackRate=r[i];document.getElementById('rt').textContent=r[i]}
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='radio')return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+function hashPos(){const m=location.hash.match(/^#(\d+)$/);return m?parseInt(m[1])-1:null}
+window.addEventListener('hashchange',()=>{const p=hashPos();if(p!==null)load(p)});
+(hashPos()!==null?api('/api/item?pos='+hashPos()):api('/api/start')).then(render).catch(e=>msg(e.message));
+</script></body></html>

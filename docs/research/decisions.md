@@ -24,3 +24,15 @@ Each decision is listed with what was recorded **at the time**. A decision marke
 | D18 | **Keep generator v2** | Nov 29 03:15 | The pre-registered criterion was not met and v2 scored higher than v3.1 | — |
 | D20 | **Run the official test once** on the frozen final configuration | Nov 29 07:34 | Fixed beforehand: model, checkpoint, prompt, decoding, data and code with checksums; test results not used for any re-selection | Winner 0.700 vs 0.624, p = 0.003 |
 | D19 | Gemini review | — | **No record on the server** | Not claimed |
+
+**December 2026**
+
+| # | Decision | When | Recorded reason | Notes |
+|---|---|---|---|---|
+| D21 | Fix the evaluation protocol and seal test-B before new training | Dec 1 09:28 | Selection on val-B only; test-B evaluated once | test-B = different clips from the 19 test matches |
+| D22 | Keep Qwen3-VL-4B, no 8B | Dec 3 | 8B QLoRA with the same settings ran out of memory on 12 GB; inference only | — |
+| D23 | No seed 44 | Dec 3 | Time; both B seeds beat A, only seed 42 met the rule | Stability not claimed |
+| D24 | **Final model B_s42_e2** | Dec 4 02:05 (approved) | Only candidate meeting PROTOCOL §4 | Adapter hashes 17/17 |
+| D25 | Service keeps generator v2 **P0** | Dec 3–4 | P1 (no shot count) is more accurate only because it says less | — |
+| D26 | Drop slice; 6 technique classes | Dec 5 07:29 | Pre-set 0.8 agreement rule (slice 0.75) | Lob kept after the user's confirmation; 5-class sensitivity reported |
+| D27 | **Technique model (TC): research success, service NO-GO** | Dec 5 | S1–S4 passed; accuracy 0.58, lob recall 0.10, input rule not validated on the service segmenter | No further tuning |

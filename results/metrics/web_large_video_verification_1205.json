@@ -1,0 +1,141 @@
+{
+ "started": "2026-12-05 09:48:35",
+ "1_point_first": {
+  "job": "9a4c552bba24",
+  "step": "done",
+  "error": null,
+  "wall_s": 15.1,
+  "raw_output": "{\"server\":\"위쪽\",\"shot_count\":4,\"last_shot\":\"백핸드\",\"end_phase\":\"랠리 종료\",\"point_winner\":\"위쪽\"}",
+  "commentary": "위쪽 선수가 4구 만에 랠리를 마무리하며 자신의 서브 포인트를 지켜냅니다."
+ },
+ "2_validation": {
+  "create_2GB": {
+   "status": 201,
+   "n_chunks": 205
+  },
+  "cancel_2GB": 200,
+  "reject_11GB": {
+   "status": 413,
+   "error": "파일이 상한(10.0 GB)을 넘습니다."
+  },
+  "reject_txt": {
+   "status": 415,
+   "error": "지원하지 않는 파일 형식입니다(.txt)."
+  },
+  "reject_zero": {
+   "status": 400,
+   "error": "파일 크기가 올바르지 않습니다."
+  }
+ },
+ "3_large_upload": {
+  "file": "즈베알카2SET.mp4",
+  "bytes": 359189273,
+  "upload_status": 202,
+  "upload_seconds": 3.6,
+  "sha_match": true,
+  "job": "5a6266c0e1e3",
+  "step": "done",
+  "error": null,
+  "analysis_seconds": 426.2,
+  "summary": {
+   "auto": 51,
+   "auto_adjusted": 0,
+   "user_added": 0,
+   "active": 51,
+   "deleted": 0,
+   "excluded_by_rule": 0,
+   "analyzed": 51,
+   "failed": 0,
+   "stale": 0
+  },
+  "timeline_download": {
+   "status": 200,
+   "bytes": 60504
+  },
+  "session_dir_left": false,
+  "timeline": {
+   "n_points": 51,
+   "counts": {
+    "auto": 51,
+    "auto_adjusted": 0,
+    "user_added": 0,
+    "active": 51,
+    "deleted": 0,
+    "excluded_by_rule": 0,
+    "analyzed": 51,
+    "failed": 0,
+    "stale": 0
+   },
+   "mock": false,
+   "duration_seconds": 679.1,
+   "segmenter": "za",
+   "with_commentary": 51,
+   "example": {
+    "point_id": "P001",
+    "segment": [
+     0.0,
+     10.767
+    ],
+    "match_info": {
+     "server": "아래쪽",
+     "shot_count": 5,
+     "last_shot": "백핸드",
+     "end_phase": "랠리 종료",
+     "point_winner": "위쪽"
+    },
+    "commentary": {
+     "route": "rule_5field_v2",
+     "text": "5구 랠리 끝에 위쪽 선수가 아래쪽 선수의 서브 포인트를 빼앗습니다.",
+     "version": "v2",
+     "notes": [
+      "last_shot: 불확실 표시 → 버림"
+     ]
+    }
+   }
+  }
+ },
+ "4_library_joko": {
+  "job": "8a6963b48c58",
+  "step": "done",
+  "error": null,
+  "seconds": 96.1,
+  "summary": {
+   "auto": 11,
+   "auto_adjusted": 0,
+   "user_added": 0,
+   "active": 11,
+   "deleted": 0,
+   "excluded_by_rule": 0,
+   "analyzed": 11,
+   "failed": 0,
+   "stale": 0
+  },
+  "counts": {
+   "auto": 11,
+   "auto_adjusted": 0,
+   "user_added": 0,
+   "active": 11,
+   "deleted": 0,
+   "excluded_by_rule": 0,
+   "analyzed": 11,
+   "failed": 0,
+   "stale": 0
+  }
+ },
+ "5_point_after": {
+  "job": "b730df62a7ca",
+  "step": "done",
+  "error": null,
+  "wall_s": 6.0,
+  "raw_output": "{\"server\":\"위쪽\",\"shot_count\":4,\"last_shot\":\"백핸드\",\"end_phase\":\"랠리 종료\",\"point_winner\":\"위쪽\"}",
+  "commentary": "짧은 4구 랠리, 위쪽 선수가 자신의 서브 포인트를 가져갑니다."
+ },
+ "resources": {
+  "server_rss_mib_max": 2376,
+  "server_rss_mib_first": 74,
+  "server_rss_mib_last": 2146,
+  "gpu_used_mib_max": 4624,
+  "samples": 272
+ },
+ "finished": "2026-12-05 09:57:44"
+}

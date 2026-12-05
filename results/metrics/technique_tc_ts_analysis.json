@@ -1,0 +1,874 @@
+{
+ "n": 240,
+ "runs": {
+  "M0|A8": {
+   "n": 240,
+   "accuracy": 0.1667,
+   "macro_f1": 0.0476,
+   "per_class": {
+    "서브": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    },
+    "그라운드": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    },
+    "발리": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    },
+    "스매시": {
+     "precision": 0.1667,
+     "recall": 1.0,
+     "f1": 0.2857,
+     "support": 40,
+     "predicted": 240
+    },
+    "드롭샷": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    },
+    "로브": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    }
+   },
+   "parse_rate": 1.0,
+   "in_vocab_rate": 1.0,
+   "out_of_vocab_examples": {},
+   "confusion_gold_x_pred": {
+    "서브": {
+     "스매시": 40
+    },
+    "그라운드": {
+     "스매시": 40
+    },
+    "발리": {
+     "스매시": 40
+    },
+    "스매시": {
+     "스매시": 40
+    },
+    "드롭샷": {
+     "스매시": 40
+    },
+    "로브": {
+     "스매시": 40
+    }
+   },
+   "pred_distribution": {
+    "스매시": 240
+   },
+   "mean_gen_seconds": 0.833
+  },
+  "MB|A8": {
+   "n": 240,
+   "accuracy": 0.2167,
+   "macro_f1": 0.1256,
+   "per_class": {
+    "서브": {
+     "precision": 0.9231,
+     "recall": 0.3,
+     "f1": 0.4528,
+     "support": 40,
+     "predicted": 13
+    },
+    "그라운드": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 1
+    },
+    "발리": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    },
+    "스매시": {
+     "precision": 0.177,
+     "recall": 1.0,
+     "f1": 0.3008,
+     "support": 40,
+     "predicted": 226
+    },
+    "드롭샷": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    },
+    "로브": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    }
+   },
+   "parse_rate": 1.0,
+   "in_vocab_rate": 1.0,
+   "out_of_vocab_examples": {},
+   "confusion_gold_x_pred": {
+    "서브": {
+     "서브": 12,
+     "스매시": 27,
+     "그라운드": 1
+    },
+    "그라운드": {
+     "스매시": 39,
+     "서브": 1
+    },
+    "발리": {
+     "스매시": 40
+    },
+    "스매시": {
+     "스매시": 40
+    },
+    "드롭샷": {
+     "스매시": 40
+    },
+    "로브": {
+     "스매시": 40
+    }
+   },
+   "pred_distribution": {
+    "서브": 13,
+    "스매시": 226,
+    "그라운드": 1
+   },
+   "mean_gen_seconds": 1.148
+  },
+  "TC|A8": {
+   "n": 240,
+   "accuracy": 0.3208,
+   "macro_f1": 0.2531,
+   "per_class": {
+    "서브": {
+     "precision": 0.315,
+     "recall": 1.0,
+     "f1": 0.479,
+     "support": 40,
+     "predicted": 127
+    },
+    "그라운드": {
+     "precision": 0.2619,
+     "recall": 0.275,
+     "f1": 0.2683,
+     "support": 40,
+     "predicted": 42
+    },
+    "발리": {
+     "precision": 0.3,
+     "recall": 0.075,
+     "f1": 0.12,
+     "support": 40,
+     "predicted": 10
+    },
+    "스매시": {
+     "precision": 0.4516,
+     "recall": 0.35,
+     "f1": 0.3944,
+     "support": 40,
+     "predicted": 31
+    },
+    "드롭샷": {
+     "precision": 0.3,
+     "recall": 0.225,
+     "f1": 0.2571,
+     "support": 40,
+     "predicted": 30
+    },
+    "로브": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    }
+   },
+   "parse_rate": 1.0,
+   "in_vocab_rate": 1.0,
+   "out_of_vocab_examples": {},
+   "confusion_gold_x_pred": {
+    "서브": {
+     "서브": 40
+    },
+    "그라운드": {
+     "그라운드": 11,
+     "서브": 26,
+     "스매시": 1,
+     "드롭샷": 2
+    },
+    "발리": {
+     "서브": 27,
+     "그라운드": 4,
+     "스매시": 5,
+     "발리": 3,
+     "드롭샷": 1
+    },
+    "스매시": {
+     "발리": 3,
+     "드롭샷": 7,
+     "그라운드": 10,
+     "스매시": 14,
+     "서브": 6
+    },
+    "드롭샷": {
+     "서브": 17,
+     "드롭샷": 9,
+     "발리": 1,
+     "스매시": 5,
+     "그라운드": 8
+    },
+    "로브": {
+     "서브": 11,
+     "드롭샷": 11,
+     "스매시": 6,
+     "그라운드": 9,
+     "발리": 3
+    }
+   },
+   "pred_distribution": {
+    "서브": 127,
+    "그라운드": 42,
+    "스매시": 31,
+    "드롭샷": 30,
+    "발리": 10
+   },
+   "mean_gen_seconds": 1.106
+  },
+  "M0|C1": {
+   "n": 240,
+   "accuracy": 0.1667,
+   "macro_f1": 0.0476,
+   "per_class": {
+    "서브": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    },
+    "그라운드": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    },
+    "발리": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    },
+    "스매시": {
+     "precision": 0.1667,
+     "recall": 1.0,
+     "f1": 0.2857,
+     "support": 40,
+     "predicted": 240
+    },
+    "드롭샷": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    },
+    "로브": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    }
+   },
+   "parse_rate": 1.0,
+   "in_vocab_rate": 1.0,
+   "out_of_vocab_examples": {},
+   "confusion_gold_x_pred": {
+    "서브": {
+     "스매시": 40
+    },
+    "그라운드": {
+     "스매시": 40
+    },
+    "발리": {
+     "스매시": 40
+    },
+    "스매시": {
+     "스매시": 40
+    },
+    "드롭샷": {
+     "스매시": 40
+    },
+    "로브": {
+     "스매시": 40
+    }
+   },
+   "pred_distribution": {
+    "스매시": 240
+   },
+   "mean_gen_seconds": 0.831
+  },
+  "MB|C1": {
+   "n": 240,
+   "accuracy": 0.15,
+   "macro_f1": 0.0598,
+   "per_class": {
+    "서브": {
+     "precision": 0.2,
+     "recall": 0.075,
+     "f1": 0.1091,
+     "support": 40,
+     "predicted": 15
+    },
+    "그라운드": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 1
+    },
+    "발리": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    },
+    "스매시": {
+     "precision": 0.1473,
+     "recall": 0.825,
+     "f1": 0.25,
+     "support": 40,
+     "predicted": 224
+    },
+    "드롭샷": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    },
+    "로브": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    }
+   },
+   "parse_rate": 1.0,
+   "in_vocab_rate": 1.0,
+   "out_of_vocab_examples": {},
+   "confusion_gold_x_pred": {
+    "서브": {
+     "스매시": 37,
+     "서브": 3
+    },
+    "그라운드": {
+     "스매시": 39,
+     "서브": 1
+    },
+    "발리": {
+     "스매시": 37,
+     "서브": 3
+    },
+    "스매시": {
+     "스매시": 33,
+     "서브": 7
+    },
+    "드롭샷": {
+     "스매시": 40
+    },
+    "로브": {
+     "스매시": 38,
+     "그라운드": 1,
+     "서브": 1
+    }
+   },
+   "pred_distribution": {
+    "스매시": 224,
+    "서브": 15,
+    "그라운드": 1
+   },
+   "mean_gen_seconds": 1.15
+  },
+  "TC|C1": {
+   "n": 240,
+   "accuracy": 0.5792,
+   "macro_f1": 0.5334,
+   "per_class": {
+    "서브": {
+     "precision": 0.6909,
+     "recall": 0.95,
+     "f1": 0.8,
+     "support": 40,
+     "predicted": 55
+    },
+    "그라운드": {
+     "precision": 0.5,
+     "recall": 0.3,
+     "f1": 0.375,
+     "support": 40,
+     "predicted": 24
+    },
+    "발리": {
+     "precision": 0.4082,
+     "recall": 0.5,
+     "f1": 0.4494,
+     "support": 40,
+     "predicted": 49
+    },
+    "스매시": {
+     "precision": 0.6852,
+     "recall": 0.925,
+     "f1": 0.7872,
+     "support": 40,
+     "predicted": 54
+    },
+    "드롭샷": {
+     "precision": 0.56,
+     "recall": 0.7,
+     "f1": 0.6222,
+     "support": 40,
+     "predicted": 50
+    },
+    "로브": {
+     "precision": 0.5,
+     "recall": 0.1,
+     "f1": 0.1667,
+     "support": 40,
+     "predicted": 8
+    }
+   },
+   "parse_rate": 1.0,
+   "in_vocab_rate": 1.0,
+   "out_of_vocab_examples": {},
+   "confusion_gold_x_pred": {
+    "서브": {
+     "서브": 38,
+     "스매시": 2
+    },
+    "그라운드": {
+     "그라운드": 12,
+     "발리": 4,
+     "로브": 1,
+     "서브": 10,
+     "드롭샷": 12,
+     "스매시": 1
+    },
+    "발리": {
+     "그라운드": 2,
+     "드롭샷": 5,
+     "발리": 20,
+     "서브": 3,
+     "스매시": 7,
+     "로브": 3
+    },
+    "스매시": {
+     "스매시": 37,
+     "발리": 2,
+     "서브": 1
+    },
+    "드롭샷": {
+     "드롭샷": 28,
+     "발리": 2,
+     "그라운드": 7,
+     "서브": 3
+    },
+    "로브": {
+     "그라운드": 3,
+     "발리": 21,
+     "스매시": 7,
+     "드롭샷": 5,
+     "로브": 4
+    }
+   },
+   "pred_distribution": {
+    "서브": 55,
+    "스매시": 54,
+    "그라운드": 24,
+    "발리": 49,
+    "로브": 8,
+    "드롭샷": 50
+   },
+   "mean_gen_seconds": 1.11
+  },
+  "TS|C1": {
+   "n": 240,
+   "accuracy": 0.1667,
+   "macro_f1": 0.0476,
+   "per_class": {
+    "서브": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    },
+    "그라운드": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    },
+    "발리": {
+     "precision": 0.1667,
+     "recall": 1.0,
+     "f1": 0.2857,
+     "support": 40,
+     "predicted": 240
+    },
+    "스매시": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    },
+    "드롭샷": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    },
+    "로브": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 40,
+     "predicted": 0
+    }
+   },
+   "parse_rate": 1.0,
+   "in_vocab_rate": 1.0,
+   "out_of_vocab_examples": {},
+   "confusion_gold_x_pred": {
+    "서브": {
+     "발리": 40
+    },
+    "그라운드": {
+     "발리": 40
+    },
+    "발리": {
+     "발리": 40
+    },
+    "스매시": {
+     "발리": 40
+    },
+    "드롭샷": {
+     "발리": 40
+    },
+    "로브": {
+     "발리": 40
+    }
+   },
+   "pred_distribution": {
+    "발리": 240
+   },
+   "mean_gen_seconds": 1.047
+  },
+  "TC|B8": {
+   "n": 240,
+   "accuracy": 0.6208,
+   "macro_f1": 0.5789,
+   "per_class": {
+    "서브": {
+     "precision": 0.7451,
+     "recall": 0.95,
+     "f1": 0.8352,
+     "support": 40,
+     "predicted": 51
+    },
+    "그라운드": {
+     "precision": 0.4444,
+     "recall": 0.2,
+     "f1": 0.2759,
+     "support": 40,
+     "predicted": 18
+    },
+    "발리": {
+     "precision": 0.4237,
+     "recall": 0.625,
+     "f1": 0.5051,
+     "support": 40,
+     "predicted": 59
+    },
+    "스매시": {
+     "precision": 0.7692,
+     "recall": 1.0,
+     "f1": 0.8696,
+     "support": 40,
+     "predicted": 52
+    },
+    "드롭샷": {
+     "precision": 0.6122,
+     "recall": 0.75,
+     "f1": 0.6742,
+     "support": 40,
+     "predicted": 49
+    },
+    "로브": {
+     "precision": 0.7273,
+     "recall": 0.2,
+     "f1": 0.3137,
+     "support": 40,
+     "predicted": 11
+    }
+   },
+   "parse_rate": 1.0,
+   "in_vocab_rate": 1.0,
+   "out_of_vocab_examples": {},
+   "confusion_gold_x_pred": {
+    "서브": {
+     "서브": 38,
+     "스매시": 2
+    },
+    "그라운드": {
+     "드롭샷": 16,
+     "발리": 4,
+     "로브": 1,
+     "서브": 11,
+     "그라운드": 8
+    },
+    "발리": {
+     "스매시": 9,
+     "발리": 25,
+     "서브": 1,
+     "로브": 2,
+     "그라운드": 1,
+     "드롭샷": 2
+    },
+    "스매시": {
+     "스매시": 40
+    },
+    "드롭샷": {
+     "드롭샷": 30,
+     "그라운드": 7,
+     "서브": 1,
+     "발리": 2
+    },
+    "로브": {
+     "그라운드": 2,
+     "발리": 28,
+     "로브": 8,
+     "스매시": 1,
+     "드롭샷": 1
+    }
+   },
+   "pred_distribution": {
+    "서브": 51,
+    "스매시": 52,
+    "드롭샷": 49,
+    "발리": 59,
+    "로브": 11,
+    "그라운드": 18
+   },
+   "mean_gen_seconds": 1.106
+  }
+ },
+ "bootstrap": {
+  "B": 1000,
+  "seed": 0,
+  "unit": "eval match (39)",
+  "macro_f1_ci95": {
+   "M0|A8": [
+    0.0379,
+    0.0579
+   ],
+   "MB|A8": [
+    0.0926,
+    0.1553
+   ],
+   "TC|A8": [
+    0.1996,
+    0.3052
+   ],
+   "M0|C1": [
+    0.0379,
+    0.0579
+   ],
+   "MB|C1": [
+    0.0369,
+    0.0856
+   ],
+   "TC|C1": [
+    0.4676,
+    0.5858
+   ],
+   "TS|C1": [
+    0.0348,
+    0.0598
+   ],
+   "TC|B8": [
+    0.5207,
+    0.6245
+   ]
+  },
+  "diff_ci95": {
+   "S1_diff": [
+    0.4053,
+    0.5302
+   ],
+   "S2_diff": [
+    0.4211,
+    0.5386
+   ],
+   "TC_B8_minus_C1": [
+    0.007,
+    0.087
+   ],
+   "TC_C1_minus_A8": [
+    0.2163,
+    0.337
+   ]
+  }
+ },
+ "criteria": {
+  "S1": {
+   "diff": 0.4736,
+   "ci95": [
+    0.4053,
+    0.5302
+   ],
+   "baseline": "MB|C1",
+   "pass": true
+  },
+  "S2": {
+   "diff": 0.4858,
+   "ci95": [
+    0.4211,
+    0.5386
+   ],
+   "pass": true
+  },
+  "S3": {
+   "volley_recall": 0.5,
+   "smash_recall": 0.925,
+   "pass": true
+  },
+  "S4": {
+   "min_recall": 0.1,
+   "parse_rate": 1.0,
+   "pass": true
+  },
+  "all_pass": true
+ },
+ "aux": {
+  "audit_subset": {
+   "n": 101,
+   "by_class": {
+    "서브": 10,
+    "그라운드": 13,
+    "발리": 18,
+    "스매시": 22,
+    "드롭샷": 19,
+    "로브": 19
+   },
+   "runs": {
+    "M0|A8": {
+     "accuracy": 0.2178,
+     "macro_f1": 0.0596
+    },
+    "MB|A8": {
+     "accuracy": 0.2475,
+     "macro_f1": 0.138
+    },
+    "TC|A8": {
+     "accuracy": 0.2673,
+     "macro_f1": 0.2288
+    },
+    "M0|C1": {
+     "accuracy": 0.2178,
+     "macro_f1": 0.0596
+    },
+    "MB|C1": {
+     "accuracy": 0.1485,
+     "macro_f1": 0.0443
+    },
+    "TC|C1": {
+     "accuracy": 0.5248,
+     "macro_f1": 0.4666
+    },
+    "TS|C1": {
+     "accuracy": 0.1782,
+     "macro_f1": 0.0504
+    },
+    "TC|B8": {
+     "accuracy": 0.5941,
+     "macro_f1": 0.5393
+    }
+   },
+   "S1_like_diff": 0.407
+  },
+  "five_class_no_lob": {
+   "n": 200,
+   "runs": {
+    "M0|A8": {
+     "accuracy": 0.2,
+     "macro_f1": 0.0667
+    },
+    "MB|A8": {
+     "accuracy": 0.26,
+     "macro_f1": 0.1614
+    },
+    "TC|A8": {
+     "accuracy": 0.385,
+     "macro_f1": 0.3356
+    },
+    "M0|C1": {
+     "accuracy": 0.2,
+     "macro_f1": 0.0667
+    },
+    "MB|C1": {
+     "accuracy": 0.18,
+     "macro_f1": 0.0806
+    },
+    "TC|C1": {
+     "accuracy": 0.675,
+     "macro_f1": 0.6582
+    },
+    "TS|C1": {
+     "accuracy": 0.2,
+     "macro_f1": 0.0667
+    },
+    "TC|B8": {
+     "accuracy": 0.705,
+     "macro_f1": 0.6772
+    }
+   },
+   "S1_like_diff": 0.5776
+  },
+  "Z0": {
+   "constant_one_class_macro_f1": 0.0476,
+   "constant_accuracy": 0.1667,
+   "uniform_random_expected_macro_f1_approx": 0.1667
+  }
+ }
+}

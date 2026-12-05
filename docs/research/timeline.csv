@@ -113,3 +113,13 @@
 2026-11-29 03:15,Ubuntu Codex/Claude audit,★ 최종 결정,최종: r1 epoch2 + v2 유지(사용자 결정),—,B,서버 조사 요약·Codex 턴 중복 가능,
 2026-11-29 03:21,Ubuntu Codex/Claude audit,15 정리,"논문 정리, 발표 근거, 포렌식 조사",—,A,서버 조사 요약·Codex 턴 중복 가능,
 2026-11-29 07:34–07:59,Ubuntu Claude Code (official test run),★ 공식 테스트,고정된 최종 구성 r1 epoch2 + v2를 TennisVL 공식 테스트 분할의 하위 집합 380포인트(19경기)에서 1회 평가,"득점자 0.700 vs Always-server 0.624, McNemar p=0.003, 경기 군집 CI +2.4~+12.6%p; 서버 0.990, 국면 0.932","A (official-test-r1-epoch2-20261129, 체크섬)",신규 행(통합 113행 이후 추가),테스트 선수 21명 모두 학습에 등장
+2026-12-01 09:28,Ubuntu Claude Code,★ 프로토콜,"평가 프로토콜 고정, val-B 680·test-B 380 추출, test-B 정답 봉인",test-B = test 19경기의 다른 클립,"A (PROTOCOL.md, EVAL_SETS_MANIFEST.json)",12월 신규 행,
+2026-12-02 04:28,Ubuntu Claude Code,학습,"B s42(6,442클립, 6.6 h) val-B 평가","B_s42_e2 득점자 MF1 0.704 vs A 0.625 (+0.079 [0.037, 0.119])",A (results/scale/valB),12월 신규 행,
+2026-12-02 17:34,Ubuntu Claude Code,실행 가능성,Qwen3-VL-8B 시험,"추론 가능 7.36 GiB, 같은 QLoRA 설정 OOM → 4B 유지",A (FEASIBILITY_8B_REPORT.md),12월 신규 행,
+2026-12-04 02:05,Ubuntu Claude Code,★ 최종 결정,공식 모델 B_s42_e2 승인(사용자),PROTOCOL §4 개선 조건 충족 유일 후보,"A (FINAL_SELECTION.json, 해시 17/17)",12월 신규 행,
+2026-12-04 02:07–02:56,Ubuntu Claude Code,★ test-B,test-B 380 1회 평가,"득점자 MF1 0.627 → 0.713, McNemar p=0.029",A (compare_testB_final.json),12월 신규 행,노출 가능성 최대 1클립 기록
+2026-12-04 07:58,Ubuntu Claude Code,학습,M1 멀티태스크(사전 등록),음성 결과(득점자 Acc −4.1%p),A (m1_eval.json),12월 신규 행,
+2026-12-04 08:32–09:30,Ubuntu Claude Code,서비스,"실제 모델 웹 통합, ZA 1세트, AF 3세트","33/33, 119/119",A (SERVICE_VALIDATION_1204.md),12월 신규 행,
+2026-12-05 07:29,Ubuntu Claude Code + 사용자,라벨 검수,"기술 라벨 117 + 21 검수, 6종 확정",슬라이스 제외(0.75 < 0.8),A (step2_summary.json),12월 신규 행,
+2026-12-05 09:35,Ubuntu Claude Code,★ TC/TS,6종 기술 인식 TC/TS 1회,"TC Macro-F1 0.533, S1–S4 통과, 서비스 NO-GO",A (analysis.json),12월 신규 행,
+2026-12-05 09:58,Ubuntu Claude Code,서비스,ImportError 수정·343 MB 검증,"679 s → 426 s, 51/51, 실패 0",A (verify_large_1205.json),12월 신규 행,

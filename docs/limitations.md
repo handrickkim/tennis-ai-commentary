@@ -54,3 +54,19 @@
     - There was no Git history during the research; dates were reconstructed from logs.
     - Windows-only steps (clip cutting, the Excel editing behind `gold-final`) have no code or logs on the server.
 20. **AI assistants wrote much of the code.** See [ai_assistance.md](ai_assistance.md).
+
+## December 2026 additions
+
+- **Test-B scope.** It covers new clips from the same 19 matches, evaluated once with one seed. It is not new players or new matches. Possible exposure of at most 1 clip is recorded.
+- **Seed stability.** Seed 43 of the same B recipe missed the selection threshold. Model choice is sensitive to seed.
+- **Real matches.**
+  - AF winner accuracy equals the always-server baseline (0.723); only macro-F1 is higher.
+  - ZA shot count is 0.21.
+  - Segmentation is validated on two broadcasts only.
+- **Technique model (TC).** Accuracy is 0.58, with groundstroke recall 0.30 and lob recall 0.10. There is no slice class, 58 % of evaluation labels are unverified, and there is one reviewer. It is not in the service.
+- **Human ratings (G2).** One non-expert rater, 8 clips, not fully blind.
+- **Service.**
+  - Processing is post-match, not live.
+  - Speech is browser TTS.
+  - There is no transcoding, because ffmpeg is not installed.
+  - 2 GB uploads were only accepted at session creation. The largest file processed end to end was 343 MB.

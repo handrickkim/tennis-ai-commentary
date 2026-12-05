@@ -1,0 +1,126 @@
+{
+ "n_clips": 595,
+ "by_tech_n": {
+  "serve": 85,
+  "ground": 85,
+  "slice": 85,
+  "volley": 85,
+  "smash": 85,
+  "drop": 85,
+  "lob": 85
+ },
+ "offsets_template": [
+  -0.48,
+  -0.24,
+  -0.08,
+  0.0,
+  0.08,
+  0.24,
+  0.48,
+  0.96
+ ],
+ "summary": {
+  "A_exist": {
+   "last_004": 0.123,
+   "last_012": 0.358,
+   "last_020": 0.672,
+   "serve_020": 0.64,
+   "allshots_020": 0.634,
+   "span_frac": 0.994,
+   "n": 12.538,
+   "last_012_by_tech": {
+    "serve": 0.412,
+    "ground": 0.259,
+    "slice": 0.365,
+    "volley": 0.341,
+    "smash": 0.271,
+    "drop": 0.482,
+    "lob": 0.376
+   }
+  },
+  "A8": {
+   "last_004": 0.123,
+   "last_012": 0.304,
+   "last_020": 0.466,
+   "serve_020": 0.469,
+   "allshots_020": 0.474,
+   "span_frac": 0.874,
+   "n": 8.0,
+   "last_012_by_tech": {
+    "serve": 0.624,
+    "ground": 0.282,
+    "slice": 0.294,
+    "volley": 0.224,
+    "smash": 0.2,
+    "drop": 0.224,
+    "lob": 0.282
+   }
+  },
+  "B8_oracle": {
+   "last_004": 1.0,
+   "last_012": 1.0,
+   "last_020": 1.0,
+   "serve_020": 0.155,
+   "allshots_020": 0.343,
+   "span_frac": 0.209,
+   "n": 8.0,
+   "last_012_by_tech": {
+    "serve": 1,
+    "ground": 1,
+    "slice": 1,
+    "volley": 1,
+    "smash": 1,
+    "drop": 1,
+    "lob": 1
+   }
+  },
+  "C1_tail": {
+   "last_004": 0.676,
+   "last_012": 0.728,
+   "last_020": 0.76,
+   "serve_020": 0.121,
+   "allshots_020": 0.279,
+   "span_frac": 0.212,
+   "n": 8.0,
+   "last_012_by_tech": {
+    "serve": 0.718,
+    "ground": 0.788,
+    "slice": 0.765,
+    "volley": 0.706,
+    "smash": 0.8,
+    "drop": 0.647,
+    "lob": 0.671
+   },
+   "center_abs_err_s": {
+    "median": 0.08,
+    "p75": 0.8,
+    "p90": 1.4
+   }
+  },
+  "C2_motion": {
+   "last_004": 0.108,
+   "last_012": 0.207,
+   "last_020": 0.232,
+   "serve_020": 0.096,
+   "allshots_020": 0.104,
+   "span_frac": 0.176,
+   "n": 8.0,
+   "last_012_by_tech": {
+    "serve": 0.188,
+    "ground": 0.165,
+    "slice": 0.212,
+    "volley": 0.224,
+    "smash": 0.165,
+    "drop": 0.188,
+    "lob": 0.306
+   },
+   "center_abs_err_s": {
+    "median": 1.431,
+    "p75": 2.032,
+    "p90": 4.22
+   }
+  }
+ },
+ "c_choice_for_audit": "C1_tail",
+ "note": "B8_oracle는 정답 타구 시각을 쓴 진단용 상한(실제 추론 불가). C1은 TennisVL 클립 절단 규칙(끝 약 2 s 전)에 의존 — 서비스 분할기의 절단 규칙과 다르면 성립하지 않음."
+}

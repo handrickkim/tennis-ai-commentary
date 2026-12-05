@@ -1,0 +1,27 @@
+{
+ "backend": "qwen",
+ "adapter": "$TENNIS_WORKSPACE/tennis-commentary/experiments/addl-research-20261201/B/runs/B_s42/adapters/epoch2",
+ "port": 8783,
+ "jobs_dir": "$TENNIS_WORKSPACE/tennis-commentary/inference-web-20261201/final_test_1204/jobs",
+ "max_upload_mb": 200,
+ "min_seconds": 1.0,
+ "max_seconds": 90.0,
+ "_note": "12-04 사용자 승인: 공식 최종 모델 B_s42_e2 실제 탑재 초기 통합 검증 전용. 8780/8781 및 기존 설정과 분리(별도 포트 8783, 별도 jobs·upload_sessions 폴더). 해설은 기존 v2(P0). 시험 뒤 PID로 종료해 GPU를 비운다.",
+ "chunk_bytes": 10485760,
+ "match_max_bytes": 10737418240,
+ "match_min_seconds": 30.0,
+ "match_max_seconds": 14400.0,
+ "max_upload_sessions": 2,
+ "max_pending_bytes": 21474836480,
+ "disk_reserve_gb": 200,
+ "upload_ttl_hours": 24,
+ "match_include_review": true,
+ "allowed_video_roots": [
+  "full-match-videos",
+  "match-videos"
+ ],
+ "excluded_video_paths": [
+  "match-videos/alcaraz-fritz"
+ ],
+ "_note_match": "전체 경기 업로드 상한(10GB·4시간)·청크 10MB·동시 세션·디스크 보존량은 설정값. 서버 영상 선택은 allowed_video_roots 아래만(AF 평가 영상 폴더는 기본 제외)."
+}

@@ -1,0 +1,81 @@
+{
+ "params": {
+  "4B": {
+   "total_b": 4.44,
+   "visual_b": 0.42,
+   "language_b": 4.02,
+   "weights_gb": 8.88
+  },
+  "8B": {
+   "total_b": 8.77,
+   "visual_b": 0.58,
+   "language_b": 8.19,
+   "weights_gb": 17.53
+  }
+ },
+ "4B": {
+  "mode": "미세조정 어댑터(r1 epoch2) 웹 통합 시험 12-02 04:28",
+  "load_s": 4.31,
+  "infer_mean_s": 3.94,
+  "infer_peak_reserved_gib": 4.09,
+  "infer_smi_mib": 4444,
+  "parsed": "3/3",
+  "train_step_s": 7.33,
+  "train_peak_reserved_gib": 10.814,
+  "train_src": "B_s42 steps.jsonl 3222 step 평균"
+ },
+ "8B": {
+  "mode": "제로샷(어댑터 없음)",
+  "load_s": 180.48,
+  "infer_mean_s": 5.57,
+  "infer_each_s": [
+   10.34,
+   3.06,
+   3.31
+  ],
+  "infer_peak_reserved_gib": 7.36,
+  "infer_peak_allocated_gib": 7.3,
+  "reserved_after_load_gib": 6.77,
+  "infer_smi_mib": 7788,
+  "parsed": "3/3",
+  "commentary": "3/3",
+  "watchdog_infer": false,
+  "train_status": "failed",
+  "train_fail_phase": "build_model",
+  "train_error_type": "OutOfMemoryError",
+  "train_steps_done": 0,
+  "train_losses": [],
+  "train_step_s_all": [],
+  "train_step_s": null,
+  "train_peak_reserved_gib": 10.4,
+  "train_peak_allocated_gib": 10.122,
+  "train_smi_mib": 9664,
+  "reload": null,
+  "lora_checks": null,
+  "watchdog_train": false
+ },
+ "train_time_estimate": {
+  "A(r1, 2ep)": {
+   "4B_h": 3.2,
+   "8B_h": null
+  },
+  "B(2ep)": {
+   "4B_h": 6.6,
+   "8B_h": null
+  },
+  "C(2ep)": {
+   "4B_h": 9.7,
+   "8B_h": null
+  },
+  "D(1ep)": {
+   "4B_h": 10.8,
+   "8B_h": null
+  }
+ },
+ "notes": [
+  "3클립은 r1 학습 데이터 — 정확도·일반화 비교 아님",
+  "4B=미세조정 어댑터, 8B=제로샷 → 차이를 모델 규모 효과로 해석 금지",
+  "8B step 시간은 step2-5(무작위 16클립) 평균; step1 은 16프레임 최악 조건",
+  "4B step 시간은 B_s42 전체 평균(자연 프레임 분포)"
+ ]
+}

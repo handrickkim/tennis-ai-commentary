@@ -88,3 +88,21 @@
 | Last-shot detection | `lastshot-feasibility-20261124/`, `lastshot-eval-20261125/` |
 | Pose estimation | `pose-compare-20261128/`, `pose-compare-yolo26-20261128/` (separate CPU environment: mediapipe, ultralytics) |
 | Linear probes, video dependency | `linear-probe-20261127/`, `linear-probe-temporal-20261127/`, `video-dependency-diag-20261127/` |
+
+## December 2026 (final model B, service, technique study)
+
+Folder names are kept from the server so relative imports work.
+
+| Area | Files |
+|---|---|
+| Evaluation protocol, eval sets, leak checks | `project/experiments/addl-research-20261201/scripts/build_eval_sets.py`, `scripts/collect_referenced_ids.py`, `scripts/pre_test/leak_check.py` |
+| Data pool download and scaling (A/B/C/D) | `scripts/fetch_pool.py`, `scripts/verify_pool.py`, `scripts/prepare_scale_data.py`, `B/scripts/prepare_B.py`, `B/scripts/run.py` (wraps the unchanged r1 `train.py`) |
+| Scaling runs and comparison | `scripts/run_scale.py`, `scripts/compare_models.py`, `scripts/aggregate_scale.py`, `scripts/plot_scale.py` |
+| Final selection and test-B | `scripts/pre_test/make_final_selection.py`, `scripts/pre_test/run_testB_final.py`, `scripts/pre_test/make_testB_report.py`, `scripts/pre_test/commentary_policy_eval.py` |
+| Fine-tuning before/after, video dependency (G0) | `scripts/g0_prepare.py`, `scripts/run_g0.py`, `scripts/g0_analyze.py` |
+| M1 multitask (negative result) | `scripts/m1/` |
+| 8B feasibility | `project/experiments/qwen8b-prep-20261202/scripts/feasibility_8b.py` |
+| Technique label audit (web tool + aggregation) | `technique_1205/build_audit_and_compare.py`, `technique_1205/review_web/`, `technique_1205/aggregate_audit.py`, `technique_1205/aggregate_step2.py` |
+| TC/TS experiment | `technique_1205/tc_exp/scripts/` (`prepare_tc.py`, `prompt_tc.py`, `run_tc.py`, `eval_tc.py`, `analyze_tc.py`, `plot_tc.py`, `pilot_gate.py`, `run_chain.sh`) |
+| Web service | `project/inference-web-20261201/` (`infer_server.py`, `chunked_upload.py`, `library.py`, `match_analysis.py`, `segment_edit.py`, `static/`, `tests/`, `eval/`) |
+| Service validation | `service_1204/scripts/` (ZA rehearsal, AF offline evaluation), `service_1205/scripts/` (`start_8783.sh`, `smoke_8783.py`, `verify_large_1205.py`) |

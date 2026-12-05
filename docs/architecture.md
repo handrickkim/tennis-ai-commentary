@@ -2,6 +2,8 @@
 
 ## Final research configuration
 
+> **Update (Dec 5, 2026).** The VLM in the final system is now **B_s42_e2** (same recipe as r1, 6,442 training clips). The diagram below shows the November r1 configuration; the pipeline is otherwise the same. The web service that wraps it is described in [web_service.md](web_service.md); model selection and test-B are in [final_model.md](final_model.md).
+
 ```mermaid
 flowchart TB
     subgraph Recognition["Recognition (GPU)"]

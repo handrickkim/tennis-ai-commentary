@@ -1,0 +1,119 @@
+{
+ "ft": {
+  "n": 40,
+  "compliance_dist": {
+   "0": 14,
+   "1": 16,
+   "2": 10
+  },
+  "fact_correct": 13,
+  "fact_wrong": 3,
+  "fact_accuracy": 0.812,
+  "specificity_mean": 0.325,
+  "unverifiable_sum": 65,
+  "term_use_sum": 35,
+  "term_misuse_sum": 10,
+  "by_q_fact": {
+   "Q1_server": [
+    7,
+    0
+   ],
+   "Q2_winner": [
+    6,
+    2
+   ],
+   "Q3_last_shot": [
+    0,
+    0
+   ],
+   "Q4_flow": [
+    0,
+    0
+   ],
+   "Q5_expert": [
+    0,
+    1
+   ]
+  }
+ },
+ "base": {
+  "n": 40,
+  "compliance_dist": {
+   "0": 5,
+   "1": 22,
+   "2": 13
+  },
+  "fact_correct": 11,
+  "fact_wrong": 8,
+  "fact_accuracy": 0.579,
+  "specificity_mean": 0.275,
+  "unverifiable_sum": 113,
+  "term_use_sum": 36,
+  "term_misuse_sum": 4,
+  "by_q_fact": {
+   "Q1_server": [
+    3,
+    3
+   ],
+   "Q2_winner": [
+    7,
+    2
+   ],
+   "Q3_last_shot": [
+    0,
+    3
+   ],
+   "Q4_flow": [
+    1,
+    0
+   ],
+   "Q5_expert": [
+    0,
+    0
+   ]
+  }
+ },
+ "paired_compliance_ft_vs_base": {
+  "pairs": 40,
+  "ft_higher": 7,
+  "base_higher": 17,
+  "tie": 16
+ },
+ "m1": {
+  "n": 40,
+  "compliance_dist": {
+   "0": 10,
+   "1": 8,
+   "2": 22
+  },
+  "fact_correct": 58,
+  "fact_wrong": 70,
+  "fact_accuracy": 0.453,
+  "specificity_mean": 1.45,
+  "unverifiable_sum": 5,
+  "term_use_sum": 92,
+  "term_misuse_sum": 6,
+  "by_q_fact": {
+   "Q1_server": [
+    15,
+    12
+   ],
+   "Q2_winner": [
+    21,
+    9
+   ],
+   "Q3_last_shot": [
+    7,
+    14
+   ],
+   "Q4_flow": [
+    4,
+    20
+   ],
+   "Q5_expert": [
+    11,
+    15
+   ]
+  }
+ }
+}
