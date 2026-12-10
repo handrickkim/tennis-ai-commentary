@@ -23,6 +23,10 @@ It does **not** contain videos, frames, labels, or model weights (see [Data and 
 | **Research extension** | A separate shot-technique adapter (6 classes) reached **macro-F1 0.53, accuracy 0.58**, and passed all pre-registered criteria S1–S4. It is **not deployed** because absolute accuracy is too low. |
 | **Status** | Research prototype. Post-match processing; **not real-time**. No public demo. |
 
+**Reading the headline numbers**
+- **Baseline.** On test-B the server wins 229 of 380 points (0.603). Always predicting "server wins" would give accuracy 0.603 and a point-winner macro-F1 of about 0.38 (computed from that rate). `B_s42_e2` reaches accuracy 0.726 and macro-F1 0.713; r1 reaches 0.674 and 0.627 (`results/metrics/test_b_final_compare.json`).
+- **Comparison conditions.** Both models were scored on the same 380 clips from 19 matches. They differ in training data (r1: 3,113 clips; B: 6,442 clips), so the gain includes the effect of more data. Each model has a single seed, and all test players also appear in the training data.
+
 ---
 
 ## Contents
