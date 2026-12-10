@@ -136,6 +136,26 @@ flowchart LR
 - The 5 fields were converted from TennisVL metadata.
 - An earlier check against the descriptive annotations found agreement of server 100 %, winner 92.4 %, shot count 85 %.
 
+**Why the model is not trained on commentary** *(added 2026-12-10, after the final presentation)*
+- **No real commentator speech was used for training.** The final model learns only the 5-field JSON. The Korean sentence comes from a rule generator.
+- **Why not the TennisVL reference commentary (`commentary_en`)?**
+  - It is English text synthesised by an LLM from broadcast transcripts, shot records and match metadata.
+  - By a keyword estimate that was not checked by a person, 93.2 % of training clips mention names, scores, statistics or psychology that the video frames do not show.
+  - Training a video-only model on it would likely teach it to invent such details. *(Design interpretation; not tested directly.)*
+- **Why five fields:**
+  - each can be derived reliably from the raw annotations;
+  - each can be decided from the video;
+  - each can be scored automatically.
+- **Why separate stages:** every stated fact traces back to one predicted field, and fields that are often wrong can be left out of the sentence.
+- **M1 is not a reference-commentary test.** M1 (§5.4) trained JSON plus *rule-generated Korean* commentary. It lowered winner accuracy, which supports keeping the stages separate.
+- **Limitations:**
+  - the system gives one factual sentence;
+  - it does not state ending cause, technique, tactics or score context;
+  - it makes no expert-level claim.
+- Details:
+  - [dataset_history.md §6](docs/research/dataset_history.md#6-why-the-english-reference-commentary-was-not-a-training-target);
+  - [final_model.md §7](docs/final_model.md#7-design-rationale-recognition-first-rule-based-wording), which also covers possible future uses of the reference text.
+
 **Leakage control**
 - All splits are **by match**. Train vs val-B/test-B has 0 clip and 0 match overlap (`scripts/pre_test/leak_check.py`).
 - test-B labels were sealed read-only before any December training. The set was evaluated once.
@@ -589,3 +609,14 @@ Run on the research server on Dec 5, 2026, CPU only:
 | Secret / path / account-ID scan of added files | 0 hits (relative `data/` paths only) |
 
 Not re-run: GPU training, inference and the web service. Their results come from the December run logs and the files in `results/metrics/`.
+
+### Post-presentation documentation update (2026-12-10)
+
+- Added the design rationale for not training on commentary:
+  - this README, *Dataset*;
+  - [dataset_history.md §6](docs/research/dataset_history.md#6-why-the-english-reference-commentary-was-not-a-training-target);
+  - [final_model.md §5.2 note and §7](docs/final_model.md#7-design-rationale-recognition-first-rule-based-wording).
+- Documentation only:
+  - no code, data, model or reported number was changed;
+  - no training, inference or GPU run was done.
+- The cited facts were checked against the research records and the training code on the research server.

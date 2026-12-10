@@ -136,6 +136,26 @@ flowchart LR
 - 5항목은 TennisVL 메타데이터에서 변환했다.
 - 이전에 기술형 주석과 대조한 일치율은 서버 100%, 득점자 92.4%, 타구 수 85%였다.
 
+**해설을 학습하지 않은 이유** *(2026-12-10 최종 발표 후 보완)*
+- **실제 해설자의 해설은 학습하지 않았다.** 최종 모델은 5항목 JSON만 학습한다. 한국어 문장은 규칙 생성기가 만든다.
+- **TennisVL 영어 참조 해설(`commentary_en`)을 쓰지 않은 이유**
+  - 이 해설은 LLM이 중계 음성 전사, 타구 기록, 경기 메타데이터를 종합해 만든 영어 문장이다.
+  - 사람이 확인하지 않은 키워드 추정으로는 학습 클립의 93.2%가 영상 프레임에 보이지 않는 이름·점수·통계·심리를 언급한다.
+  - 영상만 보는 모델에 이것을 학습시키면 그런 내용을 지어내도록 배울 가능성이 크다. *(설계 해석이며 직접 실험하지는 않았다.)*
+- **5항목을 고른 이유**
+  - 원시 주석에서 신뢰할 수 있게 유도된다.
+  - 영상으로 판단할 수 있다.
+  - 자동으로 채점할 수 있다.
+- **단계를 나눈 이유:** 문장의 모든 사실을 예측 항목 하나로 거슬러 올라가 확인할 수 있고, 자주 틀리는 항목은 문장에서 뺄 수 있다.
+- **M1은 참조 해설 실험이 아니다.** M1(§5.4)은 JSON과 *규칙으로 만든 한국어* 해설을 함께 학습했다. 득점자 정확도가 떨어졌고, 이는 단계를 분리하는 구조를 뒷받침한다.
+- **한계**
+  - 시스템은 사실 한 문장만 말한다.
+  - 득점 원인, 기술, 전술, 점수 맥락은 말하지 않는다.
+  - 전문가 수준이라고 주장하지 않는다.
+- 상세
+  - [dataset_history.md §6](docs/research/dataset_history.md#6-why-the-english-reference-commentary-was-not-a-training-target)
+  - [final_model.md §7](docs/final_model.md#7-design-rationale-recognition-first-rule-based-wording): 참조 해설의 향후 활용 방향 포함
+
 **누출 방지**
 - 모든 분할은 **경기 단위**다. 학습과 val-B/test-B 사이에 클립·경기 겹침이 0이다(`scripts/pre_test/leak_check.py`).
 - test-B 정답은 12월 학습 전에 읽기 전용으로 봉인했고, 1회만 평가했다.
@@ -595,3 +615,14 @@ TennisExpert 논문 수치와는 직접 비교하지 않는다. 과제(5항목 �
 | 추가 파일의 비밀정보·경로·계정 ID 검사 | 0건(상대 경로 `data/`만) |
 
 다시 실행하지 않은 것: GPU 학습, 추론, 웹 서비스. 이 결과들은 12월 실행 기록과 `results/metrics/` 파일에서 왔다.
+
+### 발표 후 문서 보완 (2026-12-10)
+
+- 해설을 학습하지 않은 설계 근거를 추가했다.
+  - 이 README의 *데이터셋*
+  - [dataset_history.md §6](docs/research/dataset_history.md#6-why-the-english-reference-commentary-was-not-a-training-target)
+  - [final_model.md §5.2 주석과 §7](docs/final_model.md#7-design-rationale-recognition-first-rule-based-wording)
+- 문서만 수정했다.
+  - 코드, 데이터, 모델, 보고된 수치는 바꾸지 않았다.
+  - 학습, 추론, GPU 실행은 하지 않았다.
+- 인용한 사실은 연구 서버의 연구 기록과 학습 코드로 확인했다.
